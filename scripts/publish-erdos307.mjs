@@ -126,7 +126,7 @@ function writeCsv(path, rows, columns) {
   writeFileSync(path, `${lines.join("\n")}\n`, "utf8");
 }
 function localTimestamp(date = new Date()) {
-  return new Intl.DateTimeFormat("en-GB", {
+  return new Intl.DateTimeFormat("en-AU", {
     timeZone: "Australia/Sydney", year: "numeric", month: "long", day: "numeric",
     hour: "2-digit", minute: "2-digit", hour12: false, timeZoneName: "short",
   }).format(date).replace(",", " at");
@@ -379,7 +379,7 @@ try {
     : snapshot.target_refuted
       ? "**Status: refuted.** A formal Lean refutation of the frozen target is recorded in this snapshot."
       : "**Status: unresolved.** The approved formal target has not been proved or refuted in the published snapshot. The verified goal count includes intermediate lemmas, reduced obligations, restored seed knowledge and formally refuted conjectures. It is **not** a measure of proximity to a solution.";
-  readme = replaceBlock(readme, "<!-- SNAPSHOT_METADATA_START -->", "<!-- SNAPSHOT_METADATA_END -->", `${statusText}\n\nThe snapshot was extracted on **${snapshot.extracted_local}** from active run \`${snapshot.source_run}\`.`);
+  readme = replaceBlock(readme, "<!-- SNAPSHOT_METADATA_START -->", "<!-- SNAPSHOT_METADATA_END -->", `${statusText}\n\nThe snapshot was extracted on **${snapshot.extracted_local}** from run \`${snapshot.source_run}\`.`);
   const duplicateGoals = Object.entries(Object.groupBy ? Object.groupBy(manifestEntries, (entry) => entry.goal) : manifestEntries.reduce((acc, entry) => { (acc[entry.goal] ??= []).push(entry); return acc; }, {})).filter(([, entries]) => entries.length > 1);
   const duplicateLines = duplicateGoals.flatMap(([goal, entries]) => [
     `- \`${goal}\` has ${entries.length} retained files:`,
