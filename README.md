@@ -7,7 +7,7 @@ This repository is a public snapshot of a long-running autonomous mathematical i
 <!-- SNAPSHOT_METADATA_START -->
 **Status: unresolved.** The approved formal target has not been proved or refuted in the published snapshot. The verified goal count includes intermediate lemmas, reduced obligations, restored seed knowledge and formally refuted conjectures. It is **not** a measure of proximity to a solution.
 
-The snapshot was extracted on **27 December 2026 at 09:03 AEDT** from run `erdos-307-f269124552b3-20261226-7`.
+The snapshot was extracted on **27 December 2026 at 10:19 AEDT** from run `erdos-307-f269124552b3-20261227-1`.
 <!-- SNAPSHOT_METADATA_END -->
 
 ## Frozen target
@@ -29,18 +29,18 @@ At the published snapshot:
 <!-- SNAPSHOT_COUNTS_START -->
 | Field | Value |
 |---|---:|
-| Goals recorded | 1102 |
-| Verified goals | 921 |
-| Pending goals | 181 |
-| Verified Lean source files | 924 (921 current + 3 historical) |
-| Certified relations | 11 |
+| Goals recorded | 1062 |
+| Verified goals | 927 |
+| Pending goals | 135 |
+| Verified Lean source files | 927 (927 current + 0 historical) |
+| Certified relations | 10 |
 | Module declarations | 30 |
 | Target approved | yes |
 | Target verified | no |
 | Target refuted | no |
 | Run state | snapshot at extraction time |
 
-> The lineage table below records the state at 23:14 AEDT (960 goals / 815 verified), before the current published snapshot. The machine-readable snapshot files and Lean source dump were captured at 27 December 2026 at 09:03 AEDT: 1102 goals / 921 verified, 174 new verified goals versus `curated-14`.
+> The lineage table below records the state at 23:14 AEDT (960 goals / 815 verified), before the current published snapshot. The machine-readable snapshot files and Lean source dump were captured at 27 December 2026 at 10:19 AEDT: 1062 goals / 927 verified, 6 new verified goals versus `curated-15`.
 <!-- SNAPSHOT_COUNTS_END -->
 
 ## What this repository contains
@@ -67,9 +67,9 @@ LICENSE                       MIT license
 ### What is included
 
 <!-- REPOSITORY_INCLUSION_START -->
-- All 31 retained run archives with a `plan.json` and `frontier.json`, including abandoned and parallel runs.
-- All 14 curated seed plans.
-- Exact verified Lean sources from the current run snapshot: 924 `.lean` files in `proofs/current/verified/`. They correspond to 921 verified goals; 3 goal(s) have an additional historical file retained for provenance. `proofs/current/manifest.json` records the mapping and SHA-256 values.
+- All 32 retained run archives with a `plan.json` and `frontier.json`, including abandoned and parallel runs.
+- All 16 curated seed plans.
+- Exact verified Lean sources from the current run snapshot: 927 `.lean` files in `proofs/current/verified/`. They correspond to 927 verified goals. `proofs/current/manifest.json` records the mapping and SHA-256 values.
 - 10 module source file(s) from the active proof workspace.
 - Machine-readable lineage metadata with timestamps, seed sources, loaded-by relationships and goal counts.
 <!-- REPOSITORY_INCLUSION_END -->
@@ -140,19 +140,9 @@ The Lean project pins:
 ### Goal ↔ source file mapping
 
 <!-- SOURCE_MAPPING_START -->
-The snapshot has **921 verified goals** and **924 verified Lean source files**. The extra file(s) are retained historical verified versions:
+The snapshot has **927 verified goals** and **927 verified Lean source files**, one current file per goal.
 
-- `cycle_side_congruence_first_order` has 2 retained files:
-  - current: `cycle_side_congruence_first_order-02ad4d2282efe7bf.lean`
-  - historical: `cycle_side_congruence_first_order-d6d48be02941f97d.lean`
-- `not_odd_prime_dichotomy` has 2 retained files:
-  - historical: `not_odd_prime_dichotomy-cb1d69f9b9433f75.lean`
-  - current: `not_odd_prime_dichotomy-f8eb80938745238c.lean`
-- `three_prime_card_three_partner_card_ge_four` has 2 retained files:
-  - current: `three_prime_card_three_partner_card_ge_four-74127d4a4f76a063.lean`
-  - historical: `three_prime_card_three_partner_card_ge_four-fd3f5a0126f0bffe.lean`
-
-`proofs/current/manifest.json` records each goal name, file, declaration, statement hash, archive source hash, canonical source hash and file SHA-256. Historical entries are skipped by the default verifier and can be included with `--include-historical`.
+`proofs/current/manifest.json` records each goal name, file, declaration, statement hash, archive source hash, canonical source hash and file SHA-256.
 <!-- SOURCE_MAPPING_END -->
 
 Models and research configuration are summarized in [`data/configuration.md`](data/configuration.md). The code and data in this repository are released under the MIT license in [`LICENSE`](LICENSE).
