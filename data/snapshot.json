@@ -1,0 +1,21 @@
+{
+  "snapshot_id": "20261226T133450Z",
+  "extracted_at_utc": "2026-12-26T13:34:51.139Z",
+  "extracted_local": "27 December 2026 at 00:34 AEDT",
+  "source_run": "erdos-307-f269124552b3-20261226-7",
+  "source_plan_updated_at": "2026-12-26T13:33:45.355Z",
+  "loaded_seed": "curated-14",
+  "goals": 988,
+  "verified": 825,
+  "pending": 163,
+  "refuted_by_evidence": 58,
+  "relations": 9,
+  "module_declarations": 30,
+  "verified_source_files": 826,
+  "current_sources": 825,
+  "historical_sources": 1,
+  "new_verified_vs_loaded_seed": 78,
+  "target_approved": true,
+  "target_verified": false,
+  "target_refuted": false
+}

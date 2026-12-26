@@ -1,12 +1,14 @@
 {
-  "snapshot_updated_at": "2026-12-26T12:43:09.164Z",
-  "goals_recorded": 970,
-  "verified_goals": 824,
-  "pending_goals": 146,
-  "lean_source_files": 825,
-  "current_sources": 824,
+  "snapshot_id": "20261226T133450Z",
+  "snapshot_extracted_local": "27 December 2026 at 00:34 AEDT",
+  "snapshot_updated_at": "2026-12-26T13:33:45.355Z",
+  "goals_recorded": 988,
+  "verified_goals": 825,
+  "pending_goals": 163,
+  "lean_source_files": 826,
+  "current_sources": 825,
   "historical_sources": 1,
-  "mapping_note": "One verified goal (cycle_side_congruence_first_order) has two source files in the archive: the file matching its current plan SHA256 is current; the older verified version is retained with role=historical and excluded from the default verification run.",
+  "mapping_note": "Current entries match the current plan verified source hash. Historical entries are older verified files retained for provenance and are skipped by the default verifier.",
   "standard_axioms": [
     "propext",
     "Classical.choice",
@@ -10596,6 +10598,20 @@
       "canonical_source_sha256": "8e519f5935995df74cea8f20ccbe139b8518cc67be861204ff5ecfb5e0e8d075",
       "file_sha256": "f54c647ea7d439eea8531695cf99c2a977cdce877c8fe39e9ad5a151ac5fcf15",
       "source_tag": "8e519f5935995df7"
+    },
+    {
+      "goal": "three_prime_side_local_congruence",
+      "file": "proofs/current/verified/three_prime_side_local_congruence-077771deb073de22.lean",
+      "role": "current",
+      "declaration": "three_prime_side_local_congruence",
+      "verified_at": "2026-12-26T12:51:44.958Z",
+      "goal_status": "verified",
+      "statement": "theorem three_prime_side_local_congruence (M N q1 q2 q3 : ℕ) (hq1 : Nat.Prime q1) (hq2 : Nat.Prime q2) (hq3 : Nat.Prime q3) (hne12 : q1 ≠ q2) (hne13 : q1 ≠ q3) (hne23 : q2 ≠ q3) (hNfac : N = q1 * q2 * q3) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : M % q1 = (N / q1) % q1",
+      "statement_sha256": "a21f6aae07cf55888a52eebc9cd53e650e152d9f1d5f025212431ab97874c8d1",
+      "plan_source_sha256": "077771deb073de2242a192855abab5141af08e0b9142970a0d74332648ecd4ca",
+      "canonical_source_sha256": "077771deb073de2242a192855abab5141af08e0b9142970a0d74332648ecd4ca",
+      "file_sha256": "60cbfa286805d2631fbcd6a331289c40a979bd16a309c09ea38c9f1d10916bca",
+      "source_tag": "077771deb073de22"
     },
     {
       "goal": "three_prime_side_partner_card_ge_four",
