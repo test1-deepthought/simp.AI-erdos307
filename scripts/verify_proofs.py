@@ -41,6 +41,10 @@ def verify_one(entry: dict, lake_project: Path, timeout: int) -> dict:
     started = time.time()
     try:
         text = source_path.read_text(encoding="utf-8")
+        # simp.AI's lean4_exec automatically supplies Mathlib when a submitted
+        # source omits it; mirror that behavior for verified archive files.
+        if not re.search(r"^\s*import\s+Mathlib\b", text, re.MULTILINE):
+            text = "import Mathlib\n\n" + text
         declaration = entry["declaration"]
         suffix = f"\n#check {declaration}\n#print axioms {declaration}\n"
         with tempfile.NamedTemporaryFile("w", suffix=".lean", encoding="utf-8", delete=False) as handle:
