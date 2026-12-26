@@ -1,0 +1,25 @@
+theorem cycle_side_card_ge_two (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hsqM : Squarefree M)
+    (hMN : (∑ p ∈ M.primeFactors, M / p) = N) :
+    2 ≤ M.primeFactors.card := by
+  by_contra hlt
+  have hpos : 1 ≤ M.primeFactors.card := by
+    obtain ⟨p, hp, hdvd⟩ := Nat.exists_prime_and_dvd (by omega : M ≠ 1)
+    exact Finset.card_pos.mpr ⟨p, Nat.mem_primeFactors.mpr ⟨hp, hdvd, by omega⟩⟩
+  have hcard : M.primeFactors.card = 1 := by omega
+  obtain ⟨p, hp⟩ := Finset.card_eq_one.mp hcard
+  have hprod : M = p := by
+    have h := Nat.prod_primeFactors_of_squarefree hsqM
+    rw [hp, Finset.prod_singleton] at h
+    exact h.symm
+  have hp' : Nat.Prime p := by
+    have hmem : p ∈ M.primeFactors := by rw [hp]; simp
+    exact Nat.prime_of_mem_primeFactors hmem
+  have hsum : (∑ q ∈ M.primeFactors, M / q) = 1 := by
+    rw [hp, Finset.sum_singleton, hprod]
+    exact Nat.div_self hp'.pos
+  omega
+
+theorem cycle_both_sides_card_ge_two (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : 2 ≤ M.primeFactors.card ∧ 2 ≤ N.primeFactors.card := by
+  constructor
+  · exact cycle_side_card_ge_two M N hM hN hsqM hMN
+  · exact cycle_side_card_ge_two N M hN hM hsqN hNM

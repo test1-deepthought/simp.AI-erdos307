@@ -1,0 +1,55 @@
+theorem sum_div_mod_prime_of_mem_primeFactors (M p : ℕ) (hM : Squarefree M)
+    (hp : p ∈ M.primeFactors) :
+    (∑ q ∈ M.primeFactors, M / q) % p = (M / p) % p := by
+  have hp_prime : Nat.Prime p := (Nat.mem_primeFactors.mp hp).1
+  have hp_dvd : p ∣ M := (Nat.mem_primeFactors.mp hp).2.1
+  have hsplit := Finset.sum_erase_add M.primeFactors (fun q => M / q) hp
+  have hdvd : p ∣ ∑ q ∈ M.primeFactors.erase p, M / q := by
+    apply Finset.dvd_sum
+    intro q hq
+    have hq_ne : q ≠ p := (Finset.mem_erase.mp hq).1
+    have hq_mem : q ∈ M.primeFactors := (Finset.mem_erase.mp hq).2
+    have hq_prime : Nat.Prime q := (Nat.mem_primeFactors.mp hq_mem).1
+    have hq_dvd : q ∣ M := (Nat.mem_primeFactors.mp hq_mem).2.1
+    have hmul : M = q * (M / q) := (Nat.mul_div_cancel' hq_dvd).symm
+    have hp_dvd_prod : p ∣ q * (M / q) := by
+      rw [← hmul]
+      exact hp_dvd
+    rcases (hp_prime.dvd_mul.mp hp_dvd_prod) with hpq | hpq
+    · exfalso
+      have hpq_eq : p = q := (Nat.prime_dvd_prime_iff_eq hp_prime hq_prime).mp hpq
+      exact hq_ne hpq_eq.symm
+    · exact hpq
+  obtain ⟨k, hk⟩ := hdvd
+  have hsum_eq : (∑ q ∈ M.primeFactors, M / q) = M / p + p * k := by
+    rw [← hsplit, hk, add_comm]
+  rw [hsum_eq]
+  exact Nat.add_mul_mod_self_left (M / p) p k
+
+theorem odd_branch_least_prime_mul_dvd_correct (m q1 q2 r : ℕ)
+    (hm : 2 ≤ m) (hsqm : Squarefree m) (hq1 : Nat.Prime q1) (hq2 : Nat.Prime q2)
+    (hMeq : q1 + q2 = 2 * m)
+    (hsplit : q1 * q2 = m + 2 * (∑ s ∈ m.primeFactors, m / s))
+    (hr : r ∈ m.primeFactors) :
+    r ∣ q2 ^ 2 + 2 * (∑ s ∈ m.primeFactors, m / s) := by
+  set D := ∑ s ∈ m.primeFactors, m / s with hDdef
+  have hsplitD : q1 * q2 = m + 2 * D := by simpa [hDdef] using hsplit
+  have hr_dvd : r ∣ m := Nat.dvd_of_mem_primeFactors hr
+  have hrm : (m : ZMod r) = 0 := by
+    exact (ZMod.natCast_eq_zero_iff m r).mpr hr_dvd
+  have heq_nat : (q1 : ZMod r) + (q2 : ZMod r) = 0 := by
+    have h := congrArg (fun x : ℕ => (x : ZMod r)) hMeq
+    push_cast at h
+    simpa [hrm] using h
+  have hprod_nat : (q1 : ZMod r) * (q2 : ZMod r) = 2 * (D : ZMod r) := by
+    have h := congrArg (fun x : ℕ => (x : ZMod r)) hsplitD
+    push_cast at h
+    simpa [hrm] using h
+  have hzero : (q2 : ZMod r) ^ 2 + 2 * (D : ZMod r) = 0 := by
+    linear_combination -hprod_nat + (q2 : ZMod r) * heq_nat
+  have hcast : ((q2 ^ 2 + 2 * D : ℕ) : ZMod r) = 0 := by
+    push_cast
+    exact hzero
+  have hdvd : r ∣ q2 ^ 2 + 2 * D :=
+    (ZMod.natCast_eq_zero_iff (q2 ^ 2 + 2 * D) r).mp hcast
+  simpa [hDdef] using hdvd

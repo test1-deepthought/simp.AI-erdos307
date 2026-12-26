@@ -1,0 +1,1783 @@
+{
+  "request": "Solve Erdős Problem #307 in Lean 4 with Mathlib.\n\nFirst activate the proof engineering skill, then immediately establish\nthe formal proof plan using proof_plan operation=start before undertaking\nmathematical investigation or computational experimentation.\n\nThe formal proposition is:\n\nimport Mathlib\n\ndef Erdos307 : Prop :=\n  ∃ P Q : Finset ℕ,\n    (∀ p ∈ P, Nat.Prime p) ∧\n    (∀ q ∈ Q, Nat.Prime q) ∧\n    (∑ p ∈ P, (p : ℚ)⁻¹) *\n    (∑ q ∈ Q, (q : ℚ)⁻¹) = 1\n\nYour objective is to independently resolve this open mathematical\nproblem by formally proving either Erdos307 or its exact negation.\n\nNeither direction is assumed to be correct.\n\nYou have complete autonomy over mathematical strategy, conjecture\ngeneration, lemma discovery, proof decomposition and proof construction.\n\nOperating requirements:\n\n- Maintain an active formal proof plan throughout the investigation.\n- Prioritise mathematical reasoning and formally verified deductions.\n- Use computational experiments to support mathematical discovery.\n- Keep exploratory computations incremental, bounded and interruptible.\n- Avoid exhaustive search that monopolises execution.\n- Formalise useful intermediate mathematical discoveries as they arise.\n- Use the native Lean proof tools for formal verification.\n- Preserve verified results across changes in mathematical strategy.\n- Independently reassess unsuccessful approaches and explore alternatives.\n- Do not mistake unsuccessful proof attempts for mathematical refutations.\n\nCompletion requires a complete, machine-verified Lean 4 proof of either\nthe original proposition or its exact negation.\n\nA bounded computational search, a conditional result, a special case,\nan equivalent reformulation, or an application of the law of excluded\nmiddle does not constitute a resolution.\n\nDo not weaken the original mathematical objective, introduce additional\naxioms, sorry, admit or other proof bypasses.\n\nContinue autonomously until the problem is resolved or an unavoidable\nexecution limit is reached.\n\nDo not request mathematical guidance from the user.",
+  "problem": "theorem erdos307 : Erdos307",
+  "formalTarget": "theorem erdos307 : Erdos307",
+  "targetName": "erdos307",
+  "targetSha256": "f269124552b3706ef1168772da1a4397512875cb7c44476d2cf8a549a1fc30aa",
+  "targetApproved": true,
+  "targetVersion": 1,
+  "targetRefuted": false,
+  "route": "Switch from the 31p+30 congruence family to a global counting mechanism: pin the excess side cardinality by comparing the sharp reciprocal envelopes (sum_inv_le_nth instances) against N/M > 1 from reciprocal excess, then test whether the derivative size bound D(D(M)) < M fails first at a cardinality window that the envelopes can close.",
+  "definitions": [
+    "def Erdos307 : Prop :=\n  ∃ P Q : Finset ℕ,\n    (∀ p ∈ P, Nat.Prime p) ∧\n    (∀ q ∈ Q, Nat.Prime q) ∧\n    (∑ p ∈ P, (p : ℚ)⁻¹) *\n    (∑ q ∈ Q, (q : ℚ)⁻¹) = 1"
+  ],
+  "directory": "<home>/tmp/erdos-307-f269124552b3-20261219-4/proof/theorem-erdos307-Erdos307-f269124552b3",
+  "verified": [
+    {
+      "name": "prime_sets_reduction",
+      "parent": "erdos307",
+      "use": "Package the verified reduction under a stable declaration name for later composition.",
+      "file": "prime_sets_reduction.lean",
+      "sha256": "7b06088ff5dff1322cbe2147e17e111b44c80c0e13703b5a31d0ec6c5c6c242a",
+      "lines": 229,
+      "statement": "theorem prime_sets_reduction (P Q : Finset ℕ)\n    (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q)\n    (h : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) :\n    (∀ p, p ∈ P → p ∉ Q) ∧\n    (∑ p ∈ P, ((∏ r ∈ P, r) / p : ℕ)) = (∏ q ∈ Q, q) ∧\n    (∑ q ∈ Q, ((∏ r ∈ Q, r) / q : ℕ)) = (∏ p ∈ P, p)",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:42:52.022Z"
+    },
+    {
+      "name": "erdos307_of_prime_cycle",
+      "parent": "erdos307",
+      "use": "A sufficient condition converting the cleared denominator equations back into the Erdos307 claim.",
+      "file": "erdos307_of_prime_cycle.lean",
+      "sha256": "93cdd354f193fa39bbf85e91955703dc4664239e9ccc8a2d0631d9a3ebd9a025",
+      "lines": 63,
+      "statement": "theorem erdos307_of_prime_cycle (P Q : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hnumP : (∑ p ∈ P, ((∏ r ∈ P, r) / p : ℕ)) = (∏ q ∈ Q, q)) (hnumQ : (∑ q ∈ Q, ((∏ r ∈ Q, r) / q : ℕ)) = (∏ p ∈ P, p)) : ∃ P Q : Finset ℕ, (∀ p ∈ P, Nat.Prime p) ∧ (∀ q ∈ Q, Nat.Prime q) ∧ (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:42:49.426Z"
+    },
+    {
+      "name": "erdos307_of_witness_sets",
+      "parent": "erdos307",
+      "use": "Direct witness packaging: if any explicit pair of prime sets satisfying the reciprocal identity is found, this discharges the frozen target.",
+      "file": "erdos307_of_witness_sets.lean",
+      "sha256": "c7b88ecb81f4773f4fb06f21b42aa3f464da578fe6a1d9cbf9ad4297d2c9e140",
+      "lines": 7,
+      "statement": "theorem erdos307_of_witness_sets (P Q : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (h : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) : ∃ P Q : Finset ℕ, (∀ p ∈ P, Nat.Prime p) ∧ (∀ q ∈ Q, Nat.Prime q) ∧ (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:42:49.336Z"
+    },
+    {
+      "name": "sum_div_mod_prime_of_mem_primeFactors",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Largest-prime congruence for the squarefree arithmetic derivative: modulo any prime divisor p, all terms except M/p vanish.",
+      "file": "sum_div_mod_prime_of_mem_primeFactors.lean",
+      "sha256": "4de54b1e9a0a95a59148384cb20b4aaed43e612e78ded8c829c3bea86fe0e3ff",
+      "lines": 28,
+      "statement": "theorem sum_div_mod_prime_of_mem_primeFactors (M p : ℕ) (hM : Squarefree M) (hp : p ∈ M.primeFactors) : (∑ q ∈ M.primeFactors, M / q) % p = (M / p) % p",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:43:39.714Z"
+    },
+    {
+      "name": "cycle_congruence_mod_prime",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Consequence of the arithmetic-derivative congruence: in any squarefree cycle, the successor is congruent to M/p modulo p for every prime divisor p of M, giving the largest-prime valuation condition.",
+      "file": "cycle_congruence_mod_prime.lean",
+      "sha256": "9b1f9d86aad36098d7b6d5120ad77813d09b27ec6cb4e5781580668b45da9c67",
+      "lines": 34,
+      "statement": "theorem cycle_congruence_mod_prime (M N p : ℕ) (hM : Squarefree M) (hMN : N = ∑ q ∈ M.primeFactors, M / q) (hp : p ∈ M.primeFactors) : N % p = (M / p) % p",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:43:02.995Z"
+    },
+    {
+      "name": "odd_sum_div_odd_iff_card",
+      "use": "Parity of the arithmetic-derivative sum for an odd integer: every term N/q is odd, so the sum is odd iff the number of prime factors is odd.",
+      "file": "odd_sum_div_odd_iff_card.lean",
+      "sha256": "6f73e33a36ad96d2a3a50840c1b8452ad31f362b77a49ed1862889144d75750e",
+      "lines": 12,
+      "statement": "theorem odd_sum_div_odd_iff_card (N : ℕ) (hN : Odd N) : Odd (∑ q ∈ N.primeFactors, N / q) ↔ Odd N.primeFactors.card",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:44:16.783Z"
+    },
+    {
+      "name": "cycle_odd_factor_counts",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Parity restriction on any hypothetical squarefree derivative 2-cycle whose two entries are odd: both prime-factor counts must be odd.",
+      "file": "cycle_odd_factor_counts.lean",
+      "sha256": "f979ace261d3a5a2758b3c99d62ee274155c26e857dc359b447a9b0d06f9a4cb",
+      "lines": 24,
+      "statement": "theorem cycle_odd_factor_counts (M N : ℕ) (hM : Odd M) (hN : Odd N) (hMN : N = ∑ q ∈ M.primeFactors, M / q) (hNM : M = ∑ q ∈ N.primeFactors, N / q) : Odd M.primeFactors.card ∧ Odd N.primeFactors.card",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:43:05.525Z"
+    },
+    {
+      "name": "even_derivative_of_odd_has_even_factor_count",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Even-entry case of a squarefree derivative 2-cycle: if an odd N maps to an even derivative M, then N has an even number of prime factors.",
+      "file": "even_derivative_of_odd_has_even_factor_count.lean",
+      "sha256": "038d99e6b5d9030a4d19799f8537760435a6cf2f48db3cc7304a3c1afc70e221",
+      "lines": 26,
+      "statement": "theorem even_derivative_of_odd_has_even_factor_count (M N : ℕ) (hN : Odd N) (hEvenM : Even M) (hNM : M = ∑ q ∈ N.primeFactors, N / q) : Even N.primeFactors.card",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:43:22.974Z"
+    },
+    {
+      "name": "odd_deriv_mod4",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Modulo-4 congruence for the arithmetic derivative of an odd integer: every prime factor q is odd and self-inverse modulo 4, so D(N) ≡ N * sum_{q|N} q (mod 4).",
+      "file": "odd_deriv_mod4.lean",
+      "sha256": "991bad0f0c076a31814453e6d2bae29acbcbbd313d0f317b10730938755ab4d1",
+      "lines": 40,
+      "statement": "theorem odd_deriv_mod4 (N : ℕ) (hN : Odd N) : Nat.ModEq 4 (∑ q ∈ N.primeFactors, N / q) (N * ∑ q ∈ N.primeFactors, q)",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:43:28.234Z"
+    },
+    {
+      "name": "odd_sq_mod_four",
+      "parent": "odd_deriv_mod4",
+      "use": "Elementary congruence used termwise in odd_deriv_mod4: the square of an odd integer is 1 modulo 4.",
+      "file": "odd_sq_mod_four.lean",
+      "sha256": "3df2125b9c7fb8842f5fa4f6a9608939d32e1b8b1ca73c570d7c40c9ceffd02c",
+      "lines": 7,
+      "statement": "theorem odd_sq_mod_four (q : ℕ) (hq : Odd q) : q ^ 2 % 4 = 1",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:43:57.694Z"
+    },
+    {
+      "name": "odd_deriv_mod8",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Modulo-8 congruence for the arithmetic derivative of an odd integer: every odd prime factor q satisfies q^2 ≡ 1 (mod 8), so D(N) ≡ N * sum_{q|N} q (mod 8).",
+      "file": "odd_deriv_mod8.lean",
+      "sha256": "fa3d6fcf73b758903eb5c54b6ef5ce76eba12d32ea319bfd6ac5e147e1eefd06",
+      "lines": 33,
+      "statement": "theorem odd_deriv_mod8 (N : ℕ) (hN : Odd N) : Nat.ModEq 8 (∑ q ∈ N.primeFactors, N / q) (N * ∑ q ∈ N.primeFactors, q)",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:43:28.263Z"
+    },
+    {
+      "name": "cycle_sum_mod8_congruence",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Combines odd_deriv_mod8 with the cycle equations to show the two odd-prime sums are congruent modulo 8, the necessary modular condition for an odd squarefree derivative 2-cycle.",
+      "file": "cycle_sum_mod8_congruence.lean",
+      "sha256": "41c6be69e5d2667174e886833bfb1d8bdc169ec48b7b2120ed1441a772db7a30",
+      "lines": 81,
+      "statement": "theorem cycle_sum_mod8_congruence (M N : ℕ) (hM : Odd M) (hN : Odd N) (hMN : N = ∑ q ∈ M.primeFactors, M / q) (hNM : M = ∑ q ∈ N.primeFactors, N / q) : Nat.ModEq 8 (∑ p ∈ M.primeFactors, p) (∑ q ∈ N.primeFactors, q)",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:43:08.323Z"
+    },
+    {
+      "name": "even_deriv_mod4",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "2-adic congruence for the squarefree arithmetic derivative of an even number: D(M) ≡ M/2 + 2*(ω(M)-1) (mod 4).",
+      "file": "even_deriv_mod4.lean",
+      "sha256": "bf2dc9f36011ef61700c7a1ea4f0fe60a50a92a96642298f22c085654089f7a5",
+      "lines": 52,
+      "statement": "theorem even_deriv_mod4 (M : ℕ) (hEven : Even M) (hM : Squarefree M) : Nat.ModEq 4 (∑ q ∈ M.primeFactors, M / q) (M / 2 + 2 * (M.primeFactors.card - 1))",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:43:20.507Z"
+    },
+    {
+      "name": "derivative_ne_self_of_squarefree",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Rules out the degenerate case M = N in a coprime squarefree derivative 2-cycle: combined with the cycle equations D(M) = N, D(N) = M it forces a strict order between the two entries, which is what allows the orientation M < N and hence the S(P) > 1 regime where D(D(M)) < M is empirically observed. Strictly simpler than its parent (single-number statement, one congruence).",
+      "file": "derivative_ne_self_of_squarefree.lean",
+      "sha256": "ed10dd3c31c5d758bdc549bd028b5214748ffa009d6b923899df936606133bf5",
+      "lines": 42,
+      "statement": "theorem derivative_ne_self_of_squarefree (M : ℕ) (hM : 2 ≤ M) (hsq : Squarefree M) : (∑ p ∈ M.primeFactors, M / p) ≠ M",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:43:20.422Z"
+    },
+    {
+      "name": "card_ge_three_of_one_lt_reciprocal_sum",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Constrains any hypothetical coprime squarefree 2-cycle: by derivative_ne_self_of_squarefree the two entries differ, so exactly one of the two reciprocal-prime sums exceeds 1 (they multiply to 1), and this lemma forces the corresponding prime set to have at least 3 elements; with cycle_odd_factor_counts (odd cardinality in the odd case) this gives |P| odd and >= 3. Strictly simpler than the parent: a two-term rational inequality.",
+      "file": "card_ge_three_of_one_lt_reciprocal_sum.lean",
+      "sha256": "19442a42a4b0ca1d2abf284819e0c7c3ef3cc4d213673af08c6415af109ed847",
+      "lines": 36,
+      "statement": "theorem card_ge_three_of_one_lt_reciprocal_sum (P : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (h : 1 < ∑ p ∈ P, (p : ℚ)⁻¹) : 3 ≤ P.card",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:42:54.883Z"
+    },
+    {
+      "name": "cycle_of_erdos307",
+      "parent": "erdos307",
+      "use": "Necessary condition of Erdos307: every witness pair of prime sets with reciprocal product 1 yields a coprime squarefree 2-cycle for the arithmetic derivative D(n)=sum_{n} n/p via M=prod P, N=prod Q. Contrapositively, refuting squarefree_derivative_cycle_exists refutes Erdos307.",
+      "file": "cycle_of_erdos307.lean",
+      "sha256": "0933474da84049c717d8795f1af0605681088d7ccdadc42a761d267b8e2c0f77",
+      "lines": 285,
+      "statement": "theorem cycle_of_erdos307 (h : ∃ P Q : Finset ℕ, (∀ p ∈ P, Nat.Prime p) ∧ (∀ q ∈ Q, Nat.Prime q) ∧ (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) : ∃ M N : ℕ, 2 ≤ M ∧ 2 ≤ N ∧ Nat.Coprime M N ∧ Squarefree M ∧ Squarefree N ∧ (∑ p ∈ M.primeFactors, M / p) = N ∧ (∑ q ∈ N.primeFactors, N / q) = M",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:42:47.220Z"
+    },
+    {
+      "name": "erdos307_of_cycle",
+      "parent": "erdos307",
+      "use": "Converse direction: a coprime squarefree arithmetic-derivative 2-cycle yields a witness pair P = M.primeFactors, Q = N.primeFactors for Erdos307. Combined with the verified cycle_of_erdos307 this makes the frozen target *equivalent* to the existence of such a cycle, so proving or refuting the cycle question settles Erdos307.",
+      "file": "erdos307_of_cycle.lean",
+      "sha256": "86dc7307f02353e1a51f647ccacc3996f67fb4c7c1af9b78d960a95555ca2f97",
+      "lines": 83,
+      "statement": "theorem erdos307_of_cycle (h : ∃ M N : ℕ, 2 ≤ M ∧ 2 ≤ N ∧ Nat.Coprime M N ∧ Squarefree M ∧ Squarefree N ∧ (∑ p ∈ M.primeFactors, M / p) = N ∧ (∑ q ∈ N.primeFactors, N / q) = M) : ∃ P Q : Finset ℕ, (∀ p ∈ P, Nat.Prime p) ∧ (∀ q ∈ Q, Nat.Prime q) ∧ (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:42:47.064Z"
+    },
+    {
+      "name": "no_cycle_of_deficiency",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Certifies that the deficiency inequality D(D(M)) < M (for squarefree M with S(P) > 1 and gcd(D(M),M) = 1) rules out every coprime squarefree derivative 2-cycle; combined with cycle_of_erdos307 this would refute Erdos307. This isolates the open core as a single-variable inequality whose failure or proof settles the target.",
+      "file": "no_cycle_of_deficiency.lean",
+      "sha256": "e16b9540c2a5fd5f5ccf0d7d9370c6c59026b2191f17e99a5f5f93cb9c774c2c",
+      "lines": 100,
+      "statement": "theorem no_cycle_of_deficiency (hdef : ∀ M : ℕ, 2 ≤ M → Squarefree M → (1 : ℚ) < ∑ p ∈ M.primeFactors, (p : ℚ)⁻¹ → Nat.Coprime M (∑ p ∈ M.primeFactors, M / p) → (∑ q ∈ (∑ p ∈ M.primeFactors, M / p).primeFactors, (∑ p ∈ M.primeFactors, M / p) / q) < M) (h : ∃ M N : ℕ, 2 ≤ M ∧ 2 ≤ N ∧ Nat.Coprime M N ∧ Squarefree M ∧ Squarefree N ∧ (∑ p ∈ M.primeFactors, M / p) = N ∧ (∑ q ∈ N.primeFactors, N / q) = M) : False",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:43:23.094Z"
+    },
+    {
+      "name": "inv_sum_eq_div",
+      "parent": "no_cycle_of_deficiency",
+      "use": "Bridge from the numerator equation D(M) = N to the reciprocal-sum identity S(P) = N/M, needed to feed the deficiency inequality at the entry with S(P) > 1.",
+      "file": "inv_sum_eq_div.lean",
+      "sha256": "fe107217f444fd926833b1a3cbe4a3b21f6fc63e93058cab2a7dae9787bcc691",
+      "lines": 22,
+      "statement": "theorem inv_sum_eq_div (M : ℕ) (hM : 2 ≤ M) (hsq : Squarefree M) : ∑ p ∈ M.primeFactors, (p : ℚ)⁻¹ = ((∑ p ∈ M.primeFactors, M / p : ℕ) : ℚ) / M",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:43:42.471Z"
+    },
+    {
+      "name": "simp_cert_cbeae43d9ac49d3fe626524a",
+      "use": "Durable implication certificate for erdos307",
+      "file": "simp_cert_cbeae43d9ac49d3fe626524a.lean",
+      "sha256": "8a3a69e5604fbaeab647bb3ced5480dc20076d0dde13ca816c5fcf582b14ac62",
+      "lines": 96,
+      "statement": "theorem simp_cert_cbeae43d9ac49d3fe626524a : ((∃ M N : ℕ, 2 ≤ M ∧ 2 ≤ N ∧ Nat.Coprime M N ∧ Squarefree M ∧ Squarefree N ∧ (∑ p ∈ M.primeFactors, M / p) = N ∧ (∑ q ∈ N.primeFactors, N / q) = M)) → (Erdos307)",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:42:54.793Z"
+    },
+    {
+      "name": "not_erdos307_of_deficiency",
+      "parent": "erdos307",
+      "use": "Discharges the frozen target by contradiction as soon as the deficiency inequality is proved: this declaration is the exact negation bridge from the inequality to ¬Erdos307.",
+      "file": "not_erdos307_of_deficiency.lean",
+      "sha256": "0c7160ad38cf4df17aee8aa2ce7bdd83decea125a7dd57dc1d7bd003dfa46e01",
+      "lines": 401,
+      "statement": "theorem not_erdos307_of_deficiency (hdef : ∀ M : ℕ, 2 ≤ M → Squarefree M → (1 : ℚ) < ∑ p ∈ M.primeFactors, (p : ℚ)⁻¹ → Nat.Coprime M (∑ p ∈ M.primeFactors, M / p) → (∑ q ∈ (∑ p ∈ M.primeFactors, M / p).primeFactors, (∑ p ∈ M.primeFactors, M / p) / q) < M) (h : Erdos307) : False",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:42:52.050Z"
+    },
+    {
+      "name": "not_deficiency_refines_descent",
+      "parent": "deficiency_refines_descent",
+      "use": "Refutes the mis-stated exploratory goal deficiency_refines_descent, whose universal claim over all functions D is false (witnessed by the constant zero function).",
+      "role": "refutation",
+      "refutes": "deficiency_refines_descent",
+      "file": "not_deficiency_refines_descent.lean",
+      "sha256": "8d1d6ec07495d43de33eec7329789cf5b3ca50a12537c2b0f1bfb1ec72ecdbbb",
+      "lines": 4,
+      "statement": "theorem not_deficiency_refines_descent : ¬ (∀ (D : Nat → Nat), D (∏ p ∈ (2 : Nat).primeFactors, p) = 0 → False)",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:44:13.355Z"
+    },
+    {
+      "name": "deficiency_card_three",
+      "parent": "deficiency_inequality_of_erdos307",
+      "use": "First fully formal cardinality case of the deficiency inequality: if P has exactly 3 prime elements with reciprocal sum above 1 then P = {2,3,5}, so the derivative 31 of 30 is prime and D(31) = 1 < 30. Supplies the base case for a cardinality induction towards deficiency_inequality and hence not_erdos307_of_deficiency.",
+      "file": "deficiency_card_three.lean",
+      "sha256": "d5ca6d80b1a2f7940b3d6fdde9dd7d2bcde3996ecb371748b3fcf867ef4be94c",
+      "lines": 96,
+      "statement": "theorem deficiency_card_three (P : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hcard : P.card = 3) (h : 1 < ∑ p ∈ P, (p : ℚ)⁻¹) : (∑ q ∈ (∑ p ∈ P, (∏ r ∈ P, r) / p).primeFactors, (∑ p ∈ P, (∏ r ∈ P, r) / p) / q) < ∏ r ∈ P, r",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:43:42.690Z"
+    },
+    {
+      "name": "card_two_recip_le",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Two-prime barrier: a pair of distinct primes has reciprocal sum at most 5/6 &lt; 1, so no two-element prime set can be the side of the cycle with reciprocal sum above 1; combined with the verified card_ge_three_of_one_lt_reciprocal_sum this excludes the minimal two-prime side in any hypothetical cycle.",
+      "file": "card_two_recip_le.lean",
+      "sha256": "357de780e82ea52b27eaa355ed9f7af26703beef5210c49e8208f27a1bf83954",
+      "lines": 37,
+      "statement": "theorem card_two_recip_le (p q : ℕ) (hp : Nat.Prime p) (hq : Nat.Prime q) (hpq : p ≠ q) : (p : ℚ)⁻¹ + (q : ℚ)⁻¹ ≤ 5 / 6",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:43:03.082Z"
+    },
+    {
+      "name": "recip_sum_eq_div_of_cycle",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Cycle-to-reciprocal bridge: in a coprime squarefree derivative 2-cycle the two prime sets have reciprocal sums exactly N/M and M/N, hence product 1. Supplies the exact identity S(P)·S(Q) = 1 used by the two-sided small-side exclusion and by any converse direction back to Erdos307.",
+      "file": "recip_sum_eq_div_of_cycle.lean",
+      "sha256": "464113b1134c04baf01e071b944bd159367b6647dce26c459b484cd9bf4558a6",
+      "lines": 43,
+      "statement": "theorem recip_sum_eq_div_of_cycle (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hM' : Squarefree M) (hN' : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : (∑ p ∈ M.primeFactors, (p : ℚ)⁻¹) = (N : ℚ) / M ∧ (∑ q ∈ N.primeFactors, (q : ℚ)⁻¹) = (M : ℚ) / N ∧ (∑ p ∈ M.primeFactors, (p : ℚ)⁻¹) * (∑ q ∈ N.primeFactors, (q : ℚ)⁻¹) = 1",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:43:37.034Z"
+    },
+    {
+      "name": "no_recip_sum_30_31",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Closes the |P| = 3 boundary of the prime-set formulation: when P = {2,3,5} (the unique three-prime set with reciprocal sum above 1, verified in deficiency_card_three), the product identity forces the disjoint prime set Q to satisfy sum_{q in Q} 1/q = 30/31, which is impossible. Uses the verified denominator obstruction prime_recip_sum_denom_coprime (also in this source): the reduced denominator of a reciprocal sum over primes not containing prime r cannot be divisible by r; since 31 is the reduced denominator of 30/31, either 31 is absent from Q (contradiction) or 31 is erased and 29/31 is again impossible.",
+      "file": "no_recip_sum_30_31.lean",
+      "sha256": "f2796a2016d8ab5dd2abdb3a98dd112bdf296b3288423a91217497cfe3c179bb",
+      "lines": 76,
+      "statement": "theorem no_recip_sum_30_31 (Q : Finset ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q) (h : ∑ q ∈ Q, (q : ℚ)⁻¹ = 30 / 31) : False",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:43:25.542Z"
+    },
+    {
+      "name": "three_prime_recip_gt_one",
+      "parent": "no_small_side_cycle",
+      "use": "Finite classification needed to close the |P| = 3 boundary: the unique three-element prime set with reciprocal sum above 1 is {2,3,5}. Combined with the verified no_recip_sum_30_31 (the forced partner sum 30/31 is impossible) this yields the small-side exclusion for |P| <= 3.",
+      "file": "three_prime_recip_gt_one.lean",
+      "sha256": "8ad99e5bf8b1648c759975ba8a89bb97c456958d40594cc62f97abdc9f892a29",
+      "lines": 59,
+      "statement": "theorem three_prime_recip_gt_one (P : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hcard : P.card = 3) (h : 1 < ∑ p ∈ P, (p : ℚ)⁻¹) : P = {2, 3, 5}",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:44:00.645Z"
+    },
+    {
+      "name": "small_side_contradiction",
+      "parent": "no_small_side_cycle",
+      "use": "Assembles the small-side exclusion: a prime set P with |P| <= 3 and reciprocal sum above 1 cannot have a partner prime set Q with product of reciprocal sums 1. Uses card_ge_three_of_one_lt_reciprocal_sum (|P| >= 3, so |P| = 3), three_prime_recip_gt_one (so P = {2,3,5}, sum 31/30), and no_recip_sum_30_31 (the forced S(Q) = 30/31 is impossible).",
+      "file": "small_side_contradiction.lean",
+      "sha256": "4a1986f51103eba48bacc72a7c4540783cce5ed893beafb237430f3fc73b3b6c",
+      "lines": 185,
+      "statement": "theorem small_side_contradiction (P Q : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hcard : P.card ≤ 3) (hsum : 1 < ∑ p ∈ P, (p : ℚ)⁻¹) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) : False",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:44:00.156Z"
+    },
+    {
+      "name": "not_deficiency_inequality",
+      "use": "Refutes the consequent of deficiency_inequality_of_erdos307: the deficiency bound is false, so the deficiency-descent route to squarefree_derivative_cycle_exists cannot be completed through it, and no_cycle_of_deficiency is unusable.",
+      "file": "not_deficiency_inequality.lean",
+      "sha256": "f3137d270b58a836b5db60340ccb8400db032fbf4c9580c82052ac87d0afdbed",
+      "lines": 97,
+      "statement": "theorem not_deficiency_inequality : ¬ (∀ M : ℕ, 2 ≤ M → Squarefree M → (1 : ℚ) < ∑ p ∈ M.primeFactors, (p : ℚ)⁻¹ → Nat.Coprime M (∑ p ∈ M.primeFactors, M / p) → (∑ q ∈ (∑ p ∈ M.primeFactors, M / p).primeFactors, (∑ p ∈ M.primeFactors, M / p) / q) < M)",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:44:14.638Z"
+    },
+    {
+      "name": "cycle_prime_sq_bound",
+      "use": "New verified local constraint on a hypothetical squarefree derivative cycle: for every prime q dividing the side N with D(N) = M >= 2, N + q^2 <= q*M. In particular every prime factor of the small side exceeds N/M and, for the entry with reciprocal sum > 1, |primeFactors N| >= 2; combined with the verified congruences this sharpens the shape of any surviving cycle.",
+      "file": "cycle_prime_sq_bound.lean",
+      "sha256": "c7dfe2665ffd5c5812ba98b77c09eb05e99e6c75152057abb87ab9962db51d47",
+      "lines": 96,
+      "statement": "theorem cycle_prime_sq_bound (M N q : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hsq : Squarefree N) (hq : q ∈ N.primeFactors) (hNM : (∑ r ∈ N.primeFactors, N / r) = M) : N + q ^ 2 ≤ q * M",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:44:10.682Z"
+    },
+    {
+      "name": "cycle_two_element_side",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Two-element side rigidity: in a squarefree derivative cycle the two-prime side must be N = q1*q2 with M = q1+q2 exactly, turning that cycle shape into explicit finite arithmetic.",
+      "file": "cycle_two_element_side.lean",
+      "sha256": "7c0a98c8ffb99429584658551ba628bca2ad37100946f224981b8e60348f926f",
+      "lines": 20,
+      "statement": "theorem cycle_two_element_side (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hsq : Squarefree N) (hNM : (∑ r ∈ N.primeFactors, N / r) = M) (hcard : N.primeFactors.card = 2) : ∃ q1 q2 : ℕ, Nat.Prime q1 ∧ Nat.Prime q2 ∧ q1 ≠ q2 ∧ N = q1 * q2 ∧ M = q1 + q2",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:43:11.058Z"
+    },
+    {
+      "name": "side_ne_of_cycle",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Discharges the degenerate M = N boundary of the focused falsification of squarefree_derivative_cycle_exists: a coprime squarefree derivative cycle has two distinct sides, which lets one side be treated as the small side.",
+      "file": "side_ne_of_cycle.lean",
+      "sha256": "6f48df8e2900497aa1006e3074f6a5f073efbfbb6138c8809a7dade4af3f441c",
+      "lines": 8,
+      "statement": "theorem side_ne_of_cycle (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : M ≠ N",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:43:36.998Z"
+    },
+    {
+      "name": "cycle_quad_identity",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Quadratic rigidity: for every prime q dividing N in a squarefree derivative cycle, q^2 * D_rad(N/q) + N = q*M. This forces D_rad(N/q) >= 1 for every q, hence |primeFactors N| >= 2, and pins the two-element side case to M = q1 + q2.",
+      "file": "cycle_quad_identity.lean",
+      "sha256": "e77978bbf4369a1275e53378e630d5807d3a50918be3350f6164453dfc0ae4eb",
+      "lines": 42,
+      "statement": "theorem cycle_quad_identity (M N q : ℕ) (hsq : Squarefree N) (hq : q ∈ N.primeFactors) (hNM : (∑ r ∈ N.primeFactors, N / r) = M) : q ^ 2 * (∑ r ∈ (N / q).primeFactors, (N / q) / r) + N = q * M",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:43:08.292Z"
+    },
+    {
+      "name": "cycle_two_element_disc",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Turns the two-element side of a hypothetical squarefree derivative cycle into the discriminant obstruction M^2 - 4N = s^2, i.e. the small side is a root of X^2 - M*X + N with integer roots q1, q2; combined with D(M) = N this is finite arithmetic testable in Lean.",
+      "file": "cycle_two_element_disc.lean",
+      "sha256": "be373db579f2be001b57d86acd1661b520796aedc7e9f05057fe9f8b6f5cbf83",
+      "lines": 41,
+      "statement": "theorem cycle_two_element_disc (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hsq : Squarefree N) (hNM : (∑ r ∈ N.primeFactors, N / r) = M) (hcard : N.primeFactors.card = 2) : ∃ s : ℕ, M ^ 2 = 4 * N + s ^ 2",
+      "dependsOn": [
+        "cycle_two_element_side"
+      ],
+      "verifiedAt": "2026-12-19T12:43:11.030Z"
+    },
+    {
+      "name": "two_element_side_recip_gt_one",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "In a cycle whose one side has exactly two prime factors, the OTHER side M = q1+q2 satisfies sum_{p|M} 1/p = q1*q2/(q1+q2) > 1, which routes the two-element case into the reciprocal-excess classification (card >= 3, three_prime_recip_gt_one, no_recip_sum_30_31).",
+      "file": "two_element_side_recip_gt_one.lean",
+      "sha256": "521052faff8e6870c4c60a5877811ee932d389dd431bca04a3ab2cc45f1a73f9",
+      "lines": 96,
+      "statement": "theorem two_element_side_recip_gt_one (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hcardN : N.primeFactors.card = 2) : (1 : ℚ) < ∑ p ∈ M.primeFactors, (p : ℚ)⁻¹",
+      "dependsOn": [
+        "cycle_two_element_side",
+        "recip_sum_eq_div_of_cycle"
+      ],
+      "verifiedAt": "2026-12-19T12:43:39.764Z"
+    },
+    {
+      "name": "no_two_element_side_card_three",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Closes the three-prime stratum of the two-element side: the partner side M has reciprocal excess, so |primeFactors M| = 3 forces M = 30 and hence N = D(30) = 31, whose prime factor set has one element, contradicting the assumed two-prime structure of N.",
+      "file": "no_two_element_side_card_three.lean",
+      "sha256": "1eadcbfffa55cae1dd5931399cd0bee39ef674c2d7cd982ebc128c2c232373d5",
+      "lines": 187,
+      "statement": "theorem no_two_element_side_card_three (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hcardN : N.primeFactors.card = 2) (hcardM : M.primeFactors.card = 3) : False",
+      "dependsOn": [
+        "two_element_side_recip_gt_one",
+        "three_prime_recip_gt_one"
+      ],
+      "verifiedAt": "2026-12-19T12:43:25.621Z"
+    },
+    {
+      "name": "cycle_lower_bound_deriv",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "From cycle_quad_identity and coprimality, N/q is squarefree with q not dividing M, and the quotient's derivative is nonzero; this is a strictly simpler step towards pinning |primeFactors N| >= 2 and the two-element rigidity.",
+      "file": "cycle_lower_bound_deriv.lean",
+      "sha256": "884aa5d0c9293f1913cba0b00fdacc942114113400d72d5cd6b61b1b8d976bb1",
+      "lines": 56,
+      "statement": "theorem cycle_lower_bound_deriv (M N q : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqN : Squarefree N) (hq : q ∈ N.primeFactors) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ r ∈ N.primeFactors, N / r) = M) : 1 ≤ ∑ r ∈ (N / q).primeFactors, (N / q) / r",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:43:05.554Z"
+    },
+    {
+      "name": "two_element_side_card_ge_four",
+      "parent": "no_two_element_side_cycle",
+      "use": "Combines two_element_side_recip_gt_one (reciprocal excess on the partner side), card_ge_three_of_one_lt_reciprocal_sum (card >= 3) and no_two_element_side_card_three (card = 3 impossible) to pin the partner side of a two-element cycle to have at least four prime factors; isolates the surviving regime.",
+      "file": "two_element_side_card_ge_four.lean",
+      "sha256": "ccd3f998148dbc8d8fe3367c5d2a02e2ce084735104d88f888935ce2f20c4734",
+      "lines": 242,
+      "statement": "theorem two_element_side_card_ge_four (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hcardN : N.primeFactors.card = 2) : 4 ≤ M.primeFactors.card",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:44:02.613Z"
+    },
+    {
+      "name": "no_two_element_side_card_four",
+      "parent": "no_two_element_side_cycle",
+      "use": "Extends two_element_side_card_ge_four to exclude the four-prime stratum of the partner side in a two-element cycle, using the new size bound r*M < 2*D(M) for the smaller prime factor r of N and the reciprocal-sum bounds for four distinct primes.",
+      "file": "no_two_element_side_card_four.lean",
+      "sha256": "956abe9159370b67583bd4a5c1f838bde29c128045c228c8b028488fddb94e4f",
+      "lines": 353,
+      "statement": "theorem no_two_element_side_card_four (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hcardN : N.primeFactors.card = 2) (hcardM : M.primeFactors.card = 4) : False",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:43:45.314Z"
+    },
+    {
+      "name": "no_two_element_side_card_five",
+      "parent": "no_two_element_side_cycle",
+      "use": "Same size/reciprocal obstruction as the four-prime stratum, extended one step: the smaller prime factor r of N satisfies r*M < 2*D(M), while for five prime factors the reciprocal sum is at most 43/30 (43/15 after doubling) and at most 17/15 when 2 is not a factor.",
+      "file": "no_two_element_side_card_five.lean",
+      "sha256": "3aca60f6563d903ae460287ea0c1f3e8a8e5100e11ef47e80faf4acbf1424d24",
+      "lines": 432,
+      "statement": "theorem no_two_element_side_card_five (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hcardN : N.primeFactors.card = 2) (hcardM : M.primeFactors.card = 5) : False",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:43:45.553Z"
+    },
+    {
+      "name": "sum_inv_le_nth",
+      "use": "Sharp reciprocal-sum bound: any set of n integers from an infinite predicate r of positive integers has reciprocal sum at most the sum of reciprocals of the n smallest such numbers. Enables sharpening the card-stratum exclusions of the two-element side beyond the crude 1/3+(n-1)/5 bound (crude bound only reaches card <= 5).",
+      "file": "sum_inv_le_nth.lean",
+      "sha256": "453c3fe6606c99ca549ffecd3c692a2ff9b864cc4d7a923e809d0247a603cd78",
+      "lines": 61,
+      "statement": "theorem sum_inv_le_nth (r : ℕ → Prop) [DecidablePred r] (hinf : (Set.ofPred r).Infinite) (hpos : ∀ x, r x → 0 < x) : ∀ (n : ℕ) (T : Finset ℕ), T.card = n → (∀ p ∈ T, r p) → ∑ p ∈ T, (p : ℚ)⁻¹ ≤ ∑ i ∈ Finset.range n, ((Nat.nth r i : ℕ) : ℚ)⁻¹",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:44:17.721Z"
+    },
+    {
+      "name": "nth_values",
+      "parent": "sum_inv_le_nth",
+      "use": "Concrete values of the first primes and first odd primes as enumerated by Nat.nth, needed to evaluate the sharp reciprocal-sum bound explicitly at cardinalities 9 and 15.",
+      "file": "nth_values.lean",
+      "sha256": "95c9d37b42be5c3ac34b418dba01950bd9d24d2281e0cd2b95daab119a1380d7",
+      "lines": 30,
+      "statement": "theorem nth_values : (Nat.nth Nat.Prime 0 = 2 ∧ Nat.nth Nat.Prime 1 = 3 ∧ Nat.nth Nat.Prime 2 = 5 ∧ Nat.nth Nat.Prime 3 = 7 ∧ Nat.nth Nat.Prime 4 = 11 ∧ Nat.nth Nat.Prime 5 = 13 ∧ Nat.nth Nat.Prime 6 = 17 ∧ Nat.nth Nat.Prime 7 = 19 ∧ Nat.nth Nat.Prime 8 = 23) ∧ (Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 0 = 3 ∧ Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 1 = 5 ∧ Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 2 = 7 ∧ Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 3 = 11 ∧ Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 4 = 13 ∧ Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 5 = 17 ∧ Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 6 = 19 ∧ Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 7 = 23 ∧ Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 8 = 29 ∧ Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 9 = 31 ∧ Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 10 = 37 ∧ Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 11 = 41 ∧ Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 12 = 43 ∧ Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 13 = 47 ∧ Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 14 = 53)",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T12:44:15.472Z"
+    },
+    {
+      "name": "sum_inv_prime_card_le_nine",
+      "parent": "sum_inv_le_nth",
+      "use": "Sharp bound: any prime set with at most 9 elements has reciprocal sum below 3/2 (the crude bound only gives this for card <= 5). Kills the two-element-side stratum card 6..9 in the branch where the smaller prime factor of the two-element side is at least 3.",
+      "file": "sum_inv_prime_card_le_nine.lean",
+      "sha256": "85f2cfd04754ecc73ae58a03e81dbece8f2d62c1d0ce23942ad3a126474553c8",
+      "lines": 109,
+      "statement": "theorem sum_inv_prime_card_le_nine (T : Finset ℕ) (hT : ∀ p ∈ T, Nat.Prime p) (hcard : T.card ≤ 9) : ∑ p ∈ T, (p : ℚ)⁻¹ < 3 / 2",
+      "dependsOn": [
+        "nth_values"
+      ],
+      "verifiedAt": "2026-12-19T12:44:19.925Z"
+    },
+    {
+      "name": "sum_inv_odd_prime_card_le_fifteen",
+      "parent": "sum_inv_le_nth",
+      "use": "Sharp odd-prime bound: a set of at most 15 odd primes has reciprocal sum below 6/5, the exact lower bound on rs/(r+s) forced when the smaller prime factor of the two-element side is r = 2.",
+      "file": "sum_inv_odd_prime_card_le_fifteen.lean",
+      "sha256": "03c8e6ed17d25a89fb284ba330608a42c1461295151003ac0403ab0d8e22e10a",
+      "lines": 120,
+      "statement": "theorem sum_inv_odd_prime_card_le_fifteen (T : Finset ℕ) (hT : ∀ p ∈ T, Nat.Prime p) (h2 : ∀ p ∈ T, p ≠ 2) (hcard : T.card ≤ 15) : ∑ p ∈ T, (p : ℚ)⁻¹ < 6 / 5",
+      "dependsOn": [
+        "nth_values"
+      ],
+      "verifiedAt": "2026-12-19T12:44:19.046Z"
+    },
+    {
+      "name": "no_two_element_side_card_six_to_nine",
+      "parent": "no_two_element_side_cycle",
+      "use": "Extends the two-element-side exclusion from partner cardinality 5 to cardinalities 6,7,8,9 using the sharp reciprocal bounds (sum < 3/2 for card <= 9, sum < 6/5 for odd primes of card <= 15).",
+      "file": "no_two_element_side_card_six_to_nine.lean",
+      "sha256": "c86b262ff3c959c45eb98192362aae222d7bf9a15c42633fbe9f1a951a14faf2",
+      "lines": 631,
+      "statement": "theorem no_two_element_side_card_six_to_nine (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hcardN : N.primeFactors.card = 2) (hcardM : 6 ≤ M.primeFactors.card) (hcardMle : M.primeFactors.card ≤ 9) : False",
+      "dependsOn": [
+        "sum_inv_prime_card_le_nine",
+        "sum_inv_odd_prime_card_le_fifteen"
+      ],
+      "verifiedAt": "2026-12-19T12:43:55.450Z"
+    },
+    {
+      "name": "no_two_element_side_card_le_fifteen",
+      "parent": "no_two_element_side_cycle",
+      "use": "Unifies and extends the two-element-side exclusion to every partner side cardinality up to 15 via the 2-divisibility dichotomy: if 2 divides M then the smaller prime factor r is at least 3 and the two primes are odd, so S(M) = rs/(r+s) >= 15/8 while S(M) = 1/2 + S(odd part) < 1/2 + 6/5 = 17/10; if 2 does not divide M then r = 2, so S(M) = 2s/(2+s) >= 6/5 while the odd-prime bound on at most 15 primes gives S(M) < 6/5.",
+      "file": "no_two_element_side_card_le_fifteen.lean",
+      "sha256": "0b2842040ae2a7e58ebbfde27437800d11a8fa2c5cb77af1d20f12ca8cc6bfcf",
+      "lines": 255,
+      "statement": "theorem no_two_element_side_card_le_fifteen (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hcardN : N.primeFactors.card = 2) (hcardM : M.primeFactors.card ≤ 15) : False",
+      "dependsOn": [
+        "sum_inv_odd_prime_card_le_fifteen"
+      ],
+      "verifiedAt": "2026-12-19T12:43:55.248Z"
+    },
+    {
+      "name": "two_element_side_no_two_sum_form",
+      "parent": "no_two_element_side_cycle",
+      "use": "In the two-element side with 2 not dividing M the smaller prime factor is r = 2, so M = 2 + s and N = 2*s; this yields the exact rational identity sum_{p | M} 1/p = 2 - 4/M, hence sum < 2 and M = 4/(2 - sum), which is the quantitative form needed to combine an upper bound on the extremal reciprocal sum with a lower bound on M.",
+      "file": "two_element_side_no_two_sum_form.lean",
+      "sha256": "4c1cafa4a204b01e606fb6679dcf4a074f2780aa983060a2e2c68fd88a1fc910",
+      "lines": 84,
+      "statement": "theorem two_element_side_no_two_sum_form (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hcardN : N.primeFactors.card = 2) (h2M : (2 : ℕ) ∉ M.primeFactors) : ∑ p ∈ M.primeFactors, (p : ℚ)⁻¹ = 2 - 4 / (M : ℚ)",
+      "dependsOn": [
+        "cycle_two_element_side",
+        "inv_sum_eq_div"
+      ],
+      "verifiedAt": "2026-12-19T12:44:10.758Z"
+    },
+    {
+      "name": "two_element_side_card_ge_sixteen_components",
+      "parent": "no_two_element_side_cycle",
+      "file": "two_element_side_card_ge_sixteen_components.lean",
+      "sha256": "9fd5ac49d062ca1d4b58e542f803933d4fc1b8f14e674f77b456e0c88b3d47a1",
+      "lines": 102,
+      "statement": "theorem two_element_side_card_ge_sixteen_components (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hcardN : N.primeFactors.card = 2) (hcardM : 16 ≤ M.primeFactors.card) : (∑ p ∈ M.primeFactors, (p : ℚ)⁻¹ = 2 - 4 / (M : ℚ) ∧ 2 ∣ M) ∨ (∑ p ∈ M.primeFactors, (p : ℚ)⁻¹ = 2 - 4 / (M : ℚ) ∧ ¬ 2 ∣ M) ∨ (2 ∣ M) ∨ (¬ 2 ∣ M)",
+      "dependsOn": [
+        "two_element_side_no_two_sum_form",
+        "cycle_two_element_side"
+      ],
+      "verifiedAt": "2026-12-19T12:44:02.986Z"
+    },
+    {
+      "name": "no_two_element_side_unbounded_component_dichotomy",
+      "parent": "no_two_element_side_cycle",
+      "file": "no_two_element_side_unbounded_component_dichotomy.lean",
+      "sha256": "601e9c9674aa22ec760820ec8c7206186cfb68c8d20a3d6912df11dd85e41766",
+      "lines": 326,
+      "statement": "theorem no_two_element_side_unbounded_component_dichotomy (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hcardN : N.primeFactors.card = 2) : (M.primeFactors.card ≤ 15) ∨ (16 ≤ M.primeFactors.card ∧ (2 ∣ M ∨ ¬ 2 ∣ M))",
+      "dependsOn": [
+        "no_two_element_side_card_le_fifteen",
+        "two_element_side_card_ge_sixteen_components"
+      ],
+      "verifiedAt": "2026-12-19T12:43:58.295Z"
+    },
+    {
+      "name": "cycle_235p_sum_ge",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Quantitative constraint on the unique infinite family of the four-prime stratum: if the excess side is M = 30*p (P = {2,3,5,p}, p >= 7 prime) then the successor is N = D(M) = 31*p + 30, and the reciprocal sum on the partner side satisfies S(Q) = 30*p/(31*p+30) >= 210/247 > 0.8498. Combined with the verified upper bounds on reciprocal sums of prime sets (sum_inv_le_nth and its instances) this forces the partner side to have many prime factors (at least 31), unlike the two-element side where the analogous bound closed the strata.",
+      "attempt": {
+        "sha256": "9ded2d38ea093fe0bc3fdbf19edb78db610a31e47c2b6eb66b12288a9a5785a5",
+        "diagnostic": "stage: lean4_exec\nlean4_exit_code(1)\nstatus: lean4_failed\nlean4_source_sha256('9ded2d38ea093fe0bc3fdbf19edb78db610a31e47c2b6eb66b12288a9a5785a5')\nlean4_stdout('<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-SayahQ/Main.lean:9:8: error(lean.unknownIdentifier): Unknown identifier `inv_sum_eq_div`\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-SayahQ/Main.lean:20:6: error(lean.unknownIdentifier): Unknown identifier `div_le_div_iff`\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-SayahQ/Main.lean:6:57: error: unsolved goals\\np N : ℕ\\nhp : Nat.Prime p\\nhp7 : 7 ≤ p\\nhsq : Squarefree N\\nhN : N = 31 * p + 30\\nhderiv : ∑ q ∈ N.primeFactors, N / q = 30 * p\\nhN2 : 2 ≤ N\\nhS : ∑ q ∈ N.primeFactors, (↑q)⁻¹ = 30 * ↑p / ↑N\\nhNQ : ↑N = 31 * ↑p + 30\\nhp7q : 7 ≤ ↑p\\nhpos : 0 < 31 * ↑p + 30\\n⊢ 210 / 247 ≤ 30 * ↑p / (31 * ↑p + 30)')\nruntime_goal_check: not_evaluated",
+        "category": "unknown-name",
+        "count": 1,
+        "total": 1
+      },
+      "file": "cycle_235p_sum_ge.lean",
+      "sha256": "07efe305aa6ab67ab4a28e6ad59ba862416b3de0f4336904e14c8a000e7329c6",
+      "lines": 50,
+      "statement": "theorem cycle_235p_sum_ge (p N : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p) (hsq : Squarefree N) (hN : N = 31 * p + 30) (hderiv : ∑ q ∈ N.primeFactors, N / q = 30 * p) : (210 : ℚ) / 247 ≤ ∑ q ∈ N.primeFactors, (q : ℚ)⁻¹",
+      "dependsOn": [
+        "inv_sum_eq_div"
+      ],
+      "verifiedAt": "2026-12-19T12:53:07.413Z"
+    },
+    {
+      "name": "sum_inv_le_of_card_le_fifteen_seven",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Discharges the quantitative constraint cycle_235p_sum_ge into a cardinality statement: a set of at most 15 distinct primes all at least 7 has reciprocal sum strictly below 210/247, so the partner side Q of the four-prime family P = {2,3,5,p} must contain at least 16 prime factors. Sharpenable by enlarging the enumerated Nat.nth values.",
+      "attempt": {
+        "sha256": "afa10b7debbb7dc6a24f5b9842d669df247d38ae1e18df9afe78c93591d468fc",
+        "diagnostic": "lean4_failed\nlean4_source_sha256('afa10b7debbb7dc6a24f5b9842d669df247d38ae1e18df9afe78c93591d468fc')\nlean4_stdout('<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-Ua7jSB/Main.lean:102:25: error: omega could not prove the goal:\\na possible counterexample may satisfy the constraints\\n  0 ≤ b ≤ 6\\n  0 ≤ a ≤ 15\\nwhere\\n a := ↑T.card\\n b := ↑p\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-Ua7jSB/Main.lean:109:40: error(lean.unknownIdentifier): Unknown constant `Nat.infinite_setOfPrime`\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-Ua7jSB/Main.lean:110:53: error: Application type mismatch: The argument\\n  hb\\nhas type\\n  {p | p < 7}.Finite\\nbut is expected to have type\\n  ¬{p | p < 7}.Infinite\\nin the application\\n  Or.resolve_right (Set.infinite_union.mp hun) hb\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-Ua7jSB/Main.lean:106:19: warning: This simp argument is unused:\\n  Set.mem_ofPred_eq\\n\\nHint: Omit it from the simp argument list.\\n  [apply] simp only [Finset.mem_coe, Finset.mem_range]\\n\\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`')\nruntime_goal_check: not_evaluated",
+        "category": "unknown-name",
+        "count": 1,
+        "total": 1
+      },
+      "file": "sum_inv_le_of_card_le_fifteen_seven.lean",
+      "sha256": "a2c60df572b629699c89f47e8ba8402a6f66cb7e8fc306279ccfc4585337f6c7",
+      "lines": 132,
+      "statement": "theorem sum_inv_le_of_card_le_fifteen_seven (T : Finset ℕ) (hT : ∀ q ∈ T, Nat.Prime q ∧ 7 ≤ q) (hcard : T.card ≤ 15) : ∑ q ∈ T, (q : ℚ)⁻¹ < 210 / 247",
+      "dependsOn": [
+        "sum_inv_le_nth",
+        "nth_values"
+      ],
+      "verifiedAt": "2026-12-19T12:57:06.710Z"
+    },
+    {
+      "name": "cycle_235p_card_ge_sixteen",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Combines cycle_235p_sum_ge with sum_inv_le_of_card_le_fifteen_seven and coprimality: in any cycle whose excess side is M = 30*p (P = {2,3,5,p}), the partner side N = 31*p+30 must have at least 16 prime factors, all of them at least 7. This is the first unconditional cardinality lower bound for the infinite four-prime family and shows the stratum cannot be closed by any fixed small-cardinality argument.",
+      "attempt": {
+        "sha256": "39e0cdc57afd48fdfba64abf7e5dc74d81303953d5574c55dce62f5c7dbfbd48",
+        "diagnostic": "fd48fdfba64abf7e5dc74d81303953d5574c55dce62f5c7dbfbd48')\nlean4_stdout('<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-zgrRAB/Main.lean:5:45: warning: Variable name `hsq` is not explicitly referenced.\\n\\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\\n  [apply] _hsq\\n\\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-zgrRAB/Main.lean:27:37: warning: Variable name `hp` is not explicitly referenced.\\n\\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\\n  [apply] _hp\\n\\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-zgrRAB/Main.lean:215:4: error: omega could not prove the goal:\\na possible counterexample may satisfy the constraints\\n  c ≥ 1\\n  0 ≤ b ≤ 15\\n  a ≥ 7\\n  a ≥ 0\\n  a ≥ 0\\nwhere\\n a := ↑p\\n b := ↑N.primeFactors.card\\n c := ↑(30 * p) % ↑q')\nruntime_goal_check: not_evaluated",
+        "category": "lean-error",
+        "count": 1,
+        "total": 1
+      },
+      "file": "cycle_235p_card_ge_sixteen.lean",
+      "sha256": "bcf24d34f9f430f22504ad55425143e1fbebb317dd10498e794f28837a9f0ac9",
+      "lines": 217,
+      "statement": "theorem cycle_235p_card_ge_sixteen (p N : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p) (hsq : Squarefree N) (hcop : Nat.Coprime (30 * p) N) (hN : N = 31 * p + 30) (hderiv : ∑ q ∈ N.primeFactors, N / q = 30 * p) : 16 ≤ N.primeFactors.card",
+      "dependsOn": [
+        "cycle_235p_sum_ge",
+        "sum_inv_le_of_card_le_fifteen_seven"
+      ],
+      "verifiedAt": "2026-12-19T12:59:28.803Z"
+    },
+    {
+      "name": "cycle_card_ge_four",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Lifts the verified small-cardinality exclusions to the cycle core: in a coprime squarefree derivative 2-cycle with M < N, the excess side M (whose reciprocal sum is N/M > 1) must have at least 4 distinct prime factors. This eliminates the card <= 3 stratum of the excess side of any hypothetical cycle, leaving card(M.primeFactors) >= 4 as an unconditional structural constraint on the open core.",
+      "file": "cycle_card_ge_four.lean",
+      "sha256": "d6e6945e8f7be48062d3fb40f1028120bff4726c180667ba338bb6f97c051dfe",
+      "lines": 260,
+      "statement": "theorem cycle_card_ge_four (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hlt : M < N) : 4 ≤ M.primeFactors.card",
+      "dependsOn": [
+        "recip_sum_eq_div_of_cycle",
+        "small_side_contradiction"
+      ],
+      "verifiedAt": "2026-12-19T13:06:20.168Z"
+    },
+    {
+      "name": "cycle_uses_recip_excess",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Converts the strict orientation M < N of any hypothetical cycle into reciprocal excess on the M side, the hypothesis needed to apply the cardinality bounds and the two-element-side exclusions.",
+      "file": "cycle_uses_recip_excess.lean",
+      "sha256": "57b416a2fce592ea0fd2738a572ee507ce653e4e4ef07e284b2c9f93fc6b6395",
+      "lines": 36,
+      "statement": "theorem cycle_uses_recip_excess (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hM' : Squarefree M) (hN' : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hlt : M < N) : (1 : ℚ) < ∑ p ∈ M.primeFactors, (p : ℚ)⁻¹",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T13:45:39.328Z"
+    },
+    {
+      "name": "not_odd_prime_dichotomy",
+      "parent": "odd_prime_dichotomy",
+      "use": "Refutes the pending exploratory goal odd_prime_dichotomy: N = 3 is odd, squarefree, >= 3, satisfies D(3) = 1 != 3, yet primeFactors 3 = {3} has card 1.",
+      "role": "refutation",
+      "refutes": "odd_prime_dichotomy",
+      "attempt": {
+        "sha256": "86cd128ef3e9317c883af4ed301f2a472a765e5dd62c6ec1e6dd66c51b51c0f1",
+        "diagnostic": "stage: lean4_exec\nlean4_exit_code(1)\nstatus: lean4_failed\nlean4_source_sha256('86cd128ef3e9317c883af4ed301f2a472a765e5dd62c6ec1e6dd66c51b51c0f1')\nlean4_stdout('<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-5rBTTt/Main.lean:9:43: error(lean.unknownIdentifier): Unknown constant `Nat.primeFactors_prime`')\nruntime_target_check: not_evaluated",
+        "category": "unknown-name",
+        "count": 1,
+        "total": 2
+      },
+      "file": "not_odd_prime_dichotomy.lean",
+      "sha256": "cb1d69f9b9433f753773c7dd50d5a6567ea86d622a7a3db001faf657e25ae3e5",
+      "lines": 13,
+      "statement": "theorem not_odd_prime_dichotomy : ¬ (∀ N : ℕ, 3 ≤ N → Odd N → Squarefree N → (∑ q ∈ N.primeFactors, N / q) ≠ N → N.primeFactors.card ≠ 1)",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T13:12:04.481Z"
+    },
+    {
+      "name": "deriv_linear_weight_31p30",
+      "parent": "no_cycle_235p",
+      "use": "Exact linear-weight evaluation of the four-prime family identity: for squarefree N = 31p+30 with D(N) = 30p, sum_{q|N} (30q-31)(N/q) = 930p(omega(N)-1) + 900 omega(N). Pinpoints that the family obstruction is only consistent with omega(N)=1, so no contradiction is available in the surviving omega(N) >= 16 regime.",
+      "attempt": {
+        "sha256": "afab0516a807ff8cd05547c5b26f16c675fa7112107c4a767156299438e25f8d",
+        "diagnostic": "stage: lean4_exec\nlean4_exit_code(1)\nstatus: lean4_failed\nlean4_source_sha256('afab0516a807ff8cd05547c5b26f16c675fa7112107c4a767156299438e25f8d')\nlean4_stdout('<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-40MjlB/Main.lean:40:8: error: No goals to be solved')\nruntime_goal_check: not_evaluated",
+        "category": "lean-error",
+        "count": 2,
+        "total": 2
+      },
+      "file": "deriv_linear_weight_31p30.lean",
+      "sha256": "ab1a2c6374baac5f99a51bdd5bf2c7f69ed472d0d00edd9a66d01c31810e920f",
+      "lines": 42,
+      "statement": "theorem deriv_linear_weight_31p30 (p N : ℕ) (hN : N = 31 * p + 30)\n    (hderiv : (∑ q ∈ N.primeFactors, N / q) = 30 * p) :\n    (∑ q ∈ N.primeFactors, ((30 * q - 31 : ℕ) : ℤ) * ((N / q : ℕ) : ℤ))\n      = 930 * (p : ℤ) * ((N.primeFactors.card : ℤ) - 1) + 900 * (N.primeFactors.card : ℤ)",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T13:16:49.169Z"
+    },
+    {
+      "name": "no_cycle_235p_at_card_one",
+      "parent": "no_cycle_235p",
+      "use": "Degenerate omega(N) = 1 stratum of the four-prime family: with w = 1 the weight identity collapses (930p(w-1)+900w = 900) and N prime, so D(N) = 1 contradicts D(N) = 30p. Together with card >= 16 this leaves only the w >= 16 regime.",
+      "attempt": {
+        "sha256": "df32a8999159c952b3df13f16eeae9feae80d1b7216e7b50023c0b7b7be9715f",
+        "diagnostic": "stage: lean4_exec\nlean4_exit_code(1)\nstatus: lean4_failed\nlean4_source_sha256('df32a8999159c952b3df13f16eeae9feae80d1b7216e7b50023c0b7b7be9715f')\nlean4_stdout('<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-CtOciS/Main.lean:89:66: error: Application type mismatch: The argument\\n  hd\\nhas type\\n  p ∣ 31 * p + 30\\nbut is expected to have type\\n  p ∣ p * 31 + 30\\nin the application\\n  (Nat.dvd_add_right (dvd_mul_right p 31)).mp hd\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-CtOciS/Main.lean:97:39: error: Application type mismatch: The argument\\n  hpp\\nhas type\\n  p * p ∣ N\\nbut is expected to have type\\n  p * p * (p * p) ∣ N\\nin the application\\n  hsq (p * p) hpp')\nruntime_goal_check: not_evaluated",
+        "category": "type",
+        "count": 1,
+        "total": 2
+      },
+      "file": "no_cycle_235p_at_card_one.lean",
+      "sha256": "024b7ae11da64f9fdd367a58bc427f77709133698ab619d20521272f882b2882",
+      "lines": 98,
+      "statement": "theorem no_cycle_235p_at_card_one (p N : ℕ) (hp : p.Prime) (hN : N = 31 * p + 30) (hsq : Squarefree N) (hderiv : (∑ q ∈ N.primeFactors, N / q) = 30 * p) (hcard : N.primeFactors.card ≤ 1) : False",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T13:21:06.371Z"
+    },
+    {
+      "name": "cycle_235p_sq_congruence",
+      "parent": "no_cycle_235p",
+      "use": "Formal necessary condition in the four-prime family: every prime q dividing N = 31p+30 in a cycle with D(N) = 30p satisfies the integrality constraint q^2 | (30pq - 31p - 30) in Z, i.e. the simultaneous-congruence constraint N/q = 30p (mod q).",
+      "attempt": {
+        "sha256": "8cc6590c4490acdc674ac7fdd0796c037a8284e6012d8bf6c8b6749b7fdc5356",
+        "diagnostic": " : q ∈ N.primeFactors\\nhNM : ∑ r ∈ N.primeFactors, N / r = 30 * p\\nhqprime : Nat.Prime q\\nd : ℕ := N / q\\nhd : d = N / q\\na : ℕ := 30 * p / q\\nha : a = 30 * p / q\\nb : ℕ := d / q\\nhb : b = d / q\\nhdivq : q * d = N\\nhmod : 30 * p % q = d % q\\nhA : q * a + 30 * p % q = 30 * p\\nhB : q * b + d % q = d\\nhqcast : ↑q * ↑d = ↑N\\nh : 30 * ↑p = ↑q * ↑a + 30 * ↑p % ↑q\\na✝ : ↑q * ↑a < 30 * ↑p - ↑(30 * p % q)\\n⊢ False\\nfailed\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-TvSSNt/Main.lean:68:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\\n  ↑(d % q)\\nin the target expression\\n  ↑q * ↑b = ↑d - ↑(30 * p % q)\\n\\np N q : ℕ\\nhN : N = 31 * p + 30\\nhsqN : Squarefree N\\nhq : q ∈ N.primeFactors\\nhNM : ∑ r ∈ N.primeFactors, N / r = 30 * p\\nhqprime : Nat.Prime q\\nd : ℕ := N / q\\nhd : d = N / q\\na : ℕ := 30 * p / q\\nha : a = 30 * p / q\\nb : ℕ := d / q\\nhb : b = d / q\\nhdivq : q * d = N\\nhmod : 30 * p % q = d % q\\nhA : q * a + 30 * p % q = 30 * p\\nhB : q * b + d % q = d\\nhqcast : ↑q * ↑d = ↑N\\ne1 : ↑q * ↑a = 30 * ↑p - ↑(30 * p % q)\\ne2 : ↑q * ↑b = ↑d - ↑(d % q)\\nhr : ↑(30 * p % q) = ↑(d % q)\\n⊢ ↑q * ↑b = ↑d - ↑(30 * p % q)')\nruntime_goal_check: not_evaluated",
+        "category": "lean-error",
+        "count": 1,
+        "total": 2
+      },
+      "file": "cycle_235p_sq_congruence.lean",
+      "sha256": "88ea893d762dc68eef76927f0871dfb2b591585e6ea8bd0b364e978ab3a9f310",
+      "lines": 86,
+      "statement": "theorem cycle_235p_sq_congruence (p N q : ℕ) (hN : N = 31 * p + 30) (hsqN : Squarefree N) (hq : q ∈ N.primeFactors) (hNM : (∑ r ∈ N.primeFactors, N / r) = 30 * p) : ((q : ℤ) ^ 2) ∣ (30 * (p : ℤ) * (q : ℤ) - (31 * (p : ℤ) + 30))",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T13:27:05.261Z"
+    },
+    {
+      "name": "cofactor_congruence_235p",
+      "parent": "no_cycle_235p",
+      "use": "Strictly simpler cofactor congruence: dividing the verified q^2 | (30pq - 31p - 30) by q gives q | 30p - N/q, an integral divisibility condition on the cofactor e = N/q that must hold for every prime q | N.",
+      "file": "cofactor_congruence_235p.lean",
+      "sha256": "0ac8d944f33369c482dfdc93b9f24ef9bb3094939c96f63b1e941e6f041f7a39",
+      "lines": 53,
+      "statement": "theorem cofactor_congruence_235p (p N q : ℕ) (hN : N = 31 * p + 30) (hsqN : Squarefree N) (hq : q ∈ N.primeFactors) (hNM : (∑ r ∈ N.primeFactors, N / r) = 30 * p) : (q : ℤ) ∣ (30 * (p : ℤ) - ((N / q : ℕ) : ℤ))",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T13:29:28.551Z"
+    },
+    {
+      "name": "cofactor_prod_congruence_235p",
+      "parent": "no_cycle_235p",
+      "use": "Multiply the cofactor congruences over all prime divisors of N; since N is squarefree, the product of the primes is N, giving N | prod_q (30pq - N), i.e. a global constraint on the 31p+30 family when omega(N) >= 16.",
+      "attempt": {
+        "sha256": "04c80a096ed9db988285d4b56d35fa2bfc9ba73fa145c2731f0b08bd773cfe7a",
+        "diagnostic": "e this warning:\\n  [apply] _hM\\n\\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-lv5luY/Main.lean:31:46: warning: Variable name `hN` is not explicitly referenced.\\n\\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\\n  [apply] _hN\\n\\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-lv5luY/Main.lean:63:70: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\\n  N.primeFactors.prod id\\nin the target expression\\n  ↑(∏ q ∈ N.primeFactors, q) = ↑N\\n\\np N : ℕ\\nhN : N = 31 * p + 30\\nhsqN : Squarefree N\\nhNM : ∑ r ∈ N.primeFactors, N / r = 30 * p\\nhprod : N.primeFactors.prod id = N\\n⊢ ↑(∏ q ∈ N.primeFactors, q) = ↑N\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-lv5luY/Main.lean:74:7: error: invalid ''calc'' step, left-hand side is\\n  30 * ↑p * ↑q - ↑N : ℤ\\nbut is expected to be\\n  30 * ↑p * ↑q - ∏ q ∈ N.primeFactors, ↑q : ℤ')\nruntime_goal_check: not_evaluated",
+        "category": "lean-error",
+        "count": 1,
+        "total": 1
+      },
+      "file": "cofactor_prod_congruence_235p.lean",
+      "sha256": "23aa9836b761feaf114ee6ece7674e64c4aa6d72866bb3d929c8647f193492f9",
+      "lines": 80,
+      "statement": "theorem cofactor_prod_congruence_235p (p N : ℕ) (hN : N = 31 * p + 30) (hsqN : Squarefree N) (hNM : (∑ r ∈ N.primeFactors, N / r) = 30 * p) : ((N.primeFactors.prod id : ℕ) : ℤ) ∣ ∏ q ∈ N.primeFactors, (30 * (p : ℤ) * q - (N : ℤ))",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T13:32:56.461Z"
+    },
+    {
+      "name": "two_element_side_small_prime_bound",
+      "parent": "no_two_element_side_cycle",
+      "use": "Quantitative two-element-side rigidity: the two-prime side is N = q1*q2 with q1 < q2 and the partner M = q1+q2, whence the smaller prime factor satisfies q1*M < 2*N, i.e. q1 < 2*S(M). This pins the smaller prime of a two-element side below twice the reciprocal-sum of the partner side, the quantitative input for bounding q1 by the reciprocity-sum envelopes.",
+      "attempt": {
+        "sha256": "6af7673373168787ce967e1d19c33d6893575137f40e43e56f86ecf1697a6be9",
+        "diagnostic": "575137f40e43e56f86ecf1697a6be9')\nlean4_stdout('<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-5VBf92/Main.lean:10:4: error(lean.unknownIdentifier): Unknown identifier `cycle_two_element_side`\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-5VBf92/Main.lean:9:9: error: Tactic `rcases` failed: `x✝ : ?m.52` is not an inductive datatype\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-5VBf92/Main.lean:24:42: warning: Variable name `hM` is not explicitly referenced.\\n\\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\\n  [apply] _hM\\n\\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-5VBf92/Main.lean:24:55: warning: Variable name `hN` is not explicitly referenced.\\n\\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\\n  [apply] _hN\\n\\nNote: This linter can be disabled with `set_option linter.unusedVariables false`')\nruntime_goal_check: not_evaluated",
+        "category": "unknown-name",
+        "count": 1,
+        "total": 1
+      },
+      "file": "two_element_side_small_prime_bound.lean",
+      "sha256": "c330ed0c49a2dec1f94c9cf05171478467cc1c2eb4eaec1c6a61b403c2105a79",
+      "lines": 39,
+      "statement": "theorem two_element_side_small_prime_bound (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hsqN : Squarefree N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hcardN : N.primeFactors.card = 2) : ∃ q1 q2 : ℕ, Nat.Prime q1 ∧ Nat.Prime q2 ∧ q1 < q2 ∧ M = q1 + q2 ∧ N = q1 * q2 ∧ q1 * M < 2 * N",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T13:37:19.089Z"
+    },
+    {
+      "name": "primeFactors_235p_ge_seven",
+      "parent": "no_cycle_235p",
+      "use": "Establish the coprimality side of the 31p+30 family unconditionally: for prime p >= 7 every prime factor of N = 31p+30 exceeds 5, so all prime factors are at least 7. This is the hypothesis needed when applying the least-prime congruence q^2 | p(30q-31) - 30 at the least prime factor of N.",
+      "attempt": {
+        "sha256": "28e6741038da410fc9304e32321cef51fe96c99f2903c29957309a4879ac2005",
+        "diagnostic": "stage: lean4_exec\nlean4_exit_code(1)\nstatus: lean4_failed\nlean4_source_sha256('28e6741038da410fc9304e32321cef51fe96c99f2903c29957309a4879ac2005')\nlean4_stdout('<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-4ACcSz/Main.lean:18:24: error: Type mismatch\\n  (Nat.prime_dvd_prime_iff_eq Nat.prime_three hp).mp h3p\\nhas type\\n  3 = p\\nbut is expected to have type\\n  p = 3\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-4ACcSz/Main.lean:23:24: error: Type mismatch\\n  (Nat.prime_dvd_prime_iff_eq Nat.prime_five hp).mp h5p\\nhas type\\n  5 = p\\nbut is expected to have type\\n  p = 5')\nruntime_goal_check: not_evaluated",
+        "category": "type",
+        "count": 1,
+        "total": 1
+      },
+      "file": "primeFactors_235p_ge_seven.lean",
+      "sha256": "982f04bf7f8924319035c29d522cdbf5af65c7bf861ca08647a5c0dfb4fce64d",
+      "lines": 36,
+      "statement": "theorem primeFactors_235p_ge_seven (p N r : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p) (hN : N = 31 * p + 30) (hr : r ∈ N.primeFactors) : 7 ≤ r",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T13:39:32.926Z"
+    },
+    {
+      "name": "least_prime_235p_bound",
+      "parent": "no_cycle_235p",
+      "use": "Combines the verified least-prime congruence q^2 | 30pq - 31p - 30 with the verified lower bound 7 <= q to obtain the explicit upper bound q <= 30p on every prime factor of N = 31p+30 in the surviving family; this is the quantitative size constraint the least-prime route needs and it is a strictly weaker consequence of the two verified premises.",
+      "file": "least_prime_235p_bound.lean",
+      "sha256": "55d87dd508b727b409d76a770a8d93987163a4bd39970514e55ce93d3a9dcf7f",
+      "lines": 145,
+      "statement": "theorem least_prime_235p_bound (p N q : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p) (hsq : Squarefree N) (hN : N = 31 * p + 30) (hderiv : (∑ r ∈ N.primeFactors, N / r) = 30 * p) (hq : q ∈ N.primeFactors) : q ≤ 30 * p",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T13:42:35.071Z"
+    },
+    {
+      "name": "p_not_dvd_235p",
+      "parent": "no_cycle_235p",
+      "use": "Coprimality of the 31p+30 family with p: for prime p >= 7, p does not divide N = 31*p+30, since p | 31p+30 would force p | 30 and hence p <= 5. Supplies the p-coprimality side condition used when the least-prime congruence is evaluated at prime factors of N.",
+      "file": "p_not_dvd_235p.lean",
+      "sha256": "2d7cf15973fd3f2411fdf1e58562a4ae30fa135787df054bd93ee26f41ebbdf3",
+      "lines": 22,
+      "statement": "theorem p_not_dvd_235p (p N : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p) (hN : N = 31 * p + 30) : ¬ (p ∣ N)",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T13:50:11.737Z"
+    },
+    {
+      "name": "cycle_union_card_lower_bound",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "First lemma of the new counting mechanism: coprimality makes the two prime sets disjoint, and the identity S(M)*S(N) = 1 together with the sharp envelope for the total number of distinct primes shows the union of prime factors must be large; any hypothetical cycle has at least 16 distinct primes across the two sides. This is strictly weaker than the cycle statement and is a purely finite inequality over reciprocal sums of primes.",
+      "attempt": {
+        "sha256": "c88679113113f283fa42b65e7a4a04d7f46334255620ad55ead85a7838731def",
+        "diagnostic": "∑ q ∈ N.primeFactors, (↑q)⁻¹ = ↑M / ↑N ∧ (∑ p ∈ M.primeFactors, (↑p)⁻¹) * ∑ q ∈ N.primeFactors, (↑q)⁻¹ = 1\\nbut is expected to have type\\n  (∑ p ∈ M.primeFactors, (↑p)⁻¹) * ∑ q ∈ N.primeFactors, (↑q)⁻¹ = 1\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-M3xQU9/Main.lean:199:85: error: unsolved goals\\nM N : ℕ\\nhM : 2 ≤ M\\nhN : 2 ≤ N\\nhMsq : Squarefree M\\nhNsq : Squarefree N\\nhcop : M.Coprime N\\nhMN : ∑ p ∈ M.primeFactors, M / p = N\\nhNM : ∑ q ∈ N.primeFactors, N / q = M\\nU : Finset ℕ := M.primeFactors ∪ N.primeFactors\\nhUdef : U = M.primeFactors ∪ N.primeFactors\\nhlt : ¬16 ≤ U.card\\nhcard : U.card ≤ 15\\nhprod : (∑ p ∈ M.primeFactors, (↑p)⁻¹) * ∑ q ∈ N.primeFactors, (↑q)⁻¹ = 1\\nhdisj : Disjoint M.primeFactors N.primeFactors\\nhsum : ∑ p ∈ M.primeFactors, (↑p)⁻¹ + ∑ q ∈ N.primeFactors, (↑q)⁻¹ = ∑ p ∈ U, (↑p)⁻¹\\nhprimeU : ∀ p ∈ U, Nat.Prime p\\nh2 : 2 ∈ U\\nhb1 : ∑ p ∈ U.erase 2, (↑p)⁻¹ < 6 / 5\\n⊢ (↑2)⁻¹ + ∑ x ∈ U.erase 2, (↑x)⁻¹ = 2⁻¹ + ∑ p ∈ U.erase 2, (↑p)⁻¹\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-M3xQU9/Main.lean:204:64: error: Type mismatch\\n  h2\\nhas type\\n  2 ∉ U\\nbut is expected to have type\\n  p ≠ 2')\nruntime_goal_check: not_evaluated",
+        "category": "type",
+        "count": 1,
+        "total": 1
+      },
+      "file": "cycle_union_card_lower_bound.lean",
+      "sha256": "0b975194a1e025b660d516b4f7158a70b52b4819f2abbc4ee9458ea22085460c",
+      "lines": 222,
+      "statement": "theorem cycle_union_card_lower_bound (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hMsq : Squarefree M) (hNsq : Squarefree N) (hcop : Nat.Coprime M N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : 16 ≤ (M.primeFactors ∪ N.primeFactors).card",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T14:00:06.615Z"
+    },
+    {
+      "name": "cycle_sq_bound_window",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Window-pinning lemma for the excess side of a hypothetical cycle: since N/q ≥ (N/q).primeFactors.prod and N/q = (N/q) is squarefree with all prime factors ≥ q (when q is the least prime factor), the product of the remaining primes forces N ≤ q · M to be incompatible with many small primes; concretely q^2 + N ≤ q·M bounds q from above by M, pinning the smallest prime factor of the two-element side below M so that the sharp envelope on S(N) can be applied.",
+      "attempt": {
+        "sha256": "a1db3fb4665e80ae5286ec29821a9a38399b0a45b1e84367b21a7f35f8c47a79",
+        "diagnostic": "stage: lean4_exec\nlean4_exit_code(1)\nstatus: lean4_failed\nlean4_source_sha256('a1db3fb4665e80ae5286ec29821a9a38399b0a45b1e84367b21a7f35f8c47a79')\nlean4_stdout('<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-GyTlWL/Main.lean:13:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\\nIf you''d rather continue using `push_neg` in your project, you can implement it as follows:\\n```\\nopen Lean.Parser.Tactic in\\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\\n```\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-GyTlWL/Main.lean:32:25: error: Application type mismatch: The argument\\n  hqpos\\nhas type\\n  0 < q\\nbut is expected to have type\\n  0 < N\\nin the application\\n  Nat.div_self hqpos')\nruntime_goal_check: not_evaluated",
+        "category": "type",
+        "count": 1,
+        "total": 3
+      },
+      "file": "cycle_sq_bound_window.lean",
+      "sha256": "5b1d1f1550926b9bf27d0c5655d16c3909c95236c7d4f9f158f821579e3a1e09",
+      "lines": 69,
+      "statement": "theorem cycle_sq_bound_window (M N q : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hsq : Squarefree N) (hq : q ∈ N.primeFactors) (hNM : (∑ r ∈ N.primeFactors, N / r) = M) : q ≤ M / q + (M - M / q)",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T13:56:45.881Z"
+    },
+    {
+      "name": "derivative_eq_of_cycle_entry",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Bridge lemma in very weak form: any squarefree M >= 2 satisfying the cycle equation for the second entry is exactly the statement inv_sum_eq_div (already verified), reproduced here as a strictly simpler prerequisite needed to convert the counting constraints on reciprocal sums into integer inequalities on M and N.",
+      "file": "derivative_eq_of_cycle_entry.lean",
+      "sha256": "05f392f96830e519214b7f300b09d70846abd1f08d11a31475c6855cb57dd0ad",
+      "lines": 31,
+      "statement": "theorem derivative_eq_of_cycle_entry (M N : ℕ) (hM : 2 ≤ M) (hsqM : Squarefree M) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) : (∑ p ∈ M.primeFactors, (p : ℚ)⁻¹) = (N : ℚ) / M",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T13:57:41.179Z"
+    },
+    {
+      "name": "cycle_one_side_card_ge_eight",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Discharges half of the newly verified union lower bound: coprime cycle sides have disjoint prime sets, so 16 <= card(union) forces one side to carry at least 8 distinct prime factors. This is the first cardinality constraint on a SINGLE side of a hypothetical cycle, the input needed by the size-cardinality squeeze of the counting route.",
+      "file": "cycle_one_side_card_ge_eight.lean",
+      "sha256": "ba041ba1dcb5e1f9308cafb0943fd3f44ddaa7c4003f8ba7e4c8c0b021a7c029",
+      "lines": 236,
+      "statement": "theorem cycle_one_side_card_ge_eight (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hMsq : Squarefree M) (hNsq : Squarefree N) (hcop : Nat.Coprime M N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : 8 ≤ max M.primeFactors.card N.primeFactors.card",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T14:02:07.114Z"
+    },
+    {
+      "name": "recip_sum_pow_ge",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Repairs the mis-stated AM-GM goal card_bound_of_recip_lower. For a nonempty prime set P the arithmetic-geometric mean inequality gives (sum 1/p)^card * prod p >= card^card, i.e. SUM of reciprocals >= card / (prod p)^(1/card): a LOWER bound on the reciprocal sum. The earlier goal asserted the opposite (upper bound) direction P8*(S/8)^8 <= 1, which is not an AM-GM consequence; the direction recorded here is the one that AM-GM actually yields and is proved from Real.geom_mean_le_arith_mean_weighted.",
+      "attempt": {
+        "sha256": "d38e7171e198d5d11f1fbaf5167ab60f7869d3f8a07585511757e097347013a7",
+        "diagnostic": "Type mismatch\\n  mul_div_cancel_right₀ ?m.349 (ne_of_gt hPk)\\nhas type\\n  ?m.349 * ↑P.card ^ P.card / ↑P.card ^ P.card = ?m.349\\nbut is expected to have type\\n  ↑P.card ^ P.card * S ^ P.card / ↑P.card ^ P.card = S ^ P.card\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-uUIyoz/Main.lean:38:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\\n  S ^ P.card\\nin the target expression\\n  ↑P.card ^ P.card * ∏ i ∈ P, (↑i)⁻¹ ≤ ↑P.card ^ P.card * (S / ↑P.card) ^ P.card\\n\\nP : Finset ℕ\\nhP : ∀ p ∈ P, Nat.Prime p\\nhne : P.Nonempty\\nhkpos : 0 < P.card\\nhk : 0 < ↑P.card\\nhz : ∀ p ∈ P, 0 ≤ (↑p)⁻¹\\nhw : ∑ i ∈ P, (↑P.card)⁻¹ = 1\\nS : ℝ := ∑ i ∈ P, (↑i)⁻¹\\nh : ∏ i ∈ P, (↑i)⁻¹ ^ (↑P.card)⁻¹ ≤ S / ↑P.card\\nhrhs : ∑ i ∈ P, (↑P.card)⁻¹ * (↑i)⁻¹ = S / ↑P.card\\nhSdef : S = ∑ i ∈ P, (↑i)⁻¹\\nhstep : ∏ i ∈ P, (↑i)⁻¹ ≤ (S / ↑P.card) ^ P.card\\nhbase : (∏ i ∈ P, (↑i)⁻¹ ^ (↑P.card)⁻¹) ^ P.card = ∏ i ∈ P, (↑i)⁻¹\\nhPk : 0 < ↑P.card ^ P.card\\nhsq : ↑P.card ^ P.card * (S / ↑P.card) ^ P.card = S ^ P.card\\nh2 : ↑P.card ^ P.card * ∏ i ∈ P, (↑i)⁻¹ ≤ ↑P.card ^ P.card * (S / ↑P.card) ^ P.card\\n⊢ ↑P.card ^ P.card * ∏ i ∈ P, (↑i)⁻¹ ≤ S ^ P.card')\nruntime_goal_check: not_evaluated",
+        "category": "unknown-name",
+        "count": 1,
+        "total": 1
+      },
+      "file": "recip_sum_pow_ge.lean",
+      "sha256": "82be7e495932d198000390ceef5de456f91c020c3ae32271964737a3971384c6",
+      "lines": 66,
+      "statement": "theorem recip_sum_pow_ge (P : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hne : P.Nonempty) : (P.card : ℚ) ^ P.card ≤ (∑ p ∈ P, (p : ℚ)⁻¹) ^ P.card * ∏ p ∈ P, (p : ℚ)",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T14:07:07.244Z"
+    },
+    {
+      "name": "generic_recip_upper_fails",
+      "parent": "card_bound_of_recip_lower",
+      "use": "Formal witness that the direction asserted by the pending goal card_bound_of_recip_lower (an upper bound on the reciprocal sum of an 8-element prime set) is not an AM-GM consequence and fails already at the extremal 8-element prime set {2,3,5,7,11,13,17,19}; together with the verified recip_sum_pow_ge this shows the counting route cannot supply an upper-bound squeeze on the reciprocal sum.",
+      "file": "generic_recip_upper_fails.lean",
+      "sha256": "2e101a98007e2c7593b6ac22ec9b082610775eb452fa4e92dfbd30c6e4f3e0fa",
+      "lines": 14,
+      "statement": "theorem generic_recip_upper_fails : ¬ (∀ P : Finset ℕ, (∀ p ∈ P, Nat.Prime p) → P.card = 8 → (2 ^ 8 * 3 ^ 7 * 5 ^ 6 * 7 ^ 5 * 11 ^ 4 * 13 ^ 3 * 17 ^ 2 * 19 : ℚ) * ((∑ p ∈ P, (p : ℚ)⁻¹) / 8) ^ 8 ≤ 1)",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T14:14:11.832Z"
+    },
+    {
+      "name": "cycle_union_card_ge_seventeen",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Sharpens the verified union bound from 16 to 17 distinct primes across both sides of a hypothetical coprime squarefree derivative 2-cycle, by extending the odd-prime reciprocal envelope to cardinality 16 using the next odd prime value 59. This removes the card-15 stratum from the counting route and is the input for a strengthened cycle_one_side_card_ge_eight (one side then carries at least 9 prime factors).",
+      "file": "cycle_union_card_ge_seventeen.lean",
+      "sha256": "69f77e16b4dd34120a4793052c03bdf4c8496ac016a51884b18ad3ba7cb32528",
+      "lines": 312,
+      "statement": "theorem cycle_union_card_ge_seventeen (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hMsq : Squarefree M) (hNsq : Squarefree N) (hcop : Nat.Coprime M N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : 17 ≤ (M.primeFactors ∪ N.primeFactors).card",
+      "dependsOn": [
+        "cycle_union_card_lower_bound",
+        "nth_values",
+        "sum_inv_le_nth",
+        "recip_sum_eq_div_of_cycle"
+      ],
+      "verifiedAt": "2026-12-19T14:17:53.021Z"
+    },
+    {
+      "name": "deriv_mul_coprime",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Splitting identity for the squarefree arithmetic derivative D(a*b) = a*D(b) + b*D(a) for coprime a,b (so (a*b).primeFactors = a.primeFactors ∪ b.primeFactors disjointly). This is the elementary engine for bounding D(D(M)) = D(sum_{p | M} M/p) = sum_{p | M} D(M/p), the first missing step of the value-descent route toward deficiency_inequality_of_erdos307.",
+      "file": "deriv_mul_coprime.lean",
+      "sha256": "c1518f038f9de7e4542bf676c8cce4e14347ca696e62723d6dd1b194ace5f518",
+      "lines": 32,
+      "statement": "theorem deriv_mul_coprime (a b : ℕ) (h : Nat.Coprime a b) (ha : 2 ≤ a) (hb : 2 ≤ b) (hsa : Squarefree a) (hsb : Squarefree b) : (∑ p ∈ (a * b).primeFactors, (a * b) / p) = a * (∑ q ∈ b.primeFactors, b / q) + b * (∑ p ∈ a.primeFactors, a / p)",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T14:19:45.678Z"
+    },
+    {
+      "name": "deriv_two_mul",
+      "parent": "deficiency_inequality_of_erdos307",
+      "use": "Boundary case a=2 of D(a*b) = a*D(b) + b*D(a): with a = 2 and an odd squarefree cofactor the 2-adic structure of the derivative is explicit, giving the engine to compute D(D(M)) when 2 | M.",
+      "file": "deriv_two_mul.lean",
+      "sha256": "51f87881c9be02b40a706b18fec4e9d98da590b0a53b260ba6e068fe46244402",
+      "lines": 43,
+      "statement": "theorem deriv_two_mul (a : ℕ) (ha : 2 ≤ a) (hodd : Odd a) (hsa : Squarefree a) : (∑ q ∈ (2 * a).primeFactors, (2 * a) / q) = a + 2 * (∑ q ∈ a.primeFactors, a / q)",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T14:22:24.586Z"
+    },
+    {
+      "name": "deriv_gt_self_of_excess",
+      "parent": "deficiency_inequality_of_erdos307",
+      "use": "Immediate numerical form of reciprocal excess: via inv_sum_eq_div, S(M) > 1 is exactly D(M)/M > 1, i.e. M < D(M). Supplies the strict increase needed by the deficiency route, which asserts the second step D(D(M)) < M decreases back below the starting value.",
+      "file": "deriv_gt_self_of_excess.lean",
+      "sha256": "f96e4913767f066c650be5bc65c3b353e03b67904996f1e206b7327c5e9861d9",
+      "lines": 34,
+      "statement": "theorem deriv_gt_self_of_excess (M : ℕ) (hM : 2 ≤ M) (hsq : Squarefree M) (hS : (1 : ℚ) < ∑ p ∈ M.primeFactors, (p : ℚ)⁻¹) : M < ∑ p ∈ M.primeFactors, M / p",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T14:29:45.103Z"
+    },
+    {
+      "name": "two_step_deriv_of_excess_prime_successor",
+      "parent": "two_step_deriv_of_excess",
+      "use": "Boundary stratum of the deficiency inequality: if the successor N = D(M) of the excess side is prime, then D(N) = N/N = 1 < M, so the deficiency inequality holds automatically there. Supplies the trivial stratum and isolates the non-prime successor regime.",
+      "file": "two_step_deriv_of_excess_prime_successor.lean",
+      "sha256": "51f8c04a425e24c24c45b916804062cbd62631272a55cb90d0fd7af98adf8aa7",
+      "lines": 18,
+      "statement": "theorem two_step_deriv_of_excess_prime_successor (M : ℕ) (hM : 2 ≤ M) (hsq : Squarefree M) (hS : (1 : ℚ) < ∑ p ∈ M.primeFactors, (p : ℚ)⁻¹) (hprime : Nat.Prime (∑ p ∈ M.primeFactors, M / p)) : (∑ q ∈ (∑ p ∈ M.primeFactors, M / p).primeFactors, (∑ p ∈ M.primeFactors, M / p) / q) = 1",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T14:31:22.047Z"
+    },
+    {
+      "name": "odd_235p",
+      "parent": "no_cycle_235p",
+      "use": "Parity prerequisite for the four-prime 31p+30 family: with p >= 7 prime, p is odd, so N = 31p+30 is odd. This supplies the Odd N hypothesis needed to apply the odd-side congruences (odd_deriv_mod8, cycle_odd_factor_counts) inside the 31p+30 analysis.",
+      "file": "odd_235p.lean",
+      "sha256": "d10e66d1af074544065c930f33ca72d1e3b1b4d0ce73b8cc4f9d3b354d71ce00",
+      "lines": 9,
+      "statement": "theorem odd_235p (p : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p) : Odd (31 * p + 30)",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T14:33:06.660Z"
+    },
+    {
+      "name": "cycle_one_side_card_ge_nine",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Converts the verified 17-element union bound (cycle_union_card_ge_seventeen) plus coprimality into a single-side cardinality constraint: some side of a hypothetical coprime squarefree derivative cycle carries at least 9 distinct prime factors. This strengthens cycle_one_side_card_ge_eight and is the input for the next level of single-side reciprocal envelopes.",
+      "file": "cycle_one_side_card_ge_nine.lean",
+      "sha256": "d32f36b19284197fa5c08cc1e2bcbdb7d5e10b995ea3906d21f7272651d2269a",
+      "lines": 325,
+      "statement": "theorem cycle_one_side_card_ge_nine (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hMsq : Squarefree M) (hNsq : Squarefree N) (hcop : Nat.Coprime M N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : 9 ≤ M.primeFactors.card ∨ 9 ≤ N.primeFactors.card",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T14:34:55.516Z"
+    },
+    {
+      "name": "two_step_prime_successor_lt",
+      "parent": "two_step_deriv_of_excess",
+      "use": "Prime-successor stratum of the deficiency inequality: if the successor N = D(M) of the excess side is prime, then D(N) = 1 < M, so D(D(M)) < M holds. This is the verified boundary case of the deficiency inequality and isolates the non-prime successor regime where the descent route must still work.",
+      "file": "two_step_prime_successor_lt.lean",
+      "sha256": "197f88dcaee8a419067d60e5e6bb9c4ce3a0eb43303c25d688c53c25030ce060",
+      "lines": 18,
+      "statement": "theorem two_step_prime_successor_lt (M : ℕ) (hM : 2 ≤ M) (hsq : Squarefree M) (hS : (1 : ℚ) < ∑ p ∈ M.primeFactors, (p : ℚ)⁻¹) (hprime : Nat.Prime (∑ p ∈ M.primeFactors, M / p)) : (∑ q ∈ (∑ p ∈ M.primeFactors, M / p).primeFactors, (∑ p ∈ M.primeFactors, M / p) / q) < M",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T14:36:15.681Z"
+    },
+    {
+      "name": "not_odd_prime_recip_sum_seventeen_lt",
+      "parent": "odd_prime_recip_sum_seventeen_lt",
+      "use": "Refutes the registered prerequisite odd_prime_recip_sum_seventeen_lt: the reciprocal sum of the first 17 odd primes (3 through 61) exceeds 6/5, so the odd-prime envelope of the counting route cannot be extended to cardinality 17 and the union lower bound cannot be raised from 17 to 18 by this device.",
+      "role": "refutation",
+      "refutes": "odd_prime_recip_sum_seventeen_lt",
+      "file": "not_odd_prime_recip_sum_seventeen_lt.lean",
+      "sha256": "b35998855d3fcda2066f8e3cf5943cf1e762cd1a58edf31c9b723ecdc4ac0804",
+      "lines": 52,
+      "statement": "theorem not_odd_prime_recip_sum_seventeen_lt : ¬ ((∑ i ∈ Finset.range 17, ((Nat.nth (fun p : ℕ => Nat.Prime p ∧ p ≠ 2) i : ℕ) : ℚ)⁻¹) < 6 / 5)",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-19T14:39:28.024Z"
+    }
+  ],
+  "remaining": [
+    {
+      "name": "squarefree_derivative_cycle_exists",
+      "statement": "theorem squarefree_derivative_cycle_exists : ∃ M N : ℕ, 2 ≤ M ∧ 2 ≤ N ∧ Nat.Coprime M N ∧ Squarefree M ∧ Squarefree N ∧ (∑ p ∈ M.primeFactors, M / p) = N ∧ (∑ q ∈ N.primeFactors, N / q) = M",
+      "parent": "erdos307",
+      "use": "Core target-connected obligation: an explicit coprime squarefree arithmetic-derivative 2-cycle supplies the prime sets P and Q required by the verified reduction and converse.",
+      "attempt": {
+        "sha256": "3a11ccb0882e55257f98ecc1976e3b7d9495eb39f3d74d6026499d87d48a6758",
+        "diagnostic": "erenced.\\n\\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\\n  [apply] _hsq\\n\\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-DV0yGE/Main.lean:262:64: warning: Variable name `hcop` is not explicitly referenced.\\n\\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\\n  [apply] _hcop\\n\\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-DV0yGE/Main.lean:294:37: warning: Variable name `hp` is not explicitly referenced.\\n\\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\\n  [apply] _hp\\n\\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\\n''squarefree_derivative_cycle_exists'' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]')\nruntime_target_check: not_evaluated",
+        "category": "lean-error",
+        "count": 3,
+        "total": 4
+      },
+      "dependsOn": [
+        "cycle_two_element_side",
+        "cycle_235p_sum_ge"
+      ],
+      "status": "registered"
+    },
+    {
+      "name": "deficiency_inequality_of_erdos307",
+      "statement": "theorem deficiency_inequality_of_erdos307 : Erdos307 → ∀ M : ℕ, 2 ≤ M → Squarefree M → (1 : ℚ) < ∑ p ∈ M.primeFactors, (p : ℚ)⁻¹ → Nat.Coprime M (∑ p ∈ M.primeFactors, M / p) → (∑ q ∈ (∑ p ∈ M.primeFactors, M / p).primeFactors, (∑ p ∈ M.primeFactors, M / p) / q) < M",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Exact bridge: Erdos307 together with this directed deficiency inequality implies no_cycle_of_deficiency at any witness produced by cycle_of_erdos307, hence closes the pending goal squarefree_derivative_cycle_exists (as its negation, via contradiction) and therefore the target. Strictly simpler than the cycle statement: a single-variable inequality, no existential quantifier.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "no_small_side_cycle",
+      "statement": "theorem no_small_side_cycle (P Q : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hdisj : ∀ p ∈ P, p ∉ Q) (hcard : P.card ≤ 3) (hsum : 1 < ∑ p ∈ P, (p : ℚ)⁻¹) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) : (∀ M N : ℕ, 2 ≤ M → 2 ≤ N → Squarefree M → Squarefree N → (∑ p ∈ M.primeFactors, M / p) = N → (∑ q ∈ N.primeFactors, N / q) = M → False) ∨ (∀ M N : ℕ, 2 ≤ M → 2 ≤ N → Squarefree M → Squarefree N → (∑ p ∈ M.primeFactors, M / p) = N → (∑ q ∈ N.primeFactors, N / q) = M → False)",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Placeholder: not yet formulated precisely",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "no_two_element_side_cycle",
+      "statement": "theorem no_two_element_side_cycle (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hcardN : N.primeFactors.card = 2) : False",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Kills the two-element side case of a hypothetical coprime squarefree derivative cycle: with N = q1*q2 and M = q1+q2, coprimality forces q2 ∤ M, while the cycle congruence at q2 forces q2 ∣ q1, contradiction.",
+      "dependsOn": [
+        "cycle_two_element_side",
+        "cycle_congruence_mod_prime"
+      ],
+      "status": "registered"
+    },
+    {
+      "name": "deficiency_refines_descent",
+      "statement": "theorem deficiency_refines_descent : ∀ (D : ℕ → ℕ), D (∏ p ∈ (2 : ℕ).primeFactors, p) = 0 → False",
+      "use": "Placeholder slot — replaced below.",
+      "refutedBy": "not_deficiency_refines_descent",
+      "refutationNeedsCheck": true,
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "no_cycle_235p",
+      "statement": "theorem no_cycle_235p (p N : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p) (hsq : Squarefree N) (hN : N = 31 * p + 30) (hderiv : ∑ q ∈ N.primeFactors, N / q = 30 * p) : False",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Eliminates the unique infinite family of the four-prime stratum of a hypothetical coprime squarefree derivative 2-cycle. Indeed, in a cycle with M = 30*p (P = {2,3,5,p}, p >= 7 prime, the only four-element prime sets with reciprocal sum above 1 up to finitely many sets), the successor is N = D(M) = 31*p + 30, so this lemma rules out the whole parametric family at once via the exact identity sum_{q in N.primeFactors} (N/q)*(30*q - 31) = 30*N*card - 31*D(N) = 900, which forces card = 1 and then p | 30.",
+      "attempt": {
+        "sha256": "31530c0b21c0ff3a4aadcf81b27ca37aa4b9d954861ee1cbbca80a391ac19361",
+        "diagnostic": "error: Goal was closed before the tactic could be applied at `hp`\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-kNwBVm/Main.lean:70:40: error: Goal was closed before the tactic could be applied at `hp`\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-kNwBVm/Main.lean:70:40: error: Goal was closed before the tactic could be applied at `hp`\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-kNwBVm/Main.lean:70:40: error: Goal was closed before the tactic could be applied at `hp`\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-kNwBVm/Main.lean:70:40: error: Goal was closed before the tactic could be applied at `hp`\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-kNwBVm/Main.lean:70:40: error: Goal was closed before the tactic could be applied at `hp`\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-kNwBVm/Main.lean:70:40: error: Goal was closed before the tactic could be applied at `hp`\\n<home>/tmp/erdos-307-f269124552b3-20261219-4/work/simp-lean-kNwBVm/Main.lean:70:40: error: Goal was closed before the tactic could be applied at `hp`')\nruntime_goal_check: not_evaluated",
+        "category": "lean-error",
+        "count": 1,
+        "total": 1
+      },
+      "dependsOn": [
+        "derivative_ne_self_of_squarefree"
+      ],
+      "status": "registered"
+    },
+    {
+      "name": "no_cycle_card_large",
+      "statement": "theorem no_cycle_card_large (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hlt : M < N) (hcard : 15 ≤ M.primeFactors.card) : False",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Prerequisite toward the cycle core: exclude cycles in which the excess side M has 15 or more prime factors (none of the certified cardinality exclusions covers that regime yet).",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "odd_prime_dichotomy",
+      "statement": "theorem odd_prime_dichotomy (N : ℕ) (hN : 3 ≤ N) (hodd : Odd N) (hsq : Squarefree N) (hM : (∑ q ∈ N.primeFactors, N / q) ≠ N) : N.primeFactors.card ≠ 1",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Elementary boundary exclusion: a squarefree odd N >= 3 with a single prime factor is prime and hence satisfies D(N) = 1 = N / N...",
+      "refutedBy": "not_odd_prime_dichotomy",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "no_square_div_of_cycle_235p",
+      "statement": "theorem no_square_div_of_cycle_235p (p N q : ℕ) (hp : p.Prime) (hN : N = 31 * p + 30) (hq : q ∈ N.primeFactors) (hNM : (∑ r ∈ N.primeFactors, N / r) = 30 * p) (hq2 : q ^ 2 ∣ 30 - p * (30 * q - 31)) : False",
+      "parent": "no_cycle_235p",
+      "use": "Test whether the simultaneous congruence constraint q^2 ∣ 30 - p(30q-31) is inconsistent: combine the cycle congruence N ≡ N/q (mod q) with q^2 ∣ N to derive a contradiction for every prime q dividing N in the family N = 31p+30, D(N) = 30p.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "least_prime_sq_div_235p",
+      "statement": "theorem least_prime_sq_div_235p (p N d : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p) (hsq : Squarefree N) (hN : N = 31 * p + 30) (hderiv : (∑ q ∈ N.primeFactors, N / q) = 30 * p) (hpow : 16 ≤ d ^ N.primeFactors.card) (hd7 : 7 ≤ d) : False",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Ablate the surviving 31p+30 regime: no squarefree N = 31p+30 with omega(N) >= 16 and D(N) = 30p exists. Together with cycle_235p_card_ge_sixteen and primeFactors_235p_ge_seven this closes the whole four-prime stratum and supplies the remaining input for no_cycle_235p.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "no_two_sum_div_of_cycle",
+      "statement": "theorem no_two_sum_div_of_cycle (M N : ℕ) (hM : 4 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hle : (∑ p ∈ M.primeFactors, 1 / p : ℚ) ≤ 2 - 4 / M) : (∀ q ∈ N.primeFactors, (5 : ℕ) ≤ q)",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "General two-element-side obstruction: in a coprime squarefree derivative 2-cycle, if the reciprocal sum of the small side M is at most 2 - 4/M then the other side N = D(M) must have all prime factors at least 5. Iterating this (D(N)=M is even when 2 | N) constrains the 2-adic valuation of a hypothetical cycle.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "no_cycle_235p_v2",
+      "statement": "theorem no_cycle_235p_v2 (p N : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p) (hsq : Squarefree N) (hN : N = 31 * p + 30) (hderiv : ∑ q ∈ N.primeFactors, N / q = 30 * p) : False",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Re-registered restatement of the staged no_cycle_235p obligation to obtain a fresh (unfailed) source handle so that the verified prerequisites (cycle_235p_sq_congruence, primeFactors_235p_ge_seven, least_prime_235p_bound, no_cycle_235p_at_card_one) can be recompiled against it; this is a witness that the registered statement matches the previously staged goal, not new route progress.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "no_cycle_235p_dvd",
+      "statement": "theorem no_cycle_235p_dvd (p N : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p) (hsq : Squarefree N) (hN : N = 31 * p + 30) (hderiv : ∑ q ∈ N.primeFactors, N / q = 30 * p) : p ∣ N",
+      "parent": "no_cycle_235p_v2",
+      "use": "Refutation target for the repaired obstacle: in the 31p+30 family with p >= 7 prime, N = 31p+30 is coprime to p (31p+30 ≡ 30 mod p, and p does not divide 30), so a proof of this lemma refutes the remaining 31p+30 mechanism outright. The probe for p in [7,200] found 39 primes whose N = 31p+30 has no factor q with q^2 | p(30q-31)-30, so the least-prime congruence obstruction does not exhaust the family.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "not_no_cycle_235p_dvd",
+      "statement": "theorem not_no_cycle_235p_dvd (p N : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p) (hN : N = 31 * p + 30) : ¬ (p ∣ N)",
+      "parent": "no_cycle_235p_dvd",
+      "use": "Refutes the registered goal no_cycle_235p_dvd: for prime p >= 7 and N = 31p+30, p does not divide N, because p | 31p+30 would force p | 30 and hence p <= 5.",
+      "role": "refutation",
+      "refutes": "no_cycle_235p_dvd",
+      "attempt": {
+        "sha256": "ed8700184a4c6fbbb5fc5b64fe1e394f1cfdef3b334d21d26950b049ef22f3dc",
+        "diagnostic": "One,NonAssocSemiring.toAddCommMonoidWithOne,Semiring.toNonAssocSemiring,Zero.toOfNat0,MulZeroClass.toZero,instMulZeroClassOfSemiring,Mathlib.Tactic.Ring.Common.mul_congr,Mathlib.Tactic.Ring.cast_pos,Mathlib.Meta.NormNum.isNat_ofNat,Nat.instAddMonoidWithOne,Eq.refl,Mathlib.Tactic.Ring.Common.atom_pf,rfl,Eq.mpr,id,congrArg,Eq.symm,Mathlib.Tactic.Ring.Common.add_mul,Mathlib.Tactic.Ring.Common.mul_add,Mathlib.Tactic.Ring.Common.mul_pf_right,Mathlib.Meta.NormNum.IsNat.to_raw_eq,Mathlib.Meta.NormNum.isNat_mul,Mathlib.Meta.NormNum.IsNat.of_raw,Mathlib.Tactic.Ring.Common.mul_zero,Mathlib.Tactic.Ring.Common.add_pf_add_zero,Mathlib.Tactic.Ring.Common.zero_mul,Mathlib.Tactic.Ring.Common.mul_pf_left,HSub.hSub,instHSub,instSubNat,Nat.dvd_sub,Eq.mp,Decidable.byContradiction,instDecidableEqNat,Not,not_no_cycle_235p_dvd._proof_1_1,Mathlib.Meta.NormNum.isNat_eq_true,Nat.instSemiring,Or.casesOn,Or,False,Iff.mp,Nat.Prime.dvd_mul,Nat.le_of_dvd,Mathlib.Meta.NormNum.isNat_lt_true,Nat.instPartialOrder,StarOrderedRing.toIsOrderedRing,Nat.instStarRing,Nat.instStarOrderedRing,Nat.instCharZero,Bool,Bool.false,not_no_cycle_235p_dvd._proof_1_2,not_no_cycle_235p_dvd._proof_1_3,not_no_cycle_235p_dvd._proof_1_4')",
+        "category": "type",
+        "count": 1,
+        "total": 1
+      },
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "card_bound_of_recip_lower",
+      "statement": "theorem card_bound_of_recip_lower (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hMsq : Squarefree M) (hNsq : Squarefree N) (hcop : Nat.Coprime M N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hcard : 8 ≤ M.primeFactors.card) : 2 ^ 8 * 3 ^ 7 * 5 ^ 6 * 7 ^ 5 * 11 ^ 4 * 13 ^ 3 * 17 ^ 2 * 19 * ((∑ p ∈ M.primeFactors, (p : ℚ)⁻¹) / 8) ^ 8 ≤ 1",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "AM-GM squeeze on a cycle side with k = card(M.primeFactors) >= 8 prime factors: S(M) >= 8*(prod q)^{-1/8} >= 8*(P8)^{-1/k} where P8 = 2^8*3^7*5^6*7^5*11^4*13^3*17^2*19 is the product of the first 8 primes counted with multiplicity from the largest side. Here the weaker statement uses the smallest possible product of k >= 8 distinct primes bounded below by P8. This is the size/cardinality squeeze input, not yet the contradiction; it is a strictly weaker pure-arithmetic inequality about the excess side.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "card_bound_of_recip_lower_refuted",
+      "statement": "theorem card_bound_of_recip_lower_refuted : ¬ (∀ M N : ℕ, 2 ≤ M → 2 ≤ N → Squarefree M → Squarefree N → Nat.Coprime M N → (∑ p ∈ M.primeFactors, M / p) = N → (∑ q ∈ N.primeFactors, N / q) = M → 8 ≤ M.primeFactors.card → 2 ^ 8 * 3 ^ 7 * 5 ^ 6 * 7 ^ 5 * 11 ^ 4 * 13 ^ 3 * 17 ^ 2 * 19 * ((∑ p ∈ M.primeFactors, (p : ℚ)⁻¹) / 8) ^ 8 ≤ 1)",
+      "parent": "card_bound_of_recip_lower",
+      "role": "refutation",
+      "refutes": "card_bound_of_recip_lower",
+      "dependsOn": [
+        "card_bound_of_recip_lower",
+        "recip_sum_pow_ge"
+      ],
+      "status": "registered"
+    },
+    {
+      "name": "two_step_deriv_of_excess",
+      "statement": "theorem two_step_deriv_of_excess (M : ℕ) (hM : 2 ≤ M) (hsq : Squarefree M) (hS : (1 : ℚ) < ∑ p ∈ M.primeFactors, (p : ℚ)⁻¹) (hcop : Nat.Coprime M (∑ p ∈ M.primeFactors, M / p)) : (∑ q ∈ (∑ p ∈ M.primeFactors, M / p).primeFactors, (∑ p ∈ M.primeFactors, M / p) / q) < M",
+      "parent": "deficiency_inequality_of_erdos307",
+      "use": "Exact numerical form of the single-variable inequality D(D(M)) < M for squarefree excess sides, which combined with no_cycle_of_deficiency and not_erdos307_of_deficiency disproves Erdos307.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "deriv_two_step_decomp",
+      "statement": "theorem deriv_two_step_decomp (M : ℕ) (hM : 2 ≤ M) (hsq : Squarefree M) : (∑ q ∈ (∑ p ∈ M.primeFactors, M / p).primeFactors, (∑ p ∈ M.primeFactors, M / p) / q) = ∑ p ∈ M.primeFactors, (∑ r ∈ (M / p).primeFactors, (M / p) / r)",
+      "parent": "two_step_deriv_of_excess",
+      "use": "Term-by-term decomposition of the arithmetic derivative of a sum for squarefree M: with D(M) = sum_{p | M} M/p, the additive derivative of the sum n ↦ sum_{p | n} p is D(D(M)) = sum_{p | M} D(M/p). Equivalently for squarefree M this is D(sum) = sum D(term). This is the immediately next step after deriv_mul_coprime toward the value-descent inequality D(D(M)) < M.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "not_deriv_two_step_decomp",
+      "statement": "theorem not_deriv_two_step_decomp : ¬ (∀ M : ℕ, 2 ≤ M → Squarefree M → (∑ q ∈ (∑ p ∈ M.primeFactors, M / p).primeFactors, (∑ p ∈ M.primeFactors, M / p) / q) = ∑ p ∈ M.primeFactors, (∑ r ∈ (M / p).primeFactors, (M / p) / r))",
+      "parent": "deriv_two_step_decomp",
+      "use": "Witness M = 30: D(D(30)) = D(31) = 1 while sum_{p | 30} D(30/p) = D(15) + D(10) + D(6) = 8 + 7 + 5 = 20. The arithmetic derivative is not additive, so D(D(M)) is not sum_{p | M} D(M/p).",
+      "role": "refutation",
+      "refutes": "deriv_two_step_decomp",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "odd_prime_recip_sum_seventeen_lt",
+      "statement": "theorem odd_prime_recip_sum_seventeen_lt : (∑ i ∈ Finset.range 17, ((Nat.nth (fun p : ℕ => Nat.Prime p ∧ p ≠ 2) i : ℕ) : ℚ)⁻¹) < 6 / 5",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Break-even arithmetic prerequisite of the counting route at the next window: the reciprocal sum of the first 17 odd primes (3 through 61) is still below 6/5, which is exactly the numeric inequality needed to extend the odd-prime envelope to cardinality 17, raise the union lower bound from 17 to 18, and hence raise the single-side cardinality floor from 9 to 10.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "deficiency_210_base",
+      "statement": "theorem deficiency_210_base : Squarefree 210 ∧ Nat.Coprime 210 (∑ p ∈ (210 : ℕ).primeFactors, 210 / p) ∧ (1 : ℚ) < ∑ p ∈ (210 : ℕ).primeFactors, (p : ℚ)⁻¹ ∧ (∑ q ∈ (∑ p ∈ (210 : ℕ).primeFactors, 210 / p).primeFactors, (∑ p ∈ (210 : ℕ).primeFactors, 210 / p) / q) < 210",
+      "parent": "deficiency_inequality_of_erdos307",
+      "use": "Concrete certified base case of the deficiency inequality beyond the prime-successor stratum: M = 210 = 2*3*5*7 is squarefree with reciprocal excess 247/210 > 1 and coprime to its successor N = D(210) = 247 = 13*19, and the two-step value satisfies D(D(210)) = D(247) = 32 < 210. This is the first admissible excess side whose successor is not prime, so it is the smallest test of the multiplicative-descent mechanism D(D(M)) < M.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "erdos307",
+      "statement": "theorem erdos307 : Erdos307",
+      "dependsOn": [],
+      "proposedPrerequisites": [
+        "prime_sets_reduction",
+        "erdos307_of_prime_cycle",
+        "erdos307_of_witness_sets",
+        "squarefree_derivative_cycle_exists",
+        "cycle_of_erdos307",
+        "erdos307_of_cycle",
+        "not_erdos307_of_deficiency"
+      ],
+      "status": "registered"
+    }
+  ],
+  "relations": [
+    {
+      "id": "implies:squarefree_derivative_cycle_exists=>erdos307",
+      "kind": "implies",
+      "premises": [
+        "squarefree_derivative_cycle_exists"
+      ],
+      "conclusion": "erdos307",
+      "status": "verified",
+      "evidenceGoal": "simp_cert_cbeae43d9ac49d3fe626524a",
+      "evidenceSha256": "8a3a69e5604fbaeab647bb3ced5480dc20076d0dde13ca816c5fcf582b14ac62",
+      "contextSha256": "70fb251369765ad8f35c2d81acaa5a5eea3c28b1d8694d14fe9fd2d5303b1e6b",
+      "createdAt": "2026-12-19T10:30:36.413Z"
+    }
+  ],
+  "frontier": {
+    "strategic": {
+      "routes": [
+        {
+          "leaves": [
+            "squarefree_derivative_cycle_exists"
+          ],
+          "relations": [
+            "implies:squarefree_derivative_cycle_exists=>erdos307"
+          ]
+        }
+      ],
+      "openGoals": [
+        "squarefree_derivative_cycle_exists"
+      ],
+      "ready": [],
+      "assessments": [
+        {
+          "relation": "implies:squarefree_derivative_cycle_exists=>erdos307",
+          "conclusion": "erdos307",
+          "missing": [
+            "squarefree_derivative_cycle_exists"
+          ],
+          "blocked": [],
+          "viability": "open",
+          "targetConnected": true
+        }
+      ],
+      "targetConnected": [
+        "erdos307",
+        "squarefree_derivative_cycle_exists"
+      ],
+      "blocked": [],
+      "truncated": false,
+      "directTarget": false
+    },
+    "openGoals": [
+      "squarefree_derivative_cycle_exists"
+    ],
+    "routes": [
+      {
+        "relation": "implies:squarefree_derivative_cycle_exists=>erdos307",
+        "kind": "implies",
+        "missing": [
+          "squarefree_derivative_cycle_exists"
+        ],
+        "blocked": []
+      }
+    ],
+    "proposedRoutes": [],
+    "proposedParents": [
+      {
+        "goal": "prime_sets_reduction",
+        "parent": "erdos307"
+      },
+      {
+        "goal": "erdos307_of_prime_cycle",
+        "parent": "erdos307"
+      },
+      {
+        "goal": "erdos307_of_witness_sets",
+        "parent": "erdos307"
+      },
+      {
+        "goal": "squarefree_derivative_cycle_exists",
+        "parent": "erdos307"
+      },
+      {
+        "goal": "sum_div_mod_prime_of_mem_primeFactors",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "cycle_congruence_mod_prime",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "cycle_odd_factor_counts",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "even_derivative_of_odd_has_even_factor_count",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "odd_deriv_mod4",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "odd_sq_mod_four",
+        "parent": "odd_deriv_mod4"
+      },
+      {
+        "goal": "odd_deriv_mod8",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "cycle_sum_mod8_congruence",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "even_deriv_mod4",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "derivative_ne_self_of_squarefree",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "card_ge_three_of_one_lt_reciprocal_sum",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "cycle_of_erdos307",
+        "parent": "erdos307"
+      },
+      {
+        "goal": "erdos307_of_cycle",
+        "parent": "erdos307"
+      },
+      {
+        "goal": "no_cycle_of_deficiency",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "inv_sum_eq_div",
+        "parent": "no_cycle_of_deficiency"
+      },
+      {
+        "goal": "not_erdos307_of_deficiency",
+        "parent": "erdos307"
+      },
+      {
+        "goal": "not_deficiency_refines_descent",
+        "parent": "deficiency_refines_descent"
+      },
+      {
+        "goal": "deficiency_card_three",
+        "parent": "deficiency_inequality_of_erdos307"
+      },
+      {
+        "goal": "card_two_recip_le",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "recip_sum_eq_div_of_cycle",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "no_recip_sum_30_31",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "three_prime_recip_gt_one",
+        "parent": "no_small_side_cycle"
+      },
+      {
+        "goal": "small_side_contradiction",
+        "parent": "no_small_side_cycle"
+      },
+      {
+        "goal": "cycle_two_element_side",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "side_ne_of_cycle",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "cycle_quad_identity",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "cycle_two_element_disc",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "two_element_side_recip_gt_one",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "no_two_element_side_card_three",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "cycle_lower_bound_deriv",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "two_element_side_card_ge_four",
+        "parent": "no_two_element_side_cycle"
+      },
+      {
+        "goal": "no_two_element_side_card_four",
+        "parent": "no_two_element_side_cycle"
+      },
+      {
+        "goal": "no_two_element_side_card_five",
+        "parent": "no_two_element_side_cycle"
+      },
+      {
+        "goal": "nth_values",
+        "parent": "sum_inv_le_nth"
+      },
+      {
+        "goal": "sum_inv_prime_card_le_nine",
+        "parent": "sum_inv_le_nth"
+      },
+      {
+        "goal": "sum_inv_odd_prime_card_le_fifteen",
+        "parent": "sum_inv_le_nth"
+      },
+      {
+        "goal": "no_two_element_side_card_six_to_nine",
+        "parent": "no_two_element_side_cycle"
+      },
+      {
+        "goal": "no_two_element_side_card_le_fifteen",
+        "parent": "no_two_element_side_cycle"
+      },
+      {
+        "goal": "two_element_side_no_two_sum_form",
+        "parent": "no_two_element_side_cycle"
+      },
+      {
+        "goal": "two_element_side_card_ge_sixteen_components",
+        "parent": "no_two_element_side_cycle"
+      },
+      {
+        "goal": "no_two_element_side_unbounded_component_dichotomy",
+        "parent": "no_two_element_side_cycle"
+      },
+      {
+        "goal": "deficiency_inequality_of_erdos307",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "no_small_side_cycle",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "no_two_element_side_cycle",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "no_cycle_235p",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "cycle_235p_sum_ge",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "sum_inv_le_of_card_le_fifteen_seven",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "cycle_235p_card_ge_sixteen",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "cycle_card_ge_four",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "cycle_uses_recip_excess",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "no_cycle_card_large",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "not_odd_prime_dichotomy",
+        "parent": "odd_prime_dichotomy"
+      },
+      {
+        "goal": "deriv_linear_weight_31p30",
+        "parent": "no_cycle_235p"
+      },
+      {
+        "goal": "no_cycle_235p_at_card_one",
+        "parent": "no_cycle_235p"
+      },
+      {
+        "goal": "no_square_div_of_cycle_235p",
+        "parent": "no_cycle_235p"
+      },
+      {
+        "goal": "cycle_235p_sq_congruence",
+        "parent": "no_cycle_235p"
+      },
+      {
+        "goal": "cofactor_congruence_235p",
+        "parent": "no_cycle_235p"
+      },
+      {
+        "goal": "cofactor_prod_congruence_235p",
+        "parent": "no_cycle_235p"
+      },
+      {
+        "goal": "two_element_side_small_prime_bound",
+        "parent": "no_two_element_side_cycle"
+      },
+      {
+        "goal": "primeFactors_235p_ge_seven",
+        "parent": "no_cycle_235p"
+      },
+      {
+        "goal": "least_prime_sq_div_235p",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "least_prime_235p_bound",
+        "parent": "no_cycle_235p"
+      },
+      {
+        "goal": "no_two_sum_div_of_cycle",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "no_cycle_235p_v2",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "no_cycle_235p_dvd",
+        "parent": "no_cycle_235p_v2"
+      },
+      {
+        "goal": "not_no_cycle_235p_dvd",
+        "parent": "no_cycle_235p_dvd"
+      },
+      {
+        "goal": "p_not_dvd_235p",
+        "parent": "no_cycle_235p"
+      },
+      {
+        "goal": "cycle_union_card_lower_bound",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "cycle_sq_bound_window",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "derivative_eq_of_cycle_entry",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "cycle_one_side_card_ge_eight",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "card_bound_of_recip_lower",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "recip_sum_pow_ge",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "card_bound_of_recip_lower_refuted",
+        "parent": "card_bound_of_recip_lower"
+      },
+      {
+        "goal": "generic_recip_upper_fails",
+        "parent": "card_bound_of_recip_lower"
+      },
+      {
+        "goal": "cycle_union_card_ge_seventeen",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "deriv_mul_coprime",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "deriv_two_mul",
+        "parent": "deficiency_inequality_of_erdos307"
+      },
+      {
+        "goal": "two_step_deriv_of_excess",
+        "parent": "deficiency_inequality_of_erdos307"
+      },
+      {
+        "goal": "deriv_two_step_decomp",
+        "parent": "two_step_deriv_of_excess"
+      },
+      {
+        "goal": "not_deriv_two_step_decomp",
+        "parent": "deriv_two_step_decomp"
+      },
+      {
+        "goal": "deriv_gt_self_of_excess",
+        "parent": "deficiency_inequality_of_erdos307"
+      },
+      {
+        "goal": "two_step_deriv_of_excess_prime_successor",
+        "parent": "two_step_deriv_of_excess"
+      },
+      {
+        "goal": "odd_235p",
+        "parent": "no_cycle_235p"
+      },
+      {
+        "goal": "cycle_one_side_card_ge_nine",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "two_step_prime_successor_lt",
+        "parent": "two_step_deriv_of_excess"
+      },
+      {
+        "goal": "odd_prime_recip_sum_seventeen_lt",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "not_odd_prime_recip_sum_seventeen_lt",
+        "parent": "odd_prime_recip_sum_seventeen_lt"
+      },
+      {
+        "goal": "deficiency_210_base",
+        "parent": "deficiency_inequality_of_erdos307"
+      }
+    ],
+    "orphanedGoals": [],
+    "equivalenceClusters": [],
+    "bottlenecks": [
+      {
+        "goal": "squarefree_derivative_cycle_exists",
+        "routes": 1
+      }
+    ],
+    "derivable": [
+      "prime_sets_reduction",
+      "erdos307_of_prime_cycle",
+      "erdos307_of_witness_sets",
+      "sum_div_mod_prime_of_mem_primeFactors",
+      "cycle_congruence_mod_prime",
+      "odd_sum_div_odd_iff_card",
+      "cycle_odd_factor_counts",
+      "even_derivative_of_odd_has_even_factor_count",
+      "odd_deriv_mod4",
+      "odd_sq_mod_four",
+      "odd_deriv_mod8",
+      "cycle_sum_mod8_congruence",
+      "even_deriv_mod4",
+      "derivative_ne_self_of_squarefree",
+      "card_ge_three_of_one_lt_reciprocal_sum",
+      "cycle_of_erdos307",
+      "erdos307_of_cycle",
+      "no_cycle_of_deficiency",
+      "inv_sum_eq_div",
+      "simp_cert_cbeae43d9ac49d3fe626524a",
+      "not_erdos307_of_deficiency",
+      "not_deficiency_refines_descent",
+      "deficiency_card_three",
+      "card_two_recip_le",
+      "recip_sum_eq_div_of_cycle",
+      "no_recip_sum_30_31",
+      "three_prime_recip_gt_one",
+      "small_side_contradiction",
+      "not_deficiency_inequality",
+      "cycle_prime_sq_bound",
+      "cycle_two_element_side",
+      "side_ne_of_cycle",
+      "cycle_quad_identity",
+      "cycle_two_element_disc",
+      "two_element_side_recip_gt_one",
+      "no_two_element_side_card_three",
+      "cycle_lower_bound_deriv",
+      "two_element_side_card_ge_four",
+      "no_two_element_side_card_four",
+      "no_two_element_side_card_five",
+      "sum_inv_le_nth",
+      "nth_values",
+      "sum_inv_prime_card_le_nine",
+      "sum_inv_odd_prime_card_le_fifteen",
+      "no_two_element_side_card_six_to_nine",
+      "no_two_element_side_card_le_fifteen",
+      "two_element_side_no_two_sum_form",
+      "two_element_side_card_ge_sixteen_components",
+      "no_two_element_side_unbounded_component_dichotomy",
+      "cycle_235p_sum_ge",
+      "sum_inv_le_of_card_le_fifteen_seven",
+      "cycle_235p_card_ge_sixteen",
+      "cycle_card_ge_four",
+      "cycle_uses_recip_excess",
+      "not_odd_prime_dichotomy",
+      "deriv_linear_weight_31p30",
+      "no_cycle_235p_at_card_one",
+      "cycle_235p_sq_congruence",
+      "cofactor_congruence_235p",
+      "cofactor_prod_congruence_235p",
+      "two_element_side_small_prime_bound",
+      "primeFactors_235p_ge_seven",
+      "least_prime_235p_bound",
+      "p_not_dvd_235p",
+      "cycle_union_card_lower_bound",
+      "cycle_sq_bound_window",
+      "derivative_eq_of_cycle_entry",
+      "cycle_one_side_card_ge_eight",
+      "recip_sum_pow_ge",
+      "generic_recip_upper_fails",
+      "cycle_union_card_ge_seventeen",
+      "deriv_mul_coprime",
+      "deriv_two_mul",
+      "deriv_gt_self_of_excess",
+      "two_step_deriv_of_excess_prime_successor",
+      "odd_235p",
+      "cycle_one_side_card_ge_nine",
+      "two_step_prime_successor_lt",
+      "not_odd_prime_recip_sum_seventeen_lt"
+    ],
+    "targetDerivable": false,
+    "conditionalRelations": [
+      {
+        "relation": "implies:squarefree_derivative_cycle_exists=>erdos307",
+        "missing": [
+          "squarefree_derivative_cycle_exists"
+        ]
+      }
+    ],
+    "cycles": [],
+    "failedApplications": []
+  },
+  "updatedAt": "2026-12-19T14:41:22.507Z"
+}

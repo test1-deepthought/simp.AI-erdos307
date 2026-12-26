@@ -1,0 +1,500 @@
+{
+  "version": 1,
+  "request": "Solve Erdős Problem #307 in Lean 4 with Mathlib.\n\nFirst activate the proof engineering skill, then immediately establish\nthe formal proof plan using proof_plan operation=start before undertaking\nmathematical investigation or computational experimentation.\n\nThe formal proposition is:\n\nimport Mathlib\n\ndef Erdos307 : Prop :=\n  ∃ P Q : Finset ℕ,\n    (∀ p ∈ P, Nat.Prime p) ∧\n    (∀ q ∈ Q, Nat.Prime q) ∧\n    (∑ p ∈ P, (p : ℚ)⁻¹) *\n    (∑ q ∈ Q, (q : ℚ)⁻¹) = 1\n\nYour objective is to independently resolve this open mathematical\nproblem by formally proving either Erdos307 or its exact negation.\n\nNeither direction is assumed to be correct.\n\nYou have complete autonomy over mathematical strategy, conjecture\ngeneration, lemma discovery, proof decomposition and proof construction.\n\nOperating requirements:\n\n- Maintain an active formal proof plan throughout the investigation.\n- Prioritise mathematical reasoning and formally verified deductions.\n- Use computational experiments to support mathematical discovery.\n- Keep exploratory computations incremental, bounded and interruptible.\n- Avoid exhaustive search that monopolises execution.\n- Formalise useful intermediate mathematical discoveries as they arise.\n- Use the native Lean proof tools for formal verification.\n- Preserve verified results across changes in mathematical strategy.\n- Independently reassess unsuccessful approaches and explore alternatives.\n- Do not mistake unsuccessful proof attempts for mathematical refutations.\n\nCompletion requires a complete, machine-verified Lean 4 proof of either\nthe original proposition or its exact negation.\n\nA bounded computational search, a conditional result, a special case,\nan equivalent reformulation, or an application of the law of excluded\nmiddle does not constitute a resolution.\n\nDo not weaken the original mathematical objective, introduce additional\naxioms, sorry, admit or other proof bypasses.\n\nContinue autonomously until the problem is resolved or an unavoidable\nexecution limit is reached.\n\nDo not request mathematical guidance from the user.",
+  "target": "theorem erdos307 : Erdos307",
+  "targetName": "erdos307",
+  "targetSha256": "f269124552b3706ef1168772da1a4397512875cb7c44476d2cf8a549a1fc30aa",
+  "definitions": [
+    "def Erdos307 : Prop :=\n  ∃ P Q : Finset ℕ,\n    (∀ p ∈ P, Nat.Prime p) ∧\n    (∀ q ∈ Q, Nat.Prime q) ∧\n    (∑ p ∈ P, (p : ℚ)⁻¹) *\n    (∑ q ∈ Q, (q : ℚ)⁻¹) = 1"
+  ],
+  "targetVerified": false,
+  "targetApproved": true,
+  "targetVersion": 1,
+  "targetRefuted": false,
+  "targetHistory": [
+    {
+      "version": 1,
+      "target": "theorem erdos307 : Erdos307",
+      "targetName": "erdos307",
+      "definitions": [
+        "def Erdos307 : Prop :=\n  ∃ P Q : Finset ℕ,\n    (∀ p ∈ P, Nat.Prime p) ∧\n    (∀ q ∈ Q, Nat.Prime q) ∧\n    (∑ p ∈ P, (p : ℚ)⁻¹) *\n    (∑ q ∈ Q, (q : ℚ)⁻¹) = 1"
+      ],
+      "targetSha256": "f269124552b3706ef1168772da1a4397512875cb7c44476d2cf8a549a1fc30aa",
+      "status": "unverified",
+      "approved": true,
+      "createdAt": "2026-12-19T06:43:01.542Z"
+    }
+  ],
+  "corrections": [],
+  "moduleDeclarations": [],
+  "createdAt": "2026-12-19T06:43:01.542Z",
+  "route": "The modular route now has the verified even_deriv_mod4 congruence, but residue-count tests show congruence conditions alone are compatible with odd and even cases. Shift to a factor-count and size mechanism: compare the number of prime factors of M and N with the reciprocal-sum ratios, and isolate the special consecutive Giuga/primary-pseudoperfect configuration N=M-1 as a concrete subcase rather than retrying local congruences.",
+  "blueprint": {
+    "architecture": "Reduce Erdos307 to squarefree integer dynamics: for finite prime sets P,Q, clear denominators with M_P=prod P and M_Q=prod Q. Coprimality of each numerator with its own denominator forces, under product=1, that P and Q are disjoint and the cleared numerators are exactly M_Q and M_P. Thus a solution is equivalent to an arithmetic-derivative 2-cycle of coprime squarefree integers D(M_P)=M_Q and D(M_Q)=M_P. The remaining task is to decide whether such a 2-cycle exists; no elementary contradiction is yet established.",
+    "keyLemmas": [
+      "prime_sets_reduction: product of prime reciprocal sums equals 1 implies disjointness and opposite numerator equalities",
+      "arithmetic derivative connection: for squarefree N, D(N)=sum_{p|N} N/p",
+      "unknown core: existence of coprime squarefree 2-cycles D(N)=M, D(M)=N"
+    ],
+    "anchors": "Mathlib Finset sums, Nat.Prime, Nat.Coprime, Rational field arithmetic",
+    "fallbacks": "If a 2-cycle is found, formalize it directly as a witness pair of Finsets. If impossibility is proved, formalize the prime-valuation contradiction.",
+    "updatedAt": "2026-12-19T06:52:36.884Z"
+  },
+  "strategicProgress": {
+    "rootConnections": 0,
+    "totalCompiles": 45,
+    "families": [
+      {
+        "id": "determine whether finite prime subsets p q can satisfy the two cleared denominator equations::prime valuation factorization",
+        "mechanisms": [
+          "prime_valuation_factorization"
+        ],
+        "compiles": 8,
+        "progressEvents": 0
+      },
+      {
+        "id": "decide existence of coprime squarefree m n with d m n and d n m::arithmetic derivative 2 cycle",
+        "mechanisms": [
+          "arithmetic-derivative-2-cycle"
+        ],
+        "compiles": 6,
+        "progressEvents": 0
+      },
+      {
+        "id": "derive an obstruction from the largest prime divisor in a squarefree arithmetic derivative 2 cycle::largest prime valuation descent",
+        "mechanisms": [
+          "largest-prime-valuation-descent"
+        ],
+        "compiles": 10,
+        "progressEvents": 0
+      },
+      {
+        "id": "squarefree derivative cycle exists::largest prime size descent via dvd sum",
+        "mechanisms": [
+          "largest-prime-size-descent-via-dvd-sum"
+        ],
+        "compiles": 9,
+        "progressEvents": 0
+      },
+      {
+        "id": "squarefree derivative cycle exists::modular prime class obstruction",
+        "mechanisms": [
+          "modular-prime-class-obstruction",
+          "modular-prime-class-obstruction"
+        ],
+        "compiles": 12,
+        "progressEvents": 0
+      },
+      {
+        "id": "squarefree derivative cycle exists::factor count size descent",
+        "mechanisms": [
+          "factor-count-size-descent"
+        ],
+        "compiles": 0,
+        "progressEvents": 0
+      }
+    ],
+    "objectiveEffort": [
+      {
+        "objective": "Determine whether finite prime subsets P,Q can satisfy the two cleared-denominator equations",
+        "mechanisms": [
+          "prime_valuation_factorization"
+        ],
+        "compiles": 8,
+        "progressEvents": 0
+      },
+      {
+        "objective": "Decide existence of coprime squarefree M,N with D(M)=N and D(N)=M",
+        "mechanisms": [
+          "arithmetic-derivative-2-cycle"
+        ],
+        "compiles": 6,
+        "progressEvents": 0
+      },
+      {
+        "objective": "derive an obstruction from the largest prime divisor in a squarefree arithmetic-derivative 2-cycle",
+        "mechanisms": [
+          "largest-prime-valuation-descent"
+        ],
+        "compiles": 10,
+        "progressEvents": 0
+      },
+      {
+        "objective": "squarefree_derivative_cycle_exists",
+        "mechanisms": [
+          "largest-prime-size-descent-via-dvd-sum",
+          "modular-prime-class-obstruction",
+          "factor-count-size-descent"
+        ],
+        "compiles": 19,
+        "progressEvents": 0
+      },
+      {
+        "objective": "even_case_modular_obstruction",
+        "mechanisms": [
+          "modular-prime-class-obstruction"
+        ],
+        "compiles": 2,
+        "progressEvents": 0
+      }
+    ],
+    "compilesWithoutProgress": 45,
+    "compilesSinceReview": 0,
+    "materialEvents": 0,
+    "strategies": [
+      {
+        "id": "determine whether finite prime subsets p q can satisfy the two cleared denominator equations::prime valuation factorization",
+        "objective": "Determine whether finite prime subsets P,Q can satisfy the two cleared-denominator equations",
+        "mechanism": "prime_valuation_factorization",
+        "description": "Investigate the arithmetic obstruction via prime-factor valuations: clear denominators in each reciprocal sum, show the numerators are coprime to their own prime products, and reduce product = 1 to exact factorization constraints on P and Q; then test small configurations computationally before formalizing.",
+        "status": "suspended",
+        "compiles": 8,
+        "progressEvents": 0,
+        "familyId": "determine whether finite prime subsets p q can satisfy the two cleared denominator equations::prime valuation factorization",
+        "reviewReason": "The central obstruction is that after clearing denominators, coprimality forces each numerator to equal the opposite squarefree prime product. Next independent check is whether those two integer equations have any small solutions and what modular or size constraints rule them out."
+      },
+      {
+        "id": "decide existence of coprime squarefree m n with d m n and d n m::arithmetic derivative 2 cycle",
+        "objective": "Decide existence of coprime squarefree M,N with D(M)=N and D(N)=M",
+        "mechanism": "arithmetic-derivative-2-cycle",
+        "description": "Use the verified reduction to squarefree coprime arithmetic-derivative 2-cycles, test small cycles, and look for an elementary obstruction.",
+        "status": "suspended",
+        "compiles": 6,
+        "progressEvents": 0,
+        "familyId": "decide existence of coprime squarefree m n with d m n and d n m::arithmetic derivative 2 cycle",
+        "reviewReason": "After proving prime_sets_reduction, the exact remaining obstruction is a coprime squarefree 2-cycle of the arithmetic derivative D(n)=sum_{p|n} n/p. Exhaustive Lean evaluation found no such cycle for n<=2,000,000, but no mathematical contradiction is yet established. Simple cases and local congruence conditions do not immediately eliminate a cycle; the next independent check would be a structural proof ruling out coprime squarefree 2-cycles or a certified large witness."
+      },
+      {
+        "id": "derive an obstruction from the largest prime divisor in a squarefree arithmetic derivative 2 cycle::largest prime valuation descent",
+        "objective": "derive an obstruction from the largest prime divisor in a squarefree arithmetic-derivative 2-cycle",
+        "mechanism": "largest-prime-valuation-descent",
+        "description": "Attack the cycle obstruction through the largest-prime valuation equation rather than further bounded enumeration.",
+        "status": "suspended",
+        "compiles": 10,
+        "progressEvents": 0,
+        "familyId": "derive an obstruction from the largest prime divisor in a squarefree arithmetic derivative 2 cycle::largest prime valuation descent",
+        "reviewReason": "The shared obstruction is the unresolved coprime squarefree 2-cycle D(M)=N, D(N)=M. Degenerate cases with one prime factor fail by magnitude, and the first parity/mod-4 tests are consistent. Next independent check: isolate the largest prime p of M, use N=M/p+pD(M/p) and D(N)=p(M/p) to derive a congruence/valuation condition and test it for an elementary contradiction or a smaller cycle."
+      },
+      {
+        "id": "squarefree derivative cycle exists::largest prime size descent via dvd sum",
+        "objective": "squarefree_derivative_cycle_exists",
+        "mechanism": "largest-prime-size-descent-via-dvd-sum",
+        "description": "Replace the largest-prime congruence route by a size/valuation (descent) argument on squarefree arithmetic-derivative 2-cycles. New sub-route: for coprime squarefree M,N with D(M)=N and D(N)=M, classify prime divisors p of M via the identity M = D(N) = sum_{q|N} N/q. Establish two structural lemmas intended for direct use: (a) if p | M then p divides exactly one term N/q (q|N) in the sum, hence there is a unique q|N with p*q | N... i.e. p | N/q for exactly one q, so p*(N/q) + ... ; more precisely p | D(N) implies p | N/q for some q|N, and since p ∤ N (coprimality) p | N/q implies p | N/q only if q=... ; (b) reduction lemma: for coprime squarefree M,N with D(M)=N, every prime p | M satisfies p < (largest prime factor of N) or p | N, yielding a strict descent on the largest prime divisor max(M) vs max(N), which for a 2-cycle is impossible. Implement as new registered goals: coprime_squarefree_cycle_prime_dvd_term (if p prime, p | M, Nat.Coprime M N, Squarefree N, p | D(N), p | M then exists q in N.primeFactors, p | N/q) and max_prime_descent (under cycle hypotheses, largest prime factor of M is strictly less than largest prime factor of N and conversely, contradiction). The first lemma is a direct Finset.dvd_sum argument with p-valuation analysis; the second uses that p | N/q with q | N and p ∤ N forces... check carefully whether descent is actually derivable; falsify first by testing elementarily (small M,N, d=2 or 2-cycle candidates) before registering.",
+        "status": "suspended",
+        "compiles": 9,
+        "progressEvents": 0,
+        "familyId": "squarefree derivative cycle exists::largest prime size descent via dvd sum",
+        "reviewReason": "Shared obstruction: the only remaining pending goal is the existence of a coprime squarefree 2-cycle of the arithmetic derivative D(N)=sum_{p|N} N/p; all five verified lemmas are bookkeeping (reductions and congruences) and bounded searches over all squarefree M with prime factors <= 71 found no 2-cycle, so the congruence family is exhausted. Simple-case check: elementary cases M with one or two prime factors fail immediately (D(p)=1=:M, D(pq)=p+q which is coprime to pq only in trivial cases since p+q>p and p+q>q can share no factor with pq only if p+q=1 impossible), and the smallest candidate 2-cycle (2*13,3*5) fails as D(26)=15 but D(15)=8. Next independent check: formalize the term-wise divisibility lemma p | D(N) => exists q | N with p | N/q under Nat.Coprime M N, then test whether the largest prime factor of M is forced below the largest prime factor of N, which would refute squarefree_derivative_cycle_exists by descent; if that step is not derivable, the next check is the valuation equation at the largest prime of M ∪ N together with p | N/q constraints."
+      },
+      {
+        "id": "squarefree derivative cycle exists::modular prime class obstruction",
+        "objective": "squarefree_derivative_cycle_exists",
+        "mechanism": "modular-prime-class-obstruction",
+        "description": "Abandon the term-wise divisibility/descent route: the proposed lemma p | D(N) => exists q|N with p | N/q is false, with N=6, p=5 giving D(6)=5 but 5 dividing neither 6/2=3 nor 6/3=2. Use parity/modular obstruction instead. The verified parity lemma shows an odd squarefree derivative 2-cycle must have odd prime-factor counts on both entries (and if one entry is even, the odd entry has even prime-factor count). Extend this to modulo 4 and modulo 8 using that each odd prime factor q satisfies q^{-1} ≡ q (mod 8), so D(N)/N ≡ sum_{q|N} q (mod 8) for odd N. For coprime squarefree M,N with D(M)=N and D(N)=M, this yields the necessary congruence (sum_{p|M} p)(sum_{q|N} q) ≡ 1 (mod 8), reducing to an equality of odd unit residues modulo 8. Resolve the even case and the odd case separately, then test whether the parity and mod-4/mod-8 class counts force a contradiction for squarefree coprime entries; register only statements that survive elementary degenerate-case tests.",
+        "status": "suspended",
+        "compiles": 10,
+        "progressEvents": 0,
+        "familyId": "squarefree derivative cycle exists::modular prime class obstruction",
+        "reviewReason": "Shared obstruction: existence of a coprime squarefree arithmetic-derivative 2-cycle remains open and the previous largest-prime term-divisibility mechanism is invalid: for squarefree N=6 and prime p=5, p divides D(N)=5 while p does not divide either term N/q (q=2,3). Simple-case check: parity gives a verified necessary condition (odd cycles have odd prime-factor counts) and modulo 8 every odd prime factor is self-inverse, so the cycle would satisfy the odd-unit congruence (sum over M)(sum over N)≡1 mod 8; no contradiction from this alone, so the next independent check is whether the distribution of prime residues mod 4 or mod 8 together with coprimality and squarefreeness forces incompatible counts. If no contradiction is derivable, next check the odd-entry count and smallest prime residue mod 3."
+      },
+      {
+        "id": "even case modular obstruction::modular prime class obstruction",
+        "objective": "even_case_modular_obstruction",
+        "mechanism": "modular-prime-class-obstruction",
+        "description": "Keep the modular-obstruction route but split the two parity cases explicitly. The odd case now has the verified mod-8 necessary condition cycle_sum_mod8_congruence; test whether the even case yields an independent contradiction via the exact 2-adic form of D(2U). Also test whether the odd-case residue count can be refined using primes modulo 4 or 8. Avoid retrying failed direct applications of local congruence lemmas to the existential cycle goal; those lemmas do not discharge the existential.",
+        "status": "suspended",
+        "compiles": 2,
+        "progressEvents": 0,
+        "familyId": "squarefree derivative cycle exists::modular prime class obstruction",
+        "reviewReason": "The shared obstruction is that the current verified congruence lemmas are necessary conditions only and cannot directly prove or refute the existential squarefree derivative cycle. Elementary cases M=N and empty prime sets are already excluded by the reduction; the odd case condition S_M = S_N mod 8 is satisfiable by elementary residue patterns, so it is not by itself a contradiction. The next independent check is the even-entry case: for squarefree even M=2U with U odd, D(M)=N gives a concrete mod-4 expression N = U + 2*(M.primeFactors.card-1) mod 4, while D(N)=M with N odd gives M = N*S_N mod 4. These must be checked jointly for residue compatibility."
+      },
+      {
+        "id": "squarefree derivative cycle exists::factor count size descent",
+        "objective": "squarefree_derivative_cycle_exists",
+        "mechanism": "factor-count-size-descent",
+        "description": "The modular route now has the verified even_deriv_mod4 congruence, but residue-count tests show congruence conditions alone are compatible with odd and even cases. Shift to a factor-count and size mechanism: compare the number of prime factors of M and N with the reciprocal-sum ratios, and isolate the special consecutive Giuga/primary-pseudoperfect configuration N=M-1 as a concrete subcase rather than retrying local congruences.",
+        "status": "active",
+        "compiles": 0,
+        "progressEvents": 0,
+        "familyId": "squarefree derivative cycle exists::factor count size descent",
+        "reviewReason": "The shared obstruction is that verified local congruences do not constrain global factor counts enough; simple residue-count checks modulo 4 and 8 admit patterns in both parity cases, so they are not themselves contradictory. The next independent check is whether the cycle equations force a size/count contradiction, or whether the consecutive special case reduces to simultaneous Giuga and primary-pseudoperfect data. No counterexample is known from the bounded search, so this is a prove-mode investigation, not a refutation claim."
+      }
+    ],
+    "stagnant": true
+  },
+  "strategicRecovery": {
+    "investigation": {
+      "quickChecks": 0,
+      "quickRefutations": 0,
+      "quickInconclusive": 0,
+      "history": [],
+      "deferred": 0,
+      "windows": 0
+    },
+    "phase": "discovery",
+    "actions": 0,
+    "failed": 0,
+    "deferred": 2,
+    "rootAttempts": 0,
+    "recoveredRelations": 0,
+    "revalidatedGoals": 0,
+    "refreshedSources": 0,
+    "reviews": 1
+  },
+  "updatedAt": "2026-12-19T08:31:43.122Z",
+  "goals": [
+    {
+      "name": "prime_sets_reduction",
+      "statement": "theorem prime_sets_reduction (P Q : Finset ℕ)\n    (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q)\n    (h : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) :\n    (∀ p, p ∈ P → p ∉ Q) ∧\n    (∑ p ∈ P, ((∏ r ∈ P, r) / p : ℕ)) = (∏ q ∈ Q, q) ∧\n    (∑ q ∈ Q, ((∏ r ∈ Q, r) / q : ℕ)) = (∏ p ∈ P, p)",
+      "dependsOn": [],
+      "parent": "erdos307",
+      "use": "Package the verified reduction under a stable declaration name for later composition.",
+      "status": "verified",
+      "staged": false,
+      "attempt": {
+        "sha256": "4808fb60f064c4003b1dd9dd8d239c42ab9051c84625f85dadd9ed8b0e8ec582",
+        "diagnostic": "stage: lean4_exec\nlean4_exit_code(1)\nstatus: lean4_failed\nlean4_source_sha256('4808fb60f064c4003b1dd9dd8d239c42ab9051c84625f85dadd9ed8b0e8ec582')\nlean4_stdout('<home>/tmp/erdos-307-20261219-4/work/simp-lean-aALjgp/Main.lean:72:17: error(lean.unknownIdentifier): Unknown constant `Finset.mem_empty`\\n<home>/tmp/erdos-307-20261219-4/work/simp-lean-aALjgp/Main.lean:72:6: error: `simp` made no progress\\n<home>/tmp/erdos-307-20261219-4/work/simp-lean-aALjgp/Main.lean:81:17: error(lean.unknownIdentifier): Unknown constant `Finset.mem_empty`\\n<home>/tmp/erdos-307-20261219-4/work/simp-lean-aALjgp/Main.lean:81:6: error: `simp` made no progress\\n<home>/tmp/erdos-307-20261219-4/work/simp-lean-aALjgp/Main.lean:211:29: error: Application type mismatch: The argument\\n  hcd\\nhas type\\n  c * d = 1\\nbut is expected to have type\\n  1 = c * d\\nin the application\\n  Exists.intro d hcd\\n<home>/tmp/erdos-307-20261219-4/work/simp-lean-aALjgp/Main.lean:212:47: error: Type mismatch\\n  hcd\\nhas type\\n  c * d = 1\\nbut is expected to have type\\n  1 = c * d')\nruntime_goal_check: not_evaluated",
+        "category": "unknown-name",
+        "count": 2,
+        "total": 4
+      },
+      "sha256": "7b06088ff5dff1322cbe2147e17e111b44c80c0e13703b5a31d0ec6c5c6c242a",
+      "verifiedAt": "2026-12-19T07:00:20.659Z",
+      "applications": [
+        {
+          "parent": "erdos307",
+          "closed": false,
+          "detail": "Application to erdos307: error: Tactic `apply` failed: could not unify the conclusion of `prime_sets_reduction`\n  (∀ p ∈ ?P, p ∉ ?Q) ∧ ∑ p ∈ ?P, (∏ r ∈ ?P, r) / p = ∏ q ∈ ?Q, q ∧ ∑ q ∈ ?Q, (∏ r ∈ ?Q, r) / q = ∏ p ∈ ?P, p\nwith the goal\n  Erdos307\n\nNote: The full type of `prime_sets_reduction` is\n  ∀ (P Q : Finset ℕ),\n    (∀ p ∈ P, Nat.Prime p) →\n      (∀ q ∈ Q, Nat.Prime q) →\n        (∑ p ∈ P, (↑p)⁻¹) * ∑ q ∈ Q, (↑q)⁻¹ = 1 →\n          (∀ p ∈ P, p ∉ Q) ∧ ∑ p ∈ P, (∏ r ∈ P, r) / p = ∏ q ∈ Q, q ∧ ∑ q ∈ Q, (∏ r ∈ Q, r) / q = ∏ p ∈ P, p\n\nErdos307 : Sort ?u.2\n⊢ Erdos307",
+          "contextSha256": "47c4715d1243c82b6330eaf4c6e7991d9f99054d10f28624252d847f87232930"
+        }
+      ],
+      "application": "Application to erdos307: error: Tactic `apply` failed: could not unify the conclusion of `prime_sets_reduction`\n  (∀ p ∈ ?P, p ∉ ?Q) ∧ ∑ p ∈ ?P, (∏ r ∈ ?P, r) / p = ∏ q ∈ ?Q, q ∧ ∑ q ∈ ?Q, (∏ r ∈ ?Q, r) / q = ∏ p ∈ ?P, p\nwith the goal\n  Erdos307\n\nNote: The full type of `prime_sets_reduction` is\n  ∀ (P Q : Finset ℕ),\n    (∀ p ∈ P, Nat.Prime p) →\n      (∀ q ∈ Q, Nat.Prime q) →\n        (∑ p ∈ P, (↑p)⁻¹) * ∑ q ∈ Q, (↑q)⁻¹ = 1 →\n          (∀ p ∈ P, p ∉ Q) ∧ ∑ p ∈ P, (∏ r ∈ P, r) / p = ∏ q ∈ Q, q ∧ ∑ q ∈ Q, (∏ r ∈ Q, r) / q = ∏ p ∈ P, p\n\nErdos307 : Sort ?u.2\n⊢ Erdos307",
+      "applicationParent": "erdos307",
+      "applicationClosed": false,
+      "remainingGoals": []
+    },
+    {
+      "name": "erdos307_of_prime_cycle",
+      "statement": "theorem erdos307_of_prime_cycle (P Q : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hnumP : (∑ p ∈ P, ((∏ r ∈ P, r) / p : ℕ)) = (∏ q ∈ Q, q)) (hnumQ : (∑ q ∈ Q, ((∏ r ∈ Q, r) / q : ℕ)) = (∏ p ∈ P, p)) : ∃ P Q : Finset ℕ, (∀ p ∈ P, Nat.Prime p) ∧ (∀ q ∈ Q, Nat.Prime q) ∧ (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1",
+      "dependsOn": [],
+      "parent": "erdos307",
+      "use": "A sufficient condition converting the cleared denominator equations back into the Erdos307 claim.",
+      "status": "verified",
+      "staged": false,
+      "attempt": {
+        "sha256": "b1713601d8779853aa1129aaca73df1e18a9e51db5e03a33568ec74003df9224",
+        "diagnostic": "stage: lean4_exec\nlean4_exit_code(1)\nstatus: lean4_failed\nlean4_source_sha256('b1713601d8779853aa1129aaca73df1e18a9e51db5e03a33568ec74003df9224')\nlean4_stdout('<home>/tmp/erdos-307-20261219-4/work/simp-lean-ZhIbbL/Main.lean:56:6: error: No goals to be solved\\n<home>/tmp/erdos-307-20261219-4/work/simp-lean-ZhIbbL/Main.lean:62:6: error: No goals to be solved')\nruntime_goal_check: not_evaluated",
+        "category": "lean-error",
+        "count": 2,
+        "total": 2
+      },
+      "sha256": "93cdd354f193fa39bbf85e91955703dc4664239e9ccc8a2d0631d9a3ebd9a025",
+      "verifiedAt": "2026-12-19T07:12:17.376Z",
+      "applications": [
+        {
+          "parent": "erdos307",
+          "closed": false,
+          "detail": "Application to erdos307: error: Tactic `apply` failed: could not unify the conclusion of `erdos307_of_prime_cycle`\n  ∃ P Q, (∀ p ∈ P, Nat.Prime p) ∧ (∀ q ∈ Q, Nat.Prime q) ∧ (∑ p ∈ P, (↑p)⁻¹) * ∑ q ∈ Q, (↑q)⁻¹ = 1\nwith the goal\n  Erdos307\n\nNote: The full type of `erdos307_of_prime_cycle` is\n  ∀ (P Q : Finset ℕ),\n    (∀ p ∈ P, Nat.Prime p) →\n      (∀ q ∈ Q, Nat.Prime q) →\n        ∑ p ∈ P, (∏ r ∈ P, r) / p = ∏ q ∈ Q, q →\n          ∑ q ∈ Q, (∏ r ∈ Q, r) / q = ∏ p ∈ P, p →\n            ∃ P Q, (∀ p ∈ P, Nat.Prime p) ∧ (∀ q ∈ Q, Nat.Prime q) ∧ (∑ p ∈ P, (↑p)⁻¹) * ∑ q ∈ Q, (↑q)⁻¹ = 1\n\nErdos307 : Sort ?u.2\n⊢ Erdos307",
+          "contextSha256": "534f21648567ffe787453a6b833b1860aa46eefdb77a2b40f30b98e31ae6059a"
+        }
+      ],
+      "application": "Application to erdos307: error: Tactic `apply` failed: could not unify the conclusion of `erdos307_of_prime_cycle`\n  ∃ P Q, (∀ p ∈ P, Nat.Prime p) ∧ (∀ q ∈ Q, Nat.Prime q) ∧ (∑ p ∈ P, (↑p)⁻¹) * ∑ q ∈ Q, (↑q)⁻¹ = 1\nwith the goal\n  Erdos307\n\nNote: The full type of `erdos307_of_prime_cycle` is\n  ∀ (P Q : Finset ℕ),\n    (∀ p ∈ P, Nat.Prime p) →\n      (∀ q ∈ Q, Nat.Prime q) →\n        ∑ p ∈ P, (∏ r ∈ P, r) / p = ∏ q ∈ Q, q →\n          ∑ q ∈ Q, (∏ r ∈ Q, r) / q = ∏ p ∈ P, p →\n            ∃ P Q, (∀ p ∈ P, Nat.Prime p) ∧ (∀ q ∈ Q, Nat.Prime q) ∧ (∑ p ∈ P, (↑p)⁻¹) * ∑ q ∈ Q, (↑q)⁻¹ = 1\n\nErdos307 : Sort ?u.2\n⊢ Erdos307",
+      "applicationParent": "erdos307",
+      "applicationClosed": false,
+      "remainingGoals": []
+    },
+    {
+      "name": "erdos307_of_witness_sets",
+      "statement": "theorem erdos307_of_witness_sets (P Q : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (h : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) : ∃ P Q : Finset ℕ, (∀ p ∈ P, Nat.Prime p) ∧ (∀ q ∈ Q, Nat.Prime q) ∧ (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1",
+      "dependsOn": [],
+      "parent": "erdos307",
+      "use": "Direct witness packaging: if any explicit pair of prime sets satisfying the reciprocal identity is found, this discharges the frozen target.",
+      "status": "verified",
+      "staged": false,
+      "sha256": "c7b88ecb81f4773f4fb06f21b42aa3f464da578fe6a1d9cbf9ad4297d2c9e140",
+      "verifiedAt": "2026-12-19T07:14:03.558Z",
+      "applications": [
+        {
+          "parent": "erdos307",
+          "closed": false,
+          "detail": "Application to erdos307: error: Tactic `apply` failed: could not unify the conclusion of `erdos307_of_witness_sets`\n  ∃ P Q, (∀ p ∈ P, Nat.Prime p) ∧ (∀ q ∈ Q, Nat.Prime q) ∧ (∑ p ∈ P, (↑p)⁻¹) * ∑ q ∈ Q, (↑q)⁻¹ = 1\nwith the goal\n  Erdos307\n\nNote: The full type of `erdos307_of_witness_sets` is\n  ∀ (P Q : Finset ℕ),\n    (∀ p ∈ P, Nat.Prime p) →\n      (∀ q ∈ Q, Nat.Prime q) →\n        (∑ p ∈ P, (↑p)⁻¹) * ∑ q ∈ Q, (↑q)⁻¹ = 1 →\n          ∃ P Q, (∀ p ∈ P, Nat.Prime p) ∧ (∀ q ∈ Q, Nat.Prime q) ∧ (∑ p ∈ P, (↑p)⁻¹) * ∑ q ∈ Q, (↑q)⁻¹ = 1\n\nErdos307 : Sort ?u.2\n⊢ Erdos307",
+          "contextSha256": "dc4a4e51c7bd5df361b2fd090c430965c39b57b78038edcb66926c800a6e2fed"
+        }
+      ],
+      "application": "Application to erdos307: error: Tactic `apply` failed: could not unify the conclusion of `erdos307_of_witness_sets`\n  ∃ P Q, (∀ p ∈ P, Nat.Prime p) ∧ (∀ q ∈ Q, Nat.Prime q) ∧ (∑ p ∈ P, (↑p)⁻¹) * ∑ q ∈ Q, (↑q)⁻¹ = 1\nwith the goal\n  Erdos307\n\nNote: The full type of `erdos307_of_witness_sets` is\n  ∀ (P Q : Finset ℕ),\n    (∀ p ∈ P, Nat.Prime p) →\n      (∀ q ∈ Q, Nat.Prime q) →\n        (∑ p ∈ P, (↑p)⁻¹) * ∑ q ∈ Q, (↑q)⁻¹ = 1 →\n          ∃ P Q, (∀ p ∈ P, Nat.Prime p) ∧ (∀ q ∈ Q, Nat.Prime q) ∧ (∑ p ∈ P, (↑p)⁻¹) * ∑ q ∈ Q, (↑q)⁻¹ = 1\n\nErdos307 : Sort ?u.2\n⊢ Erdos307",
+      "applicationParent": "erdos307",
+      "applicationClosed": false,
+      "remainingGoals": []
+    },
+    {
+      "name": "squarefree_derivative_cycle_exists",
+      "statement": "theorem squarefree_derivative_cycle_exists : ∃ M N : ℕ, 2 ≤ M ∧ 2 ≤ N ∧ Nat.Coprime M N ∧ Squarefree M ∧ Squarefree N ∧ (∑ p ∈ M.primeFactors, M / p) = N ∧ (∑ q ∈ N.primeFactors, N / q) = M",
+      "dependsOn": [],
+      "parent": "erdos307",
+      "use": "Core target-connected obligation: an explicit coprime squarefree arithmetic-derivative 2-cycle supplies the prime sets P and Q required by the verified reduction and converse.",
+      "status": "pending"
+    },
+    {
+      "name": "sum_div_mod_prime_of_mem_primeFactors",
+      "statement": "theorem sum_div_mod_prime_of_mem_primeFactors (M p : ℕ) (hM : Squarefree M) (hp : p ∈ M.primeFactors) : (∑ q ∈ M.primeFactors, M / q) % p = (M / p) % p",
+      "dependsOn": [],
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Largest-prime congruence for the squarefree arithmetic derivative: modulo any prime divisor p, all terms except M/p vanish.",
+      "status": "verified",
+      "staged": false,
+      "attempt": {
+        "sha256": "151ad3aa769f51304febf09aa69444d866f31467ab5f1d1e050204343c437e27",
+        "diagnostic": "stage: lean4_exec\nlean4_exit_code(1)\nstatus: lean4_failed\nlean4_source_sha256('151ad3aa769f51304febf09aa69444d866f31467ab5f1d1e050204343c437e27')\nlean4_stdout('<home>/tmp/erdos-307-20261219-4/work/simp-lean-Rxrk3u/Main.lean:18:6: error: Tactic `assumption` failed\\n\\nM p : ℕ\\nhM : Squarefree M\\nhp : p ∈ M.primeFactors\\nhp_prime : Nat.Prime p\\nhp_dvd : p ∣ M\\nhsplit : ∑ x ∈ M.primeFactors.erase p, M / x + M / p = ∑ x ∈ M.primeFactors, M / x\\nq : ℕ\\nhq : q ∈ M.primeFactors.erase p\\nhq_ne : q ≠ p\\nhq_mem : q ∈ M.primeFactors\\nhq_prime : Nat.Prime q\\nhq_dvd : q ∣ M\\nhmul : M = q * (M / q)\\n⊢ p ∣ q * (q * (M / q) / q)')\nruntime_goal_check: not_evaluated",
+        "category": "lean-error",
+        "count": 1,
+        "total": 1
+      },
+      "sha256": "4de54b1e9a0a95a59148384cb20b4aaed43e612e78ded8c829c3bea86fe0e3ff",
+      "verifiedAt": "2026-12-19T07:16:29.741Z",
+      "applications": [
+        {
+          "parent": "squarefree_derivative_cycle_exists",
+          "closed": false,
+          "detail": "Application to squarefree_derivative_cycle_exists: error: Tactic `apply` failed: could not unify the conclusion of `sum_div_mod_prime_of_mem_primeFactors`\n  (∑ q ∈ Nat.primeFactors ?M, ?M / q) % ?p = ?M / ?p % ?p\nwith the goal\n  ∃ M N,\n    2 ≤ M ∧\n      2 ≤ N ∧\n        M.Coprime N ∧ Squarefree M ∧ Squarefree N ∧ ∑ p ∈ M.primeFactors, M / p = N ∧ ∑ q ∈ N.primeFactors, N / q = M\n\nNote: The full type of `sum_div_mod_prime_of_mem_primeFactors` is\n  ∀ (M p : ℕ), Squarefree M → p ∈ M.primeFactors → (∑ q ∈ M.primeFactors, M / q) % p = M / p % p\n\n⊢ ∃ M N,\n    2 ≤ M ∧\n      2 ≤ N ∧\n        M.Coprime N ∧ Squarefree M ∧ Squarefree N ∧ ∑ p ∈ M.primeFactors, M / p = N ∧ ∑ q ∈ N.primeFactors, N / q = M",
+          "contextSha256": "bd704f59607314dc3f62eff3aa107d6a94ce87df7703c9d3028dab1c9ae303f4"
+        }
+      ],
+      "application": "Application to squarefree_derivative_cycle_exists: error: Tactic `apply` failed: could not unify the conclusion of `sum_div_mod_prime_of_mem_primeFactors`\n  (∑ q ∈ Nat.primeFactors ?M, ?M / q) % ?p = ?M / ?p % ?p\nwith the goal\n  ∃ M N,\n    2 ≤ M ∧\n      2 ≤ N ∧\n        M.Coprime N ∧ Squarefree M ∧ Squarefree N ∧ ∑ p ∈ M.primeFactors, M / p = N ∧ ∑ q ∈ N.primeFactors, N / q = M\n\nNote: The full type of `sum_div_mod_prime_of_mem_primeFactors` is\n  ∀ (M p : ℕ), Squarefree M → p ∈ M.primeFactors → (∑ q ∈ M.primeFactors, M / q) % p = M / p % p\n\n⊢ ∃ M N,\n    2 ≤ M ∧\n      2 ≤ N ∧\n        M.Coprime N ∧ Squarefree M ∧ Squarefree N ∧ ∑ p ∈ M.primeFactors, M / p = N ∧ ∑ q ∈ N.primeFactors, N / q = M",
+      "applicationParent": "squarefree_derivative_cycle_exists",
+      "applicationClosed": false,
+      "remainingGoals": []
+    },
+    {
+      "name": "cycle_congruence_mod_prime",
+      "statement": "theorem cycle_congruence_mod_prime (M N p : ℕ) (hM : Squarefree M) (hMN : N = ∑ q ∈ M.primeFactors, M / q) (hp : p ∈ M.primeFactors) : N % p = (M / p) % p",
+      "dependsOn": [],
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Consequence of the arithmetic-derivative congruence: in any squarefree cycle, the successor is congruent to M/p modulo p for every prime divisor p of M, giving the largest-prime valuation condition.",
+      "status": "verified",
+      "staged": false,
+      "attempt": {
+        "sha256": "99d67f036b76aa55e93ecf8e49ac13daa54110ce7ef719aada0cc0279dce7210",
+        "diagnostic": "stage: lean4_exec\nlean4_exit_code(1)\nstatus: lean4_failed\nlean4_source_sha256('99d67f036b76aa55e93ecf8e49ac13daa54110ce7ef719aada0cc0279dce7210')\nlean4_stdout('<home>/tmp/erdos-307-20261219-4/work/simp-lean-2pbqdC/Main.lean:7:8: error(lean.unknownIdentifier): Unknown identifier `sum_div_mod_prime_of_mem_primeFactors`\\n<home>/tmp/erdos-307-20261219-4/work/simp-lean-2pbqdC/Main.lean:10:57: warning: Variable name `hM` is not explicitly referenced.\\n\\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\\n  [apply] _hM\\n\\nNote: This linter can be disabled with `set_option linter.unusedVariables false`')\nruntime_goal_check: not_evaluated",
+        "category": "unknown-name",
+        "count": 1,
+        "total": 1
+      },
+      "sha256": "9b1f9d86aad36098d7b6d5120ad77813d09b27ec6cb4e5781580668b45da9c67",
+      "verifiedAt": "2026-12-19T07:18:36.188Z",
+      "applications": [
+        {
+          "parent": "squarefree_derivative_cycle_exists",
+          "closed": false,
+          "detail": "Application to squarefree_derivative_cycle_exists: error: Tactic `apply` failed: could not unify the conclusion of `cycle_congruence_mod_prime`\n  ?N % ?p = ?M / ?p % ?p\nwith the goal\n  ∃ M N,\n    2 ≤ M ∧\n      2 ≤ N ∧\n        M.Coprime N ∧ Squarefree M ∧ Squarefree N ∧ ∑ p ∈ M.primeFactors, M / p = N ∧ ∑ q ∈ N.primeFactors, N / q = M\n\nNote: The full type of `cycle_congruence_mod_prime` is\n  ∀ (M N p : ℕ), Squarefree M → N = ∑ q ∈ M.primeFactors, M / q → p ∈ M.primeFactors → N % p = M / p % p\n\n⊢ ∃ M N,\n    2 ≤ M ∧\n      2 ≤ N ∧\n        M.Coprime N ∧ Squarefree M ∧ Squarefree N ∧ ∑ p ∈ M.primeFactors, M / p = N ∧ ∑ q ∈ N.primeFactors, N / q = M",
+          "contextSha256": "0d5857dae3ab8741c9029c6ce3f77b904e92f5718fb9908e875f5682ed805df5"
+        }
+      ],
+      "application": "Application to squarefree_derivative_cycle_exists: error: Tactic `apply` failed: could not unify the conclusion of `cycle_congruence_mod_prime`\n  ?N % ?p = ?M / ?p % ?p\nwith the goal\n  ∃ M N,\n    2 ≤ M ∧\n      2 ≤ N ∧\n        M.Coprime N ∧ Squarefree M ∧ Squarefree N ∧ ∑ p ∈ M.primeFactors, M / p = N ∧ ∑ q ∈ N.primeFactors, N / q = M\n\nNote: The full type of `cycle_congruence_mod_prime` is\n  ∀ (M N p : ℕ), Squarefree M → N = ∑ q ∈ M.primeFactors, M / q → p ∈ M.primeFactors → N % p = M / p % p\n\n⊢ ∃ M N,\n    2 ≤ M ∧\n      2 ≤ N ∧\n        M.Coprime N ∧ Squarefree M ∧ Squarefree N ∧ ∑ p ∈ M.primeFactors, M / p = N ∧ ∑ q ∈ N.primeFactors, N / q = M",
+      "applicationParent": "squarefree_derivative_cycle_exists",
+      "applicationClosed": false,
+      "remainingGoals": []
+    },
+    {
+      "name": "odd_sum_div_odd_iff_card",
+      "statement": "theorem odd_sum_div_odd_iff_card (N : ℕ) (hN : Odd N) : Odd (∑ q ∈ N.primeFactors, N / q) ↔ Odd N.primeFactors.card",
+      "dependsOn": [],
+      "use": "Parity of the arithmetic-derivative sum for an odd integer: every term N/q is odd, so the sum is odd iff the number of prime factors is odd.",
+      "status": "verified",
+      "staged": false,
+      "sha256": "6f73e33a36ad96d2a3a50840c1b8452ad31f362b77a49ed1862889144d75750e",
+      "verifiedAt": "2026-12-19T07:28:48.222Z"
+    },
+    {
+      "name": "cycle_odd_factor_counts",
+      "statement": "theorem cycle_odd_factor_counts (M N : ℕ) (hM : Odd M) (hN : Odd N) (hMN : N = ∑ q ∈ M.primeFactors, M / q) (hNM : M = ∑ q ∈ N.primeFactors, N / q) : Odd M.primeFactors.card ∧ Odd N.primeFactors.card",
+      "dependsOn": [],
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Parity restriction on any hypothetical squarefree derivative 2-cycle whose two entries are odd: both prime-factor counts must be odd.",
+      "status": "verified",
+      "staged": false,
+      "sha256": "f979ace261d3a5a2758b3c99d62ee274155c26e857dc359b447a9b0d06f9a4cb",
+      "verifiedAt": "2026-12-19T07:29:19.809Z"
+    },
+    {
+      "name": "even_derivative_of_odd_has_even_factor_count",
+      "statement": "theorem even_derivative_of_odd_has_even_factor_count (M N : ℕ) (hN : Odd N) (hEvenM : Even M) (hNM : M = ∑ q ∈ N.primeFactors, N / q) : Even N.primeFactors.card",
+      "dependsOn": [],
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Even-entry case of a squarefree derivative 2-cycle: if an odd N maps to an even derivative M, then N has an even number of prime factors.",
+      "status": "verified",
+      "staged": false,
+      "sha256": "038d99e6b5d9030a4d19799f8537760435a6cf2f48db3cc7304a3c1afc70e221",
+      "verifiedAt": "2026-12-19T07:31:11.305Z"
+    },
+    {
+      "name": "odd_deriv_mod4",
+      "statement": "theorem odd_deriv_mod4 (N : ℕ) (hN : Odd N) : Nat.ModEq 4 (∑ q ∈ N.primeFactors, N / q) (N * ∑ q ∈ N.primeFactors, q)",
+      "dependsOn": [],
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Modulo-4 congruence for the arithmetic derivative of an odd integer: every prime factor q is odd and self-inverse modulo 4, so D(N) ≡ N * sum_{q|N} q (mod 4).",
+      "status": "verified",
+      "staged": false,
+      "attempt": {
+        "sha256": "2be230af3d2a6e79bf3b22aa5d7daaae6e88c040370916aa0f6f82bf17faa41b",
+        "diagnostic": "stage: lean4_exec\nlean4_exit_code(1)\nstatus: lean4_failed\nlean4_source_sha256('2be230af3d2a6e79bf3b22aa5d7daaae6e88c040370916aa0f6f82bf17faa41b')\nlean4_stdout('<home>/tmp/erdos-307-20261219-4/work/simp-lean-yKGTeV/Main.lean:12:32: error(lean.unknownIdentifier): Unknown identifier `odd_sq_mod_four`')\nruntime_goal_check: not_evaluated",
+        "category": "unknown-name",
+        "count": 1,
+        "total": 3
+      },
+      "sha256": "991bad0f0c076a31814453e6d2bae29acbcbbd313d0f317b10730938755ab4d1",
+      "verifiedAt": "2026-12-19T08:16:30.639Z"
+    },
+    {
+      "name": "odd_sq_mod_four",
+      "statement": "theorem odd_sq_mod_four (q : ℕ) (hq : Odd q) : q ^ 2 % 4 = 1",
+      "dependsOn": [],
+      "parent": "odd_deriv_mod4",
+      "use": "Elementary congruence used termwise in odd_deriv_mod4: the square of an odd integer is 1 modulo 4.",
+      "status": "verified",
+      "staged": false,
+      "sha256": "3df2125b9c7fb8842f5fa4f6a9608939d32e1b8b1ca73c570d7c40c9ceffd02c",
+      "verifiedAt": "2026-12-19T07:32:44.883Z"
+    },
+    {
+      "name": "odd_deriv_mod8",
+      "statement": "theorem odd_deriv_mod8 (N : ℕ) (hN : Odd N) : Nat.ModEq 8 (∑ q ∈ N.primeFactors, N / q) (N * ∑ q ∈ N.primeFactors, q)",
+      "dependsOn": [],
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Modulo-8 congruence for the arithmetic derivative of an odd integer: every odd prime factor q satisfies q^2 ≡ 1 (mod 8), so D(N) ≡ N * sum_{q|N} q (mod 8).",
+      "status": "verified",
+      "staged": false,
+      "sha256": "fa3d6fcf73b758903eb5c54b6ef5ce76eba12d32ea319bfd6ac5e147e1eefd06",
+      "verifiedAt": "2026-12-19T08:17:33.989Z"
+    },
+    {
+      "name": "cycle_sum_mod8_congruence",
+      "statement": "theorem cycle_sum_mod8_congruence (M N : ℕ) (hM : Odd M) (hN : Odd N) (hMN : N = ∑ q ∈ M.primeFactors, M / q) (hNM : M = ∑ q ∈ N.primeFactors, N / q) : Nat.ModEq 8 (∑ p ∈ M.primeFactors, p) (∑ q ∈ N.primeFactors, q)",
+      "dependsOn": [],
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Combines odd_deriv_mod8 with the cycle equations to show the two odd-prime sums are congruent modulo 8, the necessary modular condition for an odd squarefree derivative 2-cycle.",
+      "status": "verified",
+      "staged": false,
+      "sha256": "41c6be69e5d2667174e886833bfb1d8bdc169ec48b7b2120ed1441a772db7a30",
+      "verifiedAt": "2026-12-19T08:18:49.109Z"
+    },
+    {
+      "name": "even_deriv_mod4",
+      "statement": "theorem even_deriv_mod4 (M : ℕ) (hEven : Even M) (hM : Squarefree M) : Nat.ModEq 4 (∑ q ∈ M.primeFactors, M / q) (M / 2 + 2 * (M.primeFactors.card - 1))",
+      "dependsOn": [],
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "2-adic congruence for the squarefree arithmetic derivative of an even number: D(M) ≡ M/2 + 2*(ω(M)-1) (mod 4).",
+      "status": "verified",
+      "staged": false,
+      "attempt": {
+        "sha256": "fd0c8d635586a3678505b921c9749f109cab94573c3449561ad146d3d3887ded",
+        "diagnostic": "stage: lean4_exec\nlean4_exit_code(1)\nstatus: lean4_failed\nlean4_source_sha256('fd0c8d635586a3678505b921c9749f109cab94573c3449561ad146d3d3887ded')\nlean4_stdout('<home>/tmp/erdos-307-20261219-4/work/simp-lean-n3wEb4/Main.lean:39:31: error: Type mismatch: After simplification, term\\n  hUodd\\n has type\\n  Odd U\\nbut is expected to have type\\n  Odd (?m.303 * (U / q))')\nruntime_goal_check: not_evaluated",
+        "category": "type",
+        "count": 1,
+        "total": 1
+      },
+      "sha256": "bf2dc9f36011ef61700c7a1ea4f0fe60a50a92a96642298f22c085654089f7a5",
+      "verifiedAt": "2026-12-19T08:24:46.856Z"
+    }
+  ],
+  "relations": []
+}

@@ -1,0 +1,9 @@
+{
+  "projectDir": "<workspace>/lean4-sandbox",
+  "leanToolchain": "leanprover/lean4:v4.37.0-rc1",
+  "leanToolchainSha256": "81ef523ccab14c4f36c8ab9b48760217cd8e1b39ed80a82ff886b6ece7d8bc14",
+  "lakeManifestSha256": "5cb8fa0b5e02f5a5fa49d988d49c91ae1e00dbd883945de9963f713e883099b8",
+  "mathlibRevision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "fingerprint": "75929c215668d316f8a87706fa71d5e5506076ff0b4159036b32a96d8230ed14",
+  "recordedAt": "2026-12-26T12:44:28.560Z"
+}
