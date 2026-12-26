@@ -100,6 +100,25 @@ simp.AI distinguishes evidence by status:
 
 Prolog/LLM candidate statements earn no proof credit until Lean checks their exact formal statement and axiom audit.
 
+## Publishing a new snapshot
+
+The repository includes a maintainer publisher (`scripts/publish-erdos307.mjs`, mirrored in simp.AI's `scripts/` directory). From a clean clone of this repository on `main`, run it from the simp.AI workspace or public clone with access to the local proof archives:
+
+```bash
+node scripts/publish-erdos307.mjs --repo ~/tmp/simp.AI-erdos307 --push --pr
+```
+
+The publisher:
+
+- refuses a dirty clone, unexpected origin, or local `main` that differs from `origin/main`
+- creates a new `snapshot-<id>` branch; never commits directly to `main` or force-pushes
+- refreshes run/seed snapshots, `proofs/current/`, the manifest, lineage CSVs, and README/count markers
+- rejects unsanitized local home paths
+- optionally runs the full Lean verification with `--verify --jobs 4`
+- can push the branch and open a pull request with `--push --pr`
+
+Merge only after the required `Verify published proofs` check and review. Create an immutable release/tag for accepted snapshots rather than overwriting existing releases.
+
 ## Reproducible verification
 
 The repository includes a pinned Lean project and a single verification command:
