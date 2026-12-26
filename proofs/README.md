@@ -1,8 +1,8 @@
 # Proof artifacts
 
-This directory contains the exact Lean sources recorded as verified in the current Erdős #307 investigation snapshot (20261226T133450Z, extracted 27 December 2026 at 00:34 AEDT).
+This directory contains the exact Lean sources recorded as verified in the current Erdős #307 investigation snapshot (20261226T220258Z, extracted 27 December 2026 at 09:03 AEDT).
 
-The snapshot has 825 verified goals represented by 826 Lean source files across 825 current and 1 historical entries.
+The snapshot has 921 verified goals represented by 924 Lean source files across 921 current and 3 historical entries.
 
 
 - `current/verified/` — verified theorem and refutation sources copied from the archive's `verified/` directory. File names use `<goal>-<sha16>.lean`.

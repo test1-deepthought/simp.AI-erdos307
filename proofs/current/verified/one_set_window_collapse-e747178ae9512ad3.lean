@@ -1,0 +1,494 @@
+import Mathlib
+
+-- one_set_window_collapse
+
+-- simp.AI include begin: one_set_denominator_eq_sym_sum sha256=1b42cbc5ae7cbd29181e0d53dd0e4d6a8c8eecbed7b708c143c6976e7d8e5ce8
+-- one_set_denominator_eq_sym_sum
+
+-- simp.AI include begin: one_set_numerator_eq_prod_Q sha256=bdac8b9c52909f7274338c1f711e80585c6bace6cd545d0bb21bf724499061ed
+-- one_set_numerator_eq_prod_Q: reduced numerator of the largest-prime side equals prod Q
+
+-- simp.AI include begin: one_set_numerator_eq_prod_div_gcd sha256=e2e0f670eb9b6f0ec2dd4a32bd19bc34feb6d06d9e0adb2ef360f127bf52ea63
+-- simp.AI include begin: one_set_general_sym_sum_dvd sha256=d666ec5b3a158dc72e5a3fcafcf08415ec94139c924f26e6fb64717462db8c18
+-- simp.AI include begin: one_set_three_prime_other_sum_dvd sha256=a34b7a5b42388b884269314ca2c104ba585ce6434970d0c67134003905afebdc
+-- simp.AI include begin: recip_sum_denom_p_adic sha256=15ab0c18671365ebbfb52f34f2891e7572b4ae1c069ebc3c723e70bc6412143d
+-- recip_sum_denom_p_adic: reduced denominator divisible by the maximal prime r, numerator coprime to r.
+
+-- simp.AI include begin: not_dvd_sum_erase_prod sha256=190f09ebd4eadb423291198d9b40c10908f259999d67bcd8ac7360b44340ae5c
+open Finset
+
+theorem not_dvd_sum_erase_prod (P : Finset ℕ) (r : ℕ)
+    (hP : ∀ p ∈ P, Nat.Prime p) (hr : r ∈ P) :
+    ¬ r ∣ ∑ p ∈ P, ∏ q ∈ P.erase p, q := by
+  classical
+  have hrp : Nat.Prime r := hP r hr
+  have ndvd : ∀ (S : Finset ℕ), (∀ q ∈ S, ¬ r ∣ q) → ¬ r ∣ ∏ q ∈ S, q := by
+    intro S
+    induction S using Finset.induction_on with
+    | empty =>
+        intro _
+        simp only [Finset.prod_empty]
+        intro h
+        exact hrp.ne_one (Nat.dvd_one.mp h)
+    | insert a S ha ih =>
+        intro hq h
+        rw [Finset.prod_insert ha] at h
+        rcases (Nat.Prime.dvd_mul hrp).mp h with h1 | h2
+        · exact hq a (Finset.mem_insert_self a S) h1
+        · exact ih (fun q hq' => hq q (Finset.mem_insert_of_mem hq')) h2
+  have hMr : ¬ r ∣ ∏ q ∈ P.erase r, q := by
+    apply ndvd
+    intro q hq hdq
+    obtain ⟨hqr, hqP⟩ := Finset.mem_erase.mp hq
+    rcases (Nat.dvd_prime (hP q hqP)).mp hdq with h1 | h2
+    · exact hrp.ne_one h1
+    · exact hqr h2.symm
+  intro hdvd
+  rw [← Finset.add_sum_erase P (f := fun p => ∏ q ∈ P.erase p, q) hr] at hdvd
+  have hsumdvd : r ∣ ∑ p ∈ P.erase r, ∏ q ∈ P.erase p, q := by
+    apply Finset.dvd_sum
+    intro p hp
+    obtain ⟨hpr, hpP⟩ := Finset.mem_erase.mp hp
+    exact Finset.dvd_prod_of_mem (fun q => q) (Finset.mem_erase.mpr ⟨Ne.symm hpr, hr⟩)
+  have hsub : r ∣ (∏ q ∈ P.erase r, q + ∑ p ∈ P.erase r, ∏ q ∈ P.erase p, q)
+      - ∑ p ∈ P.erase r, ∏ q ∈ P.erase p, q :=
+    Nat.dvd_sub hdvd hsumdvd
+  have heq : (∏ q ∈ P.erase r, q + ∑ p ∈ P.erase r, ∏ q ∈ P.erase p, q)
+      - ∑ p ∈ P.erase r, ∏ q ∈ P.erase p, q = ∏ q ∈ P.erase r, q := by
+    omega
+  rw [heq] at hsub
+  exact hMr hsub
+-- simp.AI include end: not_dvd_sum_erase_prod
+
+-- simp.AI include begin: recip_sum_common_denominator sha256=de12de57ce86f1fe9890666f16ef9e0dd6406a1da5bd8c6d139ba5613270f58f
+theorem recip_sum_common_denominator (P : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hne : P.Nonempty) :
+    (∑ p ∈ P, (p : ℚ)⁻¹)
+      = ((∑ p ∈ P, ∏ q ∈ P.erase p, q : ℕ) : ℚ) / ((∏ p ∈ P, p : ℕ) : ℚ) := by
+  classical
+  have hDpos : 0 < (∏ p ∈ P, p : ℕ) :=
+    Finset.prod_pos (fun p hp => (hP p hp).pos)
+  have hDne : (((∏ p ∈ P, p : ℕ)) : ℚ) ≠ 0 := by
+    exact_mod_cast hDpos.ne'
+  have hterm : ∀ p ∈ P, (p : ℚ)⁻¹
+      = ((∏ q ∈ P.erase p, q : ℕ) : ℚ) / ((∏ q ∈ P, q : ℕ) : ℚ) := by
+    intro p hp
+    have hmul : p * ∏ q ∈ P.erase p, q = ∏ q ∈ P, q := Finset.mul_prod_erase P id hp
+    have hcast : (p : ℚ) * ((∏ q ∈ P.erase p, q : ℕ) : ℚ) = ((∏ q ∈ P, q : ℕ) : ℚ) := by
+      rw [← Nat.cast_mul, hmul]
+    have hp0 : (p : ℚ) ≠ 0 := by exact_mod_cast (hP p hp).ne_zero
+    rw [eq_div_iff hDne, ← hcast, ← mul_assoc, inv_mul_cancel₀ hp0, one_mul]
+  calc (∑ x ∈ P, (x : ℚ)⁻¹)
+      = ∑ x ∈ P, ((∏ q ∈ P.erase x, q : ℕ) : ℚ) / ((∏ p ∈ P, p : ℕ) : ℚ) :=
+        Finset.sum_congr rfl hterm
+    _ = (∑ x ∈ P, ((∏ q ∈ P.erase x, q : ℕ) : ℚ)) / ((∏ p ∈ P, p : ℕ) : ℚ) :=
+        (Finset.sum_div P (fun x => ((∏ q ∈ P.erase x, q : ℕ) : ℚ))
+          ((∏ p ∈ P, p : ℕ) : ℚ)).symm
+    _ = ((∑ x ∈ P, ∏ q ∈ P.erase x, q : ℕ) : ℚ) / ((∏ p ∈ P, p : ℕ) : ℚ) := by
+        rw [Nat.cast_sum]
+-- simp.AI include end: recip_sum_common_denominator
+
+theorem recip_sum_denom_p_adic (P : Finset ℕ) (r : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hr : r ∈ P)
+    (hmax : ∀ s ∈ P, s ≤ r) :
+    ∃ a b : ℕ, Nat.Coprime a b ∧ (∑ p ∈ P, (p : ℚ)⁻¹) = (a : ℚ) / b ∧ r ∣ b ∧ ¬ r ∣ a := by
+  classical
+  set N : ℕ := ∑ p ∈ P, ∏ q ∈ P.erase p, q with hN
+  set D : ℕ := ∏ p ∈ P, p with hD
+  have hne : P.Nonempty := ⟨r, hr⟩
+  have hDpos : 0 < D := by
+    rw [hD]; exact Finset.prod_pos (fun p hp => (hP p hp).pos)
+  have hrN : ¬ r ∣ N := by
+    rw [hN]; exact not_dvd_sum_erase_prod P r hP hr
+  have hNne : N ≠ 0 := by
+    intro h0
+    exact hrN (by rw [h0]; exact dvd_zero r)
+  have hS : (∑ p ∈ P, (p : ℚ)⁻¹) = (N : ℚ) / (D : ℚ) := by
+    rw [hN, hD]; exact recip_sum_common_denominator P hP hne
+  have hrD : r ∣ D := by
+    rw [hD]; exact Finset.dvd_prod_of_mem (fun x => x) hr
+  have hgpos : 0 < Nat.gcd N D := Nat.gcd_pos_of_pos_left D (Nat.pos_of_ne_zero hNne)
+  set g : ℕ := Nat.gcd N D with hg
+  have hgN : g ∣ N := by rw [hg]; exact Nat.gcd_dvd_left N D
+  have hgD : g ∣ D := by rw [hg]; exact Nat.gcd_dvd_right N D
+  have hNg : g * (N / g) = N := Nat.mul_div_cancel' hgN
+  have hDg : g * (D / g) = D := Nat.mul_div_cancel' hgD
+  have hgpos' : 0 < N.gcd D := by rw [← hg]; exact hgpos
+  have hcop : Nat.Coprime (N / g) (D / g) := by
+    simpa [hg] using Nat.coprime_div_gcd_div_gcd (m := N) (n := D) hgpos'
+  have hrg : ¬ r ∣ g := by
+    intro h; exact hrN (dvd_trans h hgN)
+  have hrpr : Nat.Prime r := hP r hr
+  have hv : r ∣ D / g := by
+    rw [← hDg] at hrD
+    exact (hrpr.dvd_mul.mp hrD).resolve_left hrg
+  have hv2 : ¬ r ∣ N / g := by
+    intro h
+    exact hrN (by rw [← hNg]; exact dvd_mul_of_dvd_right h g)
+  refine ⟨N / g, D / g, hcop, ?_, hv, hv2⟩
+  rw [hS]
+  have hNq : (N : ℚ) = (g : ℚ) * ((N / g : ℕ) : ℚ) := by exact_mod_cast hNg.symm
+  have hDq : (D : ℚ) = (g : ℚ) * ((D / g : ℕ) : ℚ) := by exact_mod_cast hDg.symm
+  rw [hNq, hDq]
+  have hgq_nat : g ≠ 0 := by omega
+  have hDgq_nat : D / g ≠ 0 := by
+    intro h0; rw [h0, mul_zero] at hDg; omega
+  have hgq : (g : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hgq_nat
+  have hDgq : ((D / g : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hDgq_nat
+  field_simp
+-- simp.AI include end: recip_sum_denom_p_adic
+
+theorem one_set_three_prime_other_sum_dvd (P Q : Finset ℕ) (r q1 q2 q3 : ℕ)
+    (hP : ∀ p ∈ P, Nat.Prime p) (hr : Nat.Prime r) (hrP : r ∈ P) (hmaxP : ∀ s ∈ P, s ≤ r)
+    (hq1 : Nat.Prime q1) (hq2 : Nat.Prime q2) (hq3 : Nat.Prime q3)
+    (hne12 : q1 ≠ q2) (hne13 : q1 ≠ q3) (hne23 : q2 ≠ q3) (hQeq : Q = {q1, q2, q3})
+    (hlt : ∀ s ∈ Q, s < r)
+    (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ x ∈ Q, (x : ℚ)⁻¹) = 1) :
+    r ∣ q1 * q2 + q1 * q3 + q2 * q3 := by
+  obtain ⟨a, b, hab, hrepP, hrb, hra⟩ := recip_sum_denom_p_adic P r hP hrP hmaxP
+  have hb : b ≠ 0 := by
+    rintro rfl
+    have hpos : (0 : ℚ) < ∑ p ∈ P, (p : ℚ)⁻¹ := by
+      refine Finset.sum_pos (fun p hp => ?_) ⟨r, hrP⟩
+      exact inv_pos.mpr (by exact_mod_cast (hP p hp).pos)
+    rw [hrepP] at hpos
+    simp at hpos
+  have hq1pos : q1 ≠ 0 := hq1.ne_zero
+  have hq2pos : q2 ≠ 0 := hq2.ne_zero
+  have hq3pos : q3 ≠ 0 := hq3.ne_zero
+  have hnot1 : q1 ∉ ({q2, q3} : Finset ℕ) := by simp [hne12, hne13]
+  have hSQ : (∑ x ∈ Q, (x : ℚ)⁻¹) =
+      ((q1 * q2 + q1 * q3 + q2 * q3 : ℕ) : ℚ) / ((q1 * q2 * q3 : ℕ) : ℚ) := by
+    rw [hQeq, Finset.sum_insert hnot1, Finset.sum_pair hne23]
+    have h1 : (q1 : ℚ) ≠ 0 := by exact_mod_cast hq1pos
+    have h2 : (q2 : ℚ) ≠ 0 := by exact_mod_cast hq2pos
+    have h3 : (q3 : ℚ) ≠ 0 := by exact_mod_cast hq3pos
+    push_cast
+    field_simp
+    ring
+  have hmul : ((a : ℚ) / b) *
+      (((q1 * q2 + q1 * q3 + q2 * q3 : ℕ) : ℚ) / ((q1 * q2 * q3 : ℕ) : ℚ)) = 1 := by
+    rw [← hrepP, ← hSQ]; exact hprod
+  have hbq : (b : ℚ) ≠ 0 := by exact_mod_cast hb
+  have hdq : ((q1 * q2 * q3 : ℕ) : ℚ) ≠ 0 := by
+    have : q1 * q2 * q3 ≠ 0 := by positivity
+    exact_mod_cast this
+  have hnatq : ((a * (q1 * q2 + q1 * q3 + q2 * q3) : ℕ) : ℚ) =
+      ((b * (q1 * q2 * q3) : ℕ) : ℚ) := by
+    have h3 := hmul
+    field_simp at h3
+    rw [Nat.cast_mul, Nat.cast_mul]
+    exact h3
+  have hnat : a * (q1 * q2 + q1 * q3 + q2 * q3) = b * (q1 * q2 * q3) := by
+    exact_mod_cast hnatq
+  have hq1lt : q1 < r := hlt q1 (by rw [hQeq]; simp)
+  have hq2lt : q2 < r := hlt q2 (by rw [hQeq]; simp)
+  have hq3lt : q3 < r := hlt q3 (by rw [hQeq]; simp)
+  have hpair1 : ¬ r ∣ q1 := by
+    intro h; have := Nat.le_of_dvd hq1.pos h; omega
+  have hpair2 : ¬ r ∣ q2 := by
+    intro h; have := Nat.le_of_dvd hq2.pos h; omega
+  have hpair3 : ¬ r ∣ q3 := by
+    intro h; have := Nat.le_of_dvd hq3.pos h; omega
+  have hrd : ¬ r ∣ q1 * q2 * q3 := by
+    intro hdvd
+    rcases (Nat.Prime.dvd_mul hr).1 hdvd with h | h
+    · rcases (Nat.Prime.dvd_mul hr).1 h with h | h
+      · exact hpair1 h
+      · exact hpair2 h
+    · exact hpair3 h
+  have hcop_ra : Nat.Coprime r a := by
+    have hdiv : Nat.gcd r a ∣ r := Nat.gcd_dvd_left r a
+    rcases (Nat.dvd_prime hr).1 hdiv with hh | hh
+    · exact hh
+    · exact absurd (hh ▸ Nat.gcd_dvd_right r a) hra
+  have hAc : r ∣ a * (q1 * q2 + q1 * q3 + q2 * q3) := by
+    rw [hnat]; exact dvd_mul_of_dvd_left hrb _
+  exact hcop_ra.dvd_of_dvd_mul_left hAc
+-- simp.AI include end: one_set_three_prime_other_sum_dvd
+
+theorem one_set_general_sym_sum_dvd (P Q : Finset ℕ) (r : ℕ) (hP : ∀ p ∈ P, Nat.Prime p)
+    (hQ : ∀ q ∈ Q, Nat.Prime q) (hr : Nat.Prime r) (hrP : r ∈ P) (hrQ : r ∉ Q)
+    (hmaxP : ∀ s ∈ P, s ≤ r) (hlt : ∀ s ∈ Q, s < r)
+    (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ x ∈ Q, (x : ℚ)⁻¹) = 1) :
+    r ∣ ∑ q ∈ Q, ∏ x ∈ Q.erase q, x := by
+  classical
+  by_cases hQne : Q.Nonempty
+  · obtain ⟨a, b, hab, hrepP, hrb, hra⟩ := recip_sum_denom_p_adic P r hP hrP hmaxP
+    have hb : b ≠ 0 := by
+      rintro rfl
+      have hpos : (0 : ℚ) < ∑ p ∈ P, (p : ℚ)⁻¹ := by
+        refine Finset.sum_pos (fun p hp => ?_) ⟨r, hrP⟩
+        exact inv_pos.mpr (by exact_mod_cast (hP p hp).pos)
+      rw [hrepP] at hpos
+      simp at hpos
+    set E : ℕ := ∑ q ∈ Q, ∏ x ∈ Q.erase q, x with hE
+    set N : ℕ := ∏ p ∈ Q, p with hN
+    have hNpos : 0 < N := by
+      rw [hN]
+      exact Finset.prod_pos (fun p hp => (hQ p hp).pos)
+    have hSQ : (∑ x ∈ Q, (x : ℚ)⁻¹) = (E : ℚ) / (N : ℚ) := by
+      rw [hE, hN]
+      exact recip_sum_common_denominator Q hQ hQne
+    have hmul : ((a : ℚ) / b) * ((E : ℚ) / (N : ℚ)) = 1 := by
+      rw [← hrepP, ← hSQ]
+      exact hprod
+    have hbq : (b : ℚ) ≠ 0 := by exact_mod_cast hb
+    have hNq : (N : ℚ) ≠ 0 := by exact_mod_cast hNpos.ne'
+    have hnatq : ((a * E : ℕ) : ℚ) = ((b * N : ℕ) : ℚ) := by
+      have h3 := hmul
+      field_simp at h3
+      rw [Nat.cast_mul, Nat.cast_mul]
+      exact h3
+    have hnat : a * E = b * N := by exact_mod_cast hnatq
+    have hcop_ra : Nat.Coprime r a := by
+      have hdiv : Nat.gcd r a ∣ r := Nat.gcd_dvd_left r a
+      rcases (Nat.dvd_prime hr).1 hdiv with hh | hh
+      · exact hh
+      · exact absurd (hh ▸ Nat.gcd_dvd_right r a) hra
+    have hAc : r ∣ a * E := by
+      rw [hnat]
+      exact dvd_mul_of_dvd_left hrb N
+    exact hcop_ra.dvd_of_dvd_mul_left hAc
+  · have hQ0 : Q = ∅ := Finset.not_nonempty_iff_eq_empty.mp hQne
+    rw [hQ0] at hprod
+    simp at hprod
+-- simp.AI include end: one_set_general_sym_sum_dvd
+
+theorem one_set_numerator_eq_prod_div_gcd (P Q : Finset ℕ) (r a b : ℕ)
+    (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hQne : Q.Nonempty)
+    (hab : Nat.Coprime a b) (hrepP : (∑ p ∈ P, (p : ℚ)⁻¹) = (a : ℚ) / b)
+    (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ x ∈ Q, (x : ℚ)⁻¹) = 1) :
+    a * Nat.gcd (∑ q ∈ Q, ∏ x ∈ Q.erase q, x) (∏ x ∈ Q, x) = ∏ x ∈ Q, x := by
+  classical
+  have hPne : P.Nonempty := by
+    rw [Finset.nonempty_iff_ne_empty]
+    intro hP0
+    rw [hP0] at hprod
+    simp at hprod
+  have hPpos : (0 : ℚ) < ∑ p ∈ P, (p : ℚ)⁻¹ := by
+    refine Finset.sum_pos (fun p hp => ?_) hPne
+    exact inv_pos.mpr (by exact_mod_cast (hP p hp).pos)
+  have hb : b ≠ 0 := by
+    rintro rfl
+    rw [hrepP] at hPpos
+    simp at hPpos
+  have haq : (a : ℚ) ≠ 0 := by
+    intro h0
+    rw [hrepP, h0] at hPpos
+    simp at hPpos
+  have ha : a ≠ 0 := by
+    intro h0
+    exact haq (by rw [h0]; simp)
+  set E : ℕ := ∑ q ∈ Q, ∏ x ∈ Q.erase q, x with hE
+  set N : ℕ := ∏ x ∈ Q, x with hN
+  have hNpos : 0 < N := by
+    rw [hN]
+    exact Finset.prod_pos (fun q hq => (hQ q hq).pos)
+  have hSQ : (∑ x ∈ Q, (x : ℚ)⁻¹) = (E : ℚ) / (N : ℚ) := by
+    rw [hE, hN]
+    exact recip_sum_common_denominator Q hQ hQne
+  have hmul : ((a : ℚ) / b) * ((E : ℚ) / (N : ℚ)) = 1 := by
+    rw [← hrepP, ← hSQ]
+    exact hprod
+  have hbq : (b : ℚ) ≠ 0 := by exact_mod_cast hb
+  have hNq : (N : ℚ) ≠ 0 := by exact_mod_cast hNpos.ne'
+  have hnatq : ((a * E : ℕ) : ℚ) = ((b * N : ℕ) : ℚ) := by
+    have h3 := hmul
+    field_simp at h3
+    rw [Nat.cast_mul, Nat.cast_mul]
+    exact h3
+  have hnat : a * E = b * N := by exact_mod_cast hnatq
+  have haN : a ∣ N := by
+    have hdvd : a ∣ b * N := ⟨E, hnat.symm⟩
+    exact hab.dvd_of_dvd_mul_left hdvd
+  obtain ⟨N1, hN1⟩ := haN
+  have hapos : 0 < a := Nat.pos_of_ne_zero ha
+  have hE1 : E = b * N1 := by
+    have h1 : a * E = a * (b * N1) := by
+      rw [hnat, hN1]; ring
+    exact Nat.mul_left_cancel hapos h1
+  have hg : Nat.gcd E N = N1 := by
+    rw [hE1, hN1, Nat.gcd_mul_right, Nat.Coprime.gcd_eq_one hab.symm, one_mul]
+  rw [hE, hN]
+  change a * Nat.gcd E N = N
+  rw [hg, hN1]
+-- simp.AI include end: one_set_numerator_eq_prod_div_gcd
+
+-- simp.AI include begin: coprime_sym_sum_prod sha256=c4e561adee49602c04d3a0cb5536409dbfa04f0a2acc1a9e0a06e52ca6a7aeee
+theorem coprime_sym_sum_prod (Q : Finset ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q) :
+    Nat.Coprime (∑ q ∈ Q, ∏ x ∈ Q.erase q, x) (∏ x ∈ Q, x) := by
+  classical
+  rw [Nat.coprime_iff_gcd_eq_one]
+  by_contra hne
+  obtain ⟨p, hp, hpdvd⟩ := Nat.exists_prime_and_dvd hne
+  have key : ∀ (T : Finset ℕ), p ∣ ∏ x ∈ T, x → ∃ x ∈ T, p ∣ x := by
+    intro T
+    induction T using Finset.induction_on with
+    | empty =>
+        intro h
+        exact absurd h (by simpa using Nat.Prime.not_dvd_one hp)
+    | insert a s ha ih =>
+        intro h
+        rw [Finset.prod_insert ha] at h
+        rcases (Nat.Prime.dvd_mul hp).mp h with h1 | h2
+        · exact ⟨a, Finset.mem_insert_self a s, h1⟩
+        · obtain ⟨x, hx, hpx⟩ := ih h2
+          exact ⟨x, Finset.mem_insert_of_mem hx, hpx⟩
+  have hpE : p ∣ ∑ q ∈ Q, ∏ x ∈ Q.erase q, x :=
+    dvd_trans hpdvd (Nat.gcd_dvd_left _ _)
+  have hpN : p ∣ ∏ x ∈ Q, x := dvd_trans hpdvd (Nat.gcd_dvd_right _ _)
+  obtain ⟨x, hxQ, hpx⟩ := key Q hpN
+  have hxp : p = x := (Nat.prime_dvd_prime_iff_eq hp (hQ x hxQ)).mp hpx
+  have hpQ : p ∈ Q := hxp ▸ hxQ
+  have hsum : ∑ q ∈ Q, ∏ x ∈ Q.erase q, x
+      = (∏ x ∈ Q.erase p, x) + ∑ q ∈ Q.erase p, ∏ x ∈ Q.erase q, x :=
+    (Finset.add_sum_erase Q (fun q => ∏ x ∈ Q.erase q, x) hpQ).symm
+  have hterm : ∀ q ∈ Q.erase p, p ∣ ∏ x ∈ Q.erase q, x := by
+    intro q hq
+    have hqp : q ≠ p := (Finset.mem_erase.mp hq).1
+    have hpinq : p ∈ Q.erase q := Finset.mem_erase.mpr ⟨Ne.symm hqp, hpQ⟩
+    exact Finset.dvd_prod_of_mem (fun y => y) hpinq
+  have hsum2 : p ∣ ∑ q ∈ Q.erase p, ∏ x ∈ Q.erase q, x := Finset.dvd_sum hterm
+  have hprod : p ∣ ∏ x ∈ Q.erase p, x := by
+    rw [hsum] at hpE
+    have hd := Nat.dvd_sub hpE hsum2
+    have heq : ((∏ x ∈ Q.erase p, x) + ∑ q ∈ Q.erase p, ∏ x ∈ Q.erase q, x)
+        - (∑ q ∈ Q.erase p, ∏ x ∈ Q.erase q, x) = ∏ x ∈ Q.erase p, x := by omega
+    rwa [heq] at hd
+  have hnot : ¬ p ∣ ∏ x ∈ Q.erase p, x := by
+    intro hd
+    obtain ⟨y, hy, hpy⟩ := key (Q.erase p) hd
+    have hyprime : Nat.Prime y := hQ y (Finset.mem_of_mem_erase hy)
+    have hpy' : p = y := (Nat.prime_dvd_prime_iff_eq hp hyprime).mp hpy
+    exact (Finset.notMem_erase p Q) (hpy' ▸ hy)
+  exact hnot hprod
+-- simp.AI include end: coprime_sym_sum_prod
+
+theorem one_set_numerator_eq_prod_Q (P Q : Finset ℕ) (r a b : ℕ)
+    (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hQne : Q.Nonempty)
+    (hab : Nat.Coprime a b)
+    (hrepP : (∑ p ∈ P, (p : ℚ)⁻¹) = (a : ℚ) / b)
+    (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ x ∈ Q, (x : ℚ)⁻¹) = 1) :
+    a = ∏ x ∈ Q, x := by
+  have h := one_set_numerator_eq_prod_div_gcd P Q r a b hP hQ hQne hab hrepP hprod
+  have hg : Nat.gcd (∑ q ∈ Q, ∏ x ∈ Q.erase q, x) (∏ x ∈ Q, x) = 1 :=
+    coprime_sym_sum_prod Q hQ
+  rw [hg, mul_one] at h
+  exact h
+-- simp.AI include end: one_set_numerator_eq_prod_Q
+
+-- simp.AI include begin: one_set_recip_sum_exchange sha256=5df85abd3cda843cc3bb879d9134b428f32b45b6a7965486f2336e3338cfeac3
+theorem one_set_recip_sum_exchange (Q : Finset ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q) :
+    (∑ q ∈ Q, (q : ℚ)⁻¹)
+      = ((∑ q ∈ Q, ∏ x ∈ Q.erase q, x : ℕ) : ℚ) / ((∏ x ∈ Q, x : ℕ) : ℚ) := by
+  classical
+  have hN0 : ((∏ x ∈ Q, x : ℕ) : ℚ) ≠ 0 := by
+    have hcast : ((∏ x ∈ Q, x : ℕ) : ℚ) = ∏ x ∈ Q, (x : ℚ) := by push_cast; try rfl
+    rw [hcast]
+    exact Finset.prod_ne_zero_iff.mpr (fun q hq => by exact_mod_cast (hQ q hq).ne_zero)
+  rw [eq_div_iff hN0]
+  rw [Nat.cast_sum, Finset.sum_mul]
+  refine Finset.sum_congr rfl (fun q hq => ?_)
+  have hprod : ((∏ x ∈ Q, x : ℕ) : ℚ) = (q : ℚ) * ((∏ x ∈ Q.erase q, x : ℕ) : ℚ) := by
+    have h' : (∏ x ∈ Q, x : ℕ) = q * ∏ x ∈ Q.erase q, x :=
+      (Finset.mul_prod_erase Q (fun x => x) hq).symm
+    calc ((∏ x ∈ Q, x : ℕ) : ℚ) = ((q * ∏ x ∈ Q.erase q, x : ℕ) : ℚ) := by rw [h']
+      _ = (q : ℚ) * ((∏ x ∈ Q.erase q, x : ℕ) : ℚ) := by push_cast; try rfl
+  rw [hprod]
+  have hq0 : (q : ℚ) ≠ 0 := by exact_mod_cast (hQ q hq).ne_zero
+  field_simp
+-- simp.AI include end: one_set_recip_sum_exchange
+
+theorem one_set_denominator_eq_sym_sum (P Q : Finset ℕ) (r a b : ℕ)
+    (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hQne : Q.Nonempty)
+    (hab : Nat.Coprime a b) (hb0 : b ≠ 0)
+    (hrepP : (∑ p ∈ P, (p : ℚ)⁻¹) = (a : ℚ) / b)
+    (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ x ∈ Q, (x : ℚ)⁻¹) = 1) :
+    b = ∑ q ∈ Q, ∏ x ∈ Q.erase q, x := by
+  have ha : a = ∏ x ∈ Q, x := one_set_numerator_eq_prod_Q P Q r a b hP hQ hQne hab hrepP hprod
+  have hE := one_set_recip_sum_exchange Q hQ
+  have hN0 : ((∏ x ∈ Q, x : ℕ) : ℚ) ≠ 0 := by
+    have hcast : ((∏ x ∈ Q, x : ℕ) : ℚ) = ∏ x ∈ Q, (x : ℚ) := by push_cast; try rfl
+    rw [hcast]
+    exact Finset.prod_ne_zero_iff.mpr (fun q hq => by exact_mod_cast (hQ q hq).ne_zero)
+  have haq : (a : ℚ) ≠ 0 := by rw [ha]; exact hN0
+  have hbq : (b : ℚ) ≠ 0 := by exact_mod_cast hb0
+  have hSQ : (∑ q ∈ Q, (q : ℚ)⁻¹) = (b : ℚ) / (a : ℚ) := by
+    rw [eq_div_iff haq, mul_comm]
+    have h := hprod
+    rw [hrepP] at h
+    field_simp at h
+    simpa [one_div] using h
+  have h2 : ((∑ q ∈ Q, ∏ x ∈ Q.erase q, x : ℕ) : ℚ) / ((∏ x ∈ Q, x : ℕ) : ℚ)
+      = (b : ℚ) / ((∏ x ∈ Q, x : ℕ) : ℚ) := by
+    rw [← hE, hSQ, ha]
+  field_simp at h2
+  exact_mod_cast h2.symm
+-- simp.AI include end: one_set_denominator_eq_sym_sum
+
+-- simp.AI include begin: one_set_general_sym_sum_dvd_v2 sha256=4a52b67c167f28ec2e070920eef703a1a4bf48850ff174bc9b27edd849958ae4
+-- simp.AI include begin: one_set_general_sym_sum_dvd sha256=d666ec5b3a158dc72e5a3fcafcf08415ec94139c924f26e6fb64717462db8c18
+-- simp.AI include begin: one_set_three_prime_other_sum_dvd sha256=a34b7a5b42388b884269314ca2c104ba585ce6434970d0c67134003905afebdc
+-- simp.AI include begin: recip_sum_denom_p_adic sha256=15ab0c18671365ebbfb52f34f2891e7572b4ae1c069ebc3c723e70bc6412143d
+-- recip_sum_denom_p_adic: reduced denominator divisible by the maximal prime r, numerator coprime to r.
+
+-- simp.AI include begin: not_dvd_sum_erase_prod sha256=190f09ebd4eadb423291198d9b40c10908f259999d67bcd8ac7360b44340ae5c
+theorem one_set_general_sym_sum_dvd_v2 (P Q : Finset ℕ) (r : ℕ)
+    (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hr : Nat.Prime r)
+    (hrP : r ∈ P) (hrQ : r ∉ Q) (hmaxP : ∀ s ∈ P, s ≤ r) (hlt : ∀ q ∈ Q, q < r)
+    (hQne : Q.Nonempty)
+    (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) :
+    r ∣ ∑ q ∈ Q, ∏ x ∈ Q.erase q, x := by
+  exact one_set_general_sym_sum_dvd P Q r hP hQ hr hrP hrQ hmaxP (fun s hs => hlt s hs) hprod
+-- simp.AI include end: one_set_general_sym_sum_dvd_v2
+
+-- simp.AI include begin: sym_sum_window_with_divisor sha256=f3bb7179de5776e4ba51158211ec74dcf3000a048fac8aca3a03463b254fa90a
+-- sym_sum_window_with_divisor
+
+-- simp.AI include begin: sym_sum_mul_least_le sha256=9cf44d4af495f2248384f7d2880d0f5a06eeea1a33af80f0be2de83154917274
+theorem sym_sum_mul_least_le (Q : Finset ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q) (qmin : ℕ)
+    (hqmin : ∀ q ∈ Q, qmin ≤ q) :
+    (∑ q ∈ Q, ∏ x ∈ Q.erase q, x) * qmin ≤ Q.card * ∏ x ∈ Q, x := by
+  have hq : ∀ q ∈ Q, (∏ x ∈ Q.erase q, x) * qmin ≤ ∏ x ∈ Q, x := by
+    intro q hq
+    have hprod : q * ∏ x ∈ Q.erase q, x = ∏ x ∈ Q, x := Finset.mul_prod_erase Q (fun x => x) hq
+    calc (∏ x ∈ Q.erase q, x) * qmin ≤ (∏ x ∈ Q.erase q, x) * q :=
+          Nat.mul_le_mul_left _ (hqmin q hq)
+      _ = ∏ x ∈ Q, x := by rw [mul_comm]; exact hprod
+  rw [Finset.sum_mul]
+  calc ∑ q ∈ Q, (∏ x ∈ Q.erase q, x) * qmin ≤ ∑ q ∈ Q, ∏ x ∈ Q, x := Finset.sum_le_sum hq
+    _ = Q.card * ∏ x ∈ Q, x := by
+        rw [Finset.sum_const, nsmul_eq_mul]
+        simp
+-- simp.AI include end: sym_sum_mul_least_le
+
+theorem sym_sum_window_with_divisor (Q : Finset ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q)
+    (hne : Q.Nonempty) (qmin r : ℕ) (hqmin : ∀ q ∈ Q, qmin ≤ q) (hr : 1 ≤ r)
+    (hdiv : r ∣ ∑ q ∈ Q, ∏ x ∈ Q.erase q, x) :
+    r * qmin ≤ Q.card * ∏ x ∈ Q, x := by
+  have hpos : 0 < ∑ q ∈ Q, ∏ x ∈ Q.erase q, x := by
+    obtain ⟨q0, hq0⟩ := hne
+    have hterm : 0 < ∏ x ∈ Q.erase q0, x :=
+      Finset.prod_pos (fun x hx => (hQ x (Finset.mem_of_mem_erase hx)).pos)
+    have hle0 : ∏ x ∈ Q.erase q0, x ≤ ∑ q ∈ Q, ∏ x ∈ Q.erase q, x :=
+      Finset.single_le_sum (f := fun q => ∏ x ∈ Q.erase q, x) (fun q _ => Nat.zero_le _) hq0
+    omega
+  have hle : r ≤ ∑ q ∈ Q, ∏ x ∈ Q.erase q, x := Nat.le_of_dvd hpos hdiv
+  calc r * qmin ≤ (∑ q ∈ Q, ∏ x ∈ Q.erase q, x) * qmin := Nat.mul_le_mul_right _ hle
+    _ ≤ Q.card * ∏ x ∈ Q, x := sym_sum_mul_least_le Q hQ qmin hqmin
+-- simp.AI include end: sym_sum_window_with_divisor
+
+theorem one_set_window_collapse (P Q : Finset ℕ) (r a b : ℕ)
+    (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hr : Nat.Prime r)
+    (hrP : r ∈ P) (hrQ : r ∉ Q) (hQne : Q.Nonempty)
+    (hmax : ∀ s, (s ∈ P ∨ s ∈ Q) → s ≤ r) (hQlt : ∀ q ∈ Q, q < r) (hr1 : 1 ≤ r)
+    (hrepP : (∑ p ∈ P, (p : ℚ)⁻¹) = (a : ℚ) / b) (hab : Nat.Coprime a b) (hb0 : b ≠ 0)
+    (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) :
+    ∃ qmin : ℕ, qmin ∈ Q ∧ (∀ q ∈ Q, qmin ≤ q) ∧ r * qmin ≤ Q.card * ∏ x ∈ Q, x := by
+  obtain ⟨qmin, hqminmem, hqminle⟩ := Finset.exists_min_image Q id hQne
+  have hbE : b = ∑ q ∈ Q, ∏ x ∈ Q.erase q, x :=
+    one_set_denominator_eq_sym_sum P Q r a b hP hQ hQne hab hb0 hrepP hprod
+  have hdiv : r ∣ ∑ q ∈ Q, ∏ x ∈ Q.erase q, x :=
+    one_set_general_sym_sum_dvd_v2 P Q r hP hQ hr hrP hrQ
+      (fun s hs => hmax s (Or.inl hs)) hQlt hQne hprod
+  refine ⟨qmin, hqminmem, fun q hq => hqminle q hq, ?_⟩
+  exact sym_sum_window_with_divisor Q hQ hQne qmin r (fun q hq => hqminle q hq) hr1 hdiv

@@ -7,7 +7,7 @@ This repository is a public snapshot of a long-running autonomous mathematical i
 <!-- SNAPSHOT_METADATA_START -->
 **Status: unresolved.** The approved formal target has not been proved or refuted in the published snapshot. The verified goal count includes intermediate lemmas, reduced obligations, restored seed knowledge and formally refuted conjectures. It is **not** a measure of proximity to a solution.
 
-The snapshot was extracted on **27 December 2026 at 00:34 AEDT** from run `erdos-307-f269124552b3-20261226-7`.
+The snapshot was extracted on **27 December 2026 at 09:03 AEDT** from run `erdos-307-f269124552b3-20261226-7`.
 <!-- SNAPSHOT_METADATA_END -->
 
 ## Frozen target
@@ -29,18 +29,18 @@ At the published snapshot:
 <!-- SNAPSHOT_COUNTS_START -->
 | Field | Value |
 |---|---:|
-| Goals recorded | 988 |
-| Verified goals | 825 |
-| Pending goals | 163 |
-| Verified Lean source files | 826 (825 current + 1 historical) |
-| Certified relations | 9 |
+| Goals recorded | 1102 |
+| Verified goals | 921 |
+| Pending goals | 181 |
+| Verified Lean source files | 924 (921 current + 3 historical) |
+| Certified relations | 11 |
 | Module declarations | 30 |
 | Target approved | yes |
 | Target verified | no |
 | Target refuted | no |
 | Run state | snapshot at extraction time |
 
-> The lineage table below records the state at 23:14 AEDT (960 goals / 815 verified), before the current published snapshot. The machine-readable snapshot files and Lean source dump were captured at 27 December 2026 at 00:34 AEDT: 988 goals / 825 verified, 78 new verified goals versus `curated-14`.
+> The lineage table below records the state at 23:14 AEDT (960 goals / 815 verified), before the current published snapshot. The machine-readable snapshot files and Lean source dump were captured at 27 December 2026 at 09:03 AEDT: 1102 goals / 921 verified, 174 new verified goals versus `curated-14`.
 <!-- SNAPSHOT_COUNTS_END -->
 
 ## What this repository contains
@@ -69,8 +69,8 @@ LICENSE                       MIT license
 <!-- REPOSITORY_INCLUSION_START -->
 - All 31 retained run archives with a `plan.json` and `frontier.json`, including abandoned and parallel runs.
 - All 14 curated seed plans.
-- Exact verified Lean sources from the current run snapshot: 826 `.lean` files in `proofs/current/verified/`. They correspond to 825 verified goals; one goal (`cycle_side_congruence_first_order`) has an additional historical file retained for provenance. `proofs/current/manifest.json` records the mapping and SHA-256 values.
-- 10 module source files from the active proof workspace.
+- Exact verified Lean sources from the current run snapshot: 924 `.lean` files in `proofs/current/verified/`. They correspond to 921 verified goals; 3 goal(s) have an additional historical file retained for provenance. `proofs/current/manifest.json` records the mapping and SHA-256 values.
+- 10 module source file(s) from the active proof workspace.
 - Machine-readable lineage metadata with timestamps, seed sources, loaded-by relationships and goal counts.
 <!-- REPOSITORY_INCLUSION_END -->
 
@@ -140,11 +140,17 @@ The Lean project pins:
 ### Goal ↔ source file mapping
 
 <!-- SOURCE_MAPPING_START -->
-The snapshot has **825 verified goals** and **826 verified Lean source files**. The extra file(s) are retained historical verified versions:
+The snapshot has **921 verified goals** and **924 verified Lean source files**. The extra file(s) are retained historical verified versions:
 
 - `cycle_side_congruence_first_order` has 2 retained files:
   - current: `cycle_side_congruence_first_order-02ad4d2282efe7bf.lean`
   - historical: `cycle_side_congruence_first_order-d6d48be02941f97d.lean`
+- `not_odd_prime_dichotomy` has 2 retained files:
+  - historical: `not_odd_prime_dichotomy-cb1d69f9b9433f75.lean`
+  - current: `not_odd_prime_dichotomy-f8eb80938745238c.lean`
+- `three_prime_card_three_partner_card_ge_four` has 2 retained files:
+  - current: `three_prime_card_three_partner_card_ge_four-74127d4a4f76a063.lean`
+  - historical: `three_prime_card_three_partner_card_ge_four-fd3f5a0126f0bffe.lean`
 
 `proofs/current/manifest.json` records each goal name, file, declaration, statement hash, archive source hash, canonical source hash and file SHA-256. Historical entries are skipped by the default verifier and can be included with `--include-historical`.
 <!-- SOURCE_MAPPING_END -->
@@ -206,7 +212,7 @@ Times are AEDT (UTC+11). “Verified” counts include restored seed lemmas and 
 | Seed | Dec 26 16:16 | `curated-14` | from `20261226-4` | 864 / 747 |
 | Run | Dec 26 16:18–17:07 | `…-20261226-5` | loaded `curated-14` | 867 / 749 (not seeded forward) |
 | Run | Dec 26 17:14–17:15 | `…-20261226-6` | loaded `curated-14` | stopped mid-restore, 40 verified |
-| Run | Dec 26 17:18–now | `…-20261226-7` | loaded `curated-14` | 988 goals / 825 verified (snapshot 20261226T133450Z, 27 December 2026 at 00:34 AEDT) |
+| Run | Dec 26 17:18–now | `…-20261226-7` | loaded `curated-14` | 1102 goals / 921 verified (snapshot 20261226T220258Z, 27 December 2026 at 09:03 AEDT) |
 
 ### Parallel / abandoned branches
 
