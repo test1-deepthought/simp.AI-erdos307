@@ -7,7 +7,7 @@ This repository is a public snapshot of a long-running autonomous mathematical i
 <!-- SNAPSHOT_METADATA_START -->
 **Status: unresolved.** The approved formal target has not been proved or refuted in the published snapshot. The verified goal count includes intermediate lemmas, reduced obligations, restored seed knowledge and formally refuted conjectures. It is **not** a measure of proximity to a solution.
 
-The snapshot was extracted on **26 December 2026 at 23:43 AEDT (UTC+11)** from active run `erdos-307-f269124552b3-20261226-7`.
+The snapshot was extracted on **27 December 2026 at 00:34 AEDT** from run `erdos-307-f269124552b3-20261226-7`.
 <!-- SNAPSHOT_METADATA_END -->
 
 ## Frozen target
@@ -29,18 +29,18 @@ At the published snapshot:
 <!-- SNAPSHOT_COUNTS_START -->
 | Field | Value |
 |---|---:|
-| Goals recorded | 970 |
-| Verified goals | 824 |
-| Pending goals | 146 |
-| Verified Lean source files | 825 (824 current + 1 historical) |
+| Goals recorded | 988 |
+| Verified goals | 825 |
+| Pending goals | 163 |
+| Verified Lean source files | 826 (825 current + 1 historical) |
 | Certified relations | 9 |
 | Module declarations | 30 |
 | Target approved | yes |
 | Target verified | no |
 | Target refuted | no |
-| Run status | active at extraction time |
+| Run state | snapshot at extraction time |
 
-> The lineage table below records the state at 23:14 AEDT (960 goals / 815 verified). The machine-readable snapshot files and Lean source dump were captured slightly later, at 23:43 AEDT (970 goals / 824 verified, 77 new verified goals versus `curated-14`). The run was still active during extraction.
+> The lineage table below records the state at 23:14 AEDT (960 goals / 815 verified), before the current published snapshot. The machine-readable snapshot files and Lean source dump were captured at 27 December 2026 at 00:34 AEDT: 988 goals / 825 verified, 78 new verified goals versus `curated-14`.
 <!-- SNAPSHOT_COUNTS_END -->
 
 ## What this repository contains
@@ -138,10 +138,11 @@ The Lean project pins:
 ### Goal ↔ source file mapping
 
 <!-- SOURCE_MAPPING_START -->
-The snapshot has **824 verified goals** and **825 verified Lean source files**. The extra file is the retained older verified version of `cycle_side_congruence_first_order`:
+The snapshot has **825 verified goals** and **826 verified Lean source files**. The extra file(s) are retained historical verified versions:
 
-- current: `cycle_side_congruence_first_order-02ad4d2282efe7bf.lean`
-- historical: `cycle_side_congruence_first_order-d6d48be02941f97d.lean`
+- `cycle_side_congruence_first_order` has 2 retained files:
+  - current: `cycle_side_congruence_first_order-02ad4d2282efe7bf.lean`
+  - historical: `cycle_side_congruence_first_order-d6d48be02941f97d.lean`
 
 `proofs/current/manifest.json` records each goal name, file, declaration, statement hash, archive source hash, canonical source hash and file SHA-256. Historical entries are skipped by the default verifier and can be included with `--include-historical`.
 <!-- SOURCE_MAPPING_END -->

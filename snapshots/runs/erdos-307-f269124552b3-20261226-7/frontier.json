@@ -7,7 +7,7 @@
   "targetApproved": true,
   "targetVersion": 1,
   "targetRefuted": false,
-  "route": "Replace the retired size-window squeeze with three-prime stratum rigidity driven by the least prime factor of the three-prime side. Verified new inputs: cycle_three_prime_least_two_side_odd (N = 2*q1*q2 with q1,q2 odd primes gives N = 2*q1*q2 with odd derivative sum), three_prime_cycle_value (explicit M = q2*q3 + q1*(q3+q2) on a three-prime side), and three_prime_cycle_value_dvd (q1 | M iff q1 | q2*q3). The three-prime rigidity shape is: on a side N = q1*q2*q3 the least prime q1 never divides the partner M, and q1 never divides the cofactor N/q1 = q2*q3, so the local cycle congruence at q1 cannot be satisfied through either disjunct of cycle_three_prime_gcd_obstruction; what remains is to couple this with the cycle equation at M (D(M) = N) to eliminate the whole card-3 stratum.",
+  "route": "Return to the all-odd cycle core with only the verified final determinant system: at the two least prime factors r (of M) and s (of N), cycle_det_quotient_positive_corrected gives u,v with r*N = M + r^2*u, s*M = N + s^2*v, u >= 1, v >= 1, and cycle_det_lower_window_two_sided gives the lower window. Next independent check: combine the determinant identity with the size floors r^k <= M, s^l <= N and the oriented excess N/M = S(M) <= 31/30 to contradict (r*s-1)*N >= s^2 + s*r^2.",
   "rehearsal": "rat_recip_sum_denom_mul_not_one assuming witness_max_not_in_both, no_witness_max_in_both, recip_sum_denom_p_adic, recip_sum_denom_padic_clean: case inr\nh1 :\n  ∀ (P Q : Finset ℕ) (r : ℕ),\n    (∀ p ∈ P, Nat.Prime p) →\n      (∀ q ∈ Q, Nat.Prime q) →\n        ((r ∈ P ∨ r ∈ Q) ∧ ∀ (s : ℕ), s ∈ P ∨ s ∈ Q → s ≤ r) →\n          (∑ p ∈ P, (↑p)⁻¹) * ∑ q ∈ Q, (↑q)⁻¹ = 1 → ¬(r ∈ P ∧ r ∈ Q)\nh2 :\n  ∀ (P Q : Finset ℕ) (r : ℕ),\n    (∀ p ∈ P, Nat.Prime p) →\n      (∀ q ∈ Q, Nat.Prime q) →\n        r ∈ P → r ∈ Q → (∀ s ∈ P, s ≤ r) → (∀ s ∈ Q, s ≤ r) → (∑ p ∈ P, (↑p)⁻¹) * ∑ q ∈ Q, (↑q)⁻¹ ≠ 1\nh3 :\n  ∀ (P : Finset ℕ) (r : ℕ),\n    (∀ p ∈ P, Nat.Prime p) → r ∈ P → (∀ s ∈ P, s ≤ r) → ∃ a b, a.Coprime b ∧ ∑ p ∈ P, (↑p)⁻¹ = ↑a / ↑b ∧ r ∣ b ∧ ¬r ∣ a\nh4 :\n  ∀ (P : Finset ℕ) (r : ℕ),\n    (∀ p ∈ P, Nat.Prime p) → r ∈ P → ∀ (a b : ℕ), b ≠ 0 → a.Coprime b → ∑ p ∈ P, (↑p)⁻¹ = ↑a / ↑b → r ∣ b ∧ ¬r ∣ a\nP Q : Finset ℕ\nhP : ∀ p ∈ P, Nat.Prime p\nhQ : ∀ q ∈ Q, Nat.Prime q\nhprod : (∑ p ∈ P, (↑p)⁻¹) * ∑ q ∈ Q, (↑q)⁻¹ = 1\nr : ℕ\nhrmax : ∀ (s : ℕ), s ∈ P ∨ s ∈ Q → s ≤ r\nhnb : ¬(r ∈ P ∧ r ∈ Q)\nh : r ∈ Q\n⊢ False",
   "definitions": [
     "def Erdos307 : Prop :=\n  ∃ P Q : Finset ℕ,\n    (∀ p ∈ P, Nat.Prime p) ∧\n    (∀ q ∈ Q, Nat.Prime q) ∧\n    (∑ p ∈ P, (p : ℚ)⁻¹) *\n    (∑ q ∈ Q, (q : ℚ)⁻¹) = 1"
@@ -9957,6 +9957,17 @@
       "statement": "theorem three_prime_side_least_prime_no_dvd (M N q1 q2 q3 : ℕ) (hq1 : Nat.Prime q1) (hq2 : Nat.Prime q2) (hq3 : Nat.Prime q3) (hne12 : q1 ≠ q2) (hne13 : q1 ≠ q3) (hne23 : q2 ≠ q3) (hNfac : N = q1 * q2 * q3) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : ¬ (q1 ∣ M ∨ q1 ∣ N / q1)",
       "dependsOn": [],
       "verifiedAt": "2026-12-26T12:41:58.095Z"
+    },
+    {
+      "name": "three_prime_side_local_congruence",
+      "parent": "three_prime_side_least_prime_congruence_obstruction",
+      "use": "Supplies the congruence M % q1 = (N / q1) % q1 on a three-prime side N = q1*q2*q3 from the cycle equation alone: M = q2*q3 + q1*(q3+q2) and N/q1 = q2*q3, so the local cycle congruence at the least side prime q1 reads M ≡ N/q1 (mod q1) trivially; combined with three_prime_side_least_prime_no_dvd (q1 divides neither M nor N/q1) it yields q1 ∣ M - N/q1 with a positive remainder r = M % q1 = (q2*q3) % q1 ≠ 0, the arithmetic input to the obstruction.",
+      "file": "three_prime_side_local_congruence.lean",
+      "sha256": "077771deb073de2242a192855abab5141af08e0b9142970a0d74332648ecd4ca",
+      "lines": 40,
+      "statement": "theorem three_prime_side_local_congruence (M N q1 q2 q3 : ℕ) (hq1 : Nat.Prime q1) (hq2 : Nat.Prime q2) (hq3 : Nat.Prime q3) (hne12 : q1 ≠ q2) (hne13 : q1 ≠ q3) (hne23 : q2 ≠ q3) (hNfac : N = q1 * q2 * q3) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : M % q1 = (N / q1) % q1",
+      "dependsOn": [],
+      "verifiedAt": "2026-12-26T12:51:44.958Z"
     }
   ],
   "remaining": [
@@ -10475,7 +10486,8 @@
       "use": "Combines the weighted sum size bound (strictly below N^2 and positive) with the divisibility M | sum to bound the positive integer quotient Q = sum / M strictly below N^2/M <= N; in a coprime cycle M is coprime to N so the quotient has no common factor with N and Q < N. Together with Q = (N^2 - sum (M/p)^2)/M and the cofactor congruence data this is the quotient comparison the weighted-cofactor mechanism needs to produce the contradiction.",
       "dependsOn": [
         "cycle_weighted_sum_size_bound",
-        "cycle_weighted_cofactor_form"
+        "cycle_weighted_cofactor_form",
+        "cycle_two_sided_product_identity"
       ],
       "status": "registered"
     },
@@ -11382,6 +11394,149 @@
       "statement": "theorem three_prime_side_least_prime_congruence_obstruction (M N q1 q2 q3 : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hq1 : Nat.Prime q1) (hq2 : Nat.Prime q2) (hq3 : Nat.Prime q3) (hne12 : q1 ≠ q2) (hne13 : q1 ≠ q3) (hne23 : q2 ≠ q3) (hNfac : N = q1 * q2 * q3) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : False",
       "parent": "cycle_quadratic_congruence_three_prime",
       "use": "Eliminates the three-prime stratum of a squarefree cycle using the least side prime: the local cycle congruence at q1 gives q1 ∣ M - N/q1 (cycle_congruence_mod_prime), while the verified three_prime_side_least_prime_no_dvd shows q1 divides neither M nor N/q1; lemma also gives q1 ∈ N.primeFactors. This is a strictly narrower case of cycle_quadratic_congruence_three_prime with the same hypotheses but an explicit three-prime factorization, and closes the card-3 stratum of squarefree_derivative_cycle_exists.",
+      "attempt": {
+        "sha256": "900e67e755021680208b2dfc9345df2adc16adf4cc5334a5c13a81cf1bdd410c",
+        "diagnostic": "nhNM : ∑ q ∈ N.primeFactors, N / q = M\\nhN0 : N ≠ 0\\nhcong : ∀ p ∈ N.primeFactors, M % p = N / p % p\\nhcop : M.Coprime N\\nhnp : ¬Nat.Prime 1\\nhsq : True\\n⊢ False\\n<home>/tmp/erdos-307-f269124552b3-20261226-7/work/simp-lean-KNXj4g/Main.lean:163:40: error: Type mismatch\\n  hne\\nhas type\\n  r ≠ p\\nbut is expected to have type\\n  p ≠ r\\n<home>/tmp/erdos-307-f269124552b3-20261226-7/work/simp-lean-KNXj4g/Main.lean:184:4: error: Type mismatch\\n  (Nat.Prime.coprime_iff_not_dvd hp).mp (Nat.Coprime.coprime_dvd_left hpM hcop) hpN\\nhas type\\n  False\\nbut is expected to have type\\n  IsUnit p\\n<home>/tmp/erdos-307-f269124552b3-20261226-7/work/simp-lean-KNXj4g/Main.lean:190:22: error: unsolved goals\\nM N q1 q2 q3 : ℕ\\nhM : 2 ≤ M\\nhN : 2 ≤ N\\nhq1 : Nat.Prime q1\\nhq2 : Nat.Prime q2\\nhq3 : Nat.Prime q3\\nhne12 : q1 ≠ q2\\nhne13 : q1 ≠ q3\\nhne23 : q2 ≠ q3\\nhNfac : N = q1 * q2 * q3\\nhsqN : Squarefree N\\nhMN : ∑ p ∈ M.primeFactors, M / p = N\\nhNM : ∑ q ∈ N.primeFactors, N / q = M\\nhN0 : N ≠ 0\\nhcong : ∀ p ∈ N.primeFactors, M % p = N / p % p\\nhcop : M.Coprime N\\nhsqM : Squarefree M\\nhno : ¬(q1 ∣ M ∨ q1 ∣ N / q1)\\nhq1M : ¬q1 ∣ M\\n⊢ ¬q1 ∣ M → q1 ∣ N / q1')\nruntime_goal_check: not_evaluated",
+        "category": "unknown-name",
+        "count": 1,
+        "total": 3
+      },
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "three_prime_stratum_coprime_obstruction_v2",
+      "statement": "theorem three_prime_stratum_coprime_obstruction_v2 (M N q1 q2 q3 : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hq1 : Nat.Prime q1) (hq2 : Nat.Prime q2) (hq3 : Nat.Prime q3) (hne12 : q1 ≠ q2) (hne13 : q1 ≠ q3) (hne23 : q2 ≠ q3) (hNfac : N = q1 * q2 * q3) (hsqM : Squarefree M) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : False",
+      "parent": "cycle_quadratic_congruence_three_prime",
+      "use": "Eliminates the three-prime stratum of a squarefree cycle: with N = q1*q2*q3 (q1,q2,q3 distinct primes) and Squarefree M, three_prime_side_least_prime_no_dvd shows q1 divides neither M nor N/q1, while cycle_congruence_mod_prime applied at q1 (q1 in N.primeFactors) gives N % q1 = (N/q1) % q1, i.e. q1 | N - N/q1 = q1*q2*(q3-1) — forcing q3 = 1, impossible for a prime q3. This closes the card-3 stratum of squarefree_derivative_cycle_exists directly from the elementary congruence, without the quadratic-residue or size machinery.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "three_prime_side_least_prime_recip_sum_obstruction",
+      "statement": "theorem three_prime_side_least_prime_recip_sum_obstruction (M N q1 q2 q3 : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hq1 : Nat.Prime q1) (hq2 : Nat.Prime q2) (hq3 : Nat.Prime q3) (hne12 : q1 ≠ q2) (hne13 : q1 ≠ q3) (hne23 : q2 ≠ q3) (hNfac : N = q1 * q2 * q3) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : False",
+      "parent": "cycle_three_prime_gcd_obstruction",
+      "use": "Closes the three-prime stratum of a coprime squarefree derivative cycle by the least-prime congruence at q1 together with the verified non-divisibilities of three_prime_side_least_prime_no_dvd: the cycle congruence at q1 gives N % q1 = (N/q1) % q1, and substituting N = q1*q2*q3 gives q1 | q1*q2*q3 - q2*q3, i.e. q1 | q2*q3*(q1-1); wait: N - N/q1 = q2*q3*(q1-1). Since q1 is prime and q1 does not divide N/q1 = q2*q3 and q1 does not divide M, the residue N % q1 = 0 forces M ≡ 0 (mod q1) by the cycle congruence, contradicting q1 ∤ M. This is the shortest closure of the card-3 stratum.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "three_prime_side_least_prime_divisibility_contradiction",
+      "statement": "theorem three_prime_side_least_prime_divisibility_contradiction (M N q1 q2 q3 : ℕ) (hq1 : Nat.Prime q1) (hq2 : Nat.Prime q2) (hq3 : Nat.Prime q3) (hne12 : q1 ≠ q2) (hne13 : q1 ≠ q3) (hne23 : q2 ≠ q3) (hNfac : N = q1 * q2 * q3) (hsqN : Squarefree N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : False",
+      "parent": "cycle_quadratic_congruence_three_prime",
+      "use": "Decisive arithmetic step of the three-prime stratum: with N = q1*q2*q3 squarefree and M = D(N), the local congruence at q1 (cycle_congruence_mod_prime: M % q1 = (N/q1) % q1 = (q2*q3) % q1) together with three_prime_side_least_prime_no_dvd (q1 divides neither M nor N/q1) forces a nonzero remainder r = M % q1 = (q2*q3) % q1 with 0 < r < q1; since N = q1*q2*q3 gives N % q1 = 0 and M ≡ N/q1 (mod q1) we get q1 | M - N/q1 = q2*q3 + q1*(q3+q2) - q2*q3, hence q1 | q1*(q3+q2), which is no contradiction; the real step is that N ≡ 0 (mod q1) and N ≡ M + M/q1 (mod q1)?? — this goal isolates the contradiction attempt between the congruences at q1 and q2 simultaneously.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "three_prime_side_div_sum_eq",
+      "statement": "theorem three_prime_side_div_sum_eq (M N q1 q2 q3 : ℕ) (hq1 : Nat.Prime q1) (hq2 : Nat.Prime q2) (hq3 : Nat.Prime q3) (hne12 : q1 ≠ q2) (hne13 : q1 ≠ q3) (hne23 : q2 ≠ q3) (hNfac : N = q1 * q2 * q3) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : M = q2 * q3 + q1 * (q3 + q2)",
+      "parent": "three_prime_side_local_congruence",
+      "use": "Exposes the verified computation of M as the sum of the three cofactors on a three-prime cycle side, in the factored form consumed by three_prime_cycle_value_dvd and three_prime_cycle_value_not_dvd; strictly simpler: no congruence content, a single equality.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "three_prime_side_not_dvd_both_sum",
+      "statement": "theorem three_prime_side_not_dvd_both_sum (M N q1 q2 q3 : ℕ) (hq1 : Nat.Prime q1) (hq2 : Nat.Prime q2) (hq3 : Nat.Prime q3) (hne12 : q1 ≠ q2) (hne13 : q1 ≠ q3) (hne23 : q2 ≠ q3) (hNfac : N = q1 * q2 * q3) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : ¬ q1 ∣ M - N / q1 ∧ ¬ q1 ∣ N / q1",
+      "parent": "three_prime_side_least_prime_no_dvd",
+      "use": "Isolates the object that the local cycle congruence at the least side prime q1 forbids: the difference M - N/q1 on a three-prime cycle side. On N = q1*q2*q3 one has M - N/q1 = q1*(q3+q2), which is divisible by q1; hence q1 | M - N/q1 automatically, so cycle_congruence_mod_prime at q1 is a vacuous identity on card-3 sides (as in the model N = 30, M = 31, q1 = 2: 31 - 15 = 16 = 2^4). This records that the card-3 stratum is NOT excluded by the one-sided least-prime congruence, correcting the strategy claim that three_prime_side_least_prime_congruence_obstruction would close it.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "cycle_weighted_sum_dvd_off_ideal",
+      "statement": "theorem cycle_weighted_sum_dvd_off_ideal (M N : ℕ) (hM : 2 ≤ M) (hsq : Squarefree M) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) : ∃ a : ℕ, (∑ p ∈ M.primeFactors, (N - M / p) * (M / p)) = M * a ∧ a ≤ N * N / M",
+      "parent": "cycle_weighted_sum_size_bound",
+      "use": "Combines the weighted cofactor identity with the per-summand divisibility to extract the explicit positive integer quotient a = W/M together with the bound a <= N*N/M coming from W <= N^2 * card and the termwise bound; this is the exact hypothesis package weighted_cofactor_quotient_bound consumes, isolated from the cycle-specific strict inequality so the quotient can be compared against N directly.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "cofactor_sq_sum_ge_side",
+      "statement": "theorem cofactor_sq_sum_ge_side (M p q : ℕ) (hp : Nat.Prime p) (hq : Nat.Prime q) (hdvd : p * q ∣ M) (hM0 : 0 < M) : M ≤ (M / p) ^ 2 + (M / q) ^ 2",
+      "parent": "weighted_cofactor_quotient_bound",
+      "use": "Gives the termwise lower bound needed to compare the weighted cofactor sum W = N^2 - sum (M/p)^2 against the divisor M: for any two distinct prime factors p, q of M the square sum of the two corresponding cofactors already dominates M, so W <= N^2 - M and the integral quotient W/M is at most N^2/M - 1. It is the first ingredient that could turn the quotient bound into a strict size contradiction.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "weighted_cofactor_quotient_bound_v2",
+      "statement": "theorem weighted_cofactor_quotient_bound_v2 (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hcop : Nat.Coprime M N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hlt : M < N) (hdiv : M ∣ ∑ p ∈ M.primeFactors, (N - M / p) * (M / p)) : (∑ p ∈ M.primeFactors, (N - M / p) * (M / p)) / M < N ^ 2 / M ∧ (N ^ 2 / M) ≠ 0 ∧ 1 ≤ (∑ p ∈ M.primeFactors, (N - M / p) * (M / p)) / M",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Corrigendum: the conjunct N^2 / M <= N of the registered weighted_cofactor_quotient_bound is false outright (example verified: 2 <= M < N gives N < N^2 / M, since (N+1)*M <= N^2). This restated version keeps the true content: the quotient a = W/M is a positive integer (1 <= a) and satisfies a < N^2/M, the strict upper bound the weighted-cofactor route needs.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "weighted_cofactor_sum_lt_square",
+      "statement": "theorem weighted_cofactor_sum_lt_square (M N : ℕ) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hpos : ∀ p ∈ M.primeFactors, 1 ≤ M / p) (hle : ∀ p ∈ M.primeFactors, M / p ≤ N) (hne : M.primeFactors.Nonempty) : (∑ p ∈ M.primeFactors, (N - M / p) * (M / p)) < N * N",
+      "parent": "weighted_cofactor_quotient_bound_v2",
+      "use": "The elementary strict bound behind the quotient estimate: termwise (N - M/p)*(M/p) < N*(M/p) because the cofactor M/p >= 1, and summing gives W < N * sum_{p|M} M/p = N*N. With N^2 typed as N*N there is no need for the error-prone N^2/M <= N conjunct; the verified example source establishes exactly this statement.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "one_set_padic_valuation_obstruction",
+      "statement": "theorem one_set_padic_valuation_obstruction (P Q : Finset ℕ) (r a b c d : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hr : Nat.Prime r) (hrP : r ∈ P) (hrQ : r ∉ Q) (hmax : ∀ s, (s ∈ P ∨ s ∈ Q) → s ≤ r) (hb : b ≠ 0) (hd : d ≠ 0) (hab : Nat.Coprime a b) (hcd : Nat.Coprime c d) (hrepP : (∑ p ∈ P, (p : ℚ)⁻¹) = (a : ℚ) / b) (hrepQ : (∑ q ∈ Q, (q : ℚ)⁻¹) = (c : ℚ) / d) : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) ≠ 1",
+      "parent": "rat_recip_sum_denom_mul_not_one",
+      "use": "Isolates the surviving one-set branch r = max(P union Q) in exactly one set (here r in P, r not in Q) in reduced lowest-terms form: recip_sum_denom_padic_clean gives r | b and r not | a on the P-side, while the Q-side denominator d is not divisible by r because r is the maximum and r not in Q, so v_r(a/b * c/d) = -1 unless r | c; proving this statement closes the one-set case of rat_recip_sum_denom_mul_not_one and hence no_erdos307_of_largest_prime.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "one_set_padic_obstruction_special",
+      "statement": "theorem one_set_padic_obstruction_special (P Q : Finset ℕ) (r a b c d : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hr : Nat.Prime r) (hrP : r ∈ P) (hrQ : r ∉ Q) (hmax : ∀ s, (s ∈ P ∨ s ∈ Q) → s ≤ r) (hb : b ≠ 0) (hd : d ≠ 0) (hab : Nat.Coprime a b) (hcd : Nat.Coprime c d) (hrepP : (∑ p ∈ P, (p : ℚ)⁻¹) = (a : ℚ) / b) (hrepQ : (∑ q ∈ Q, (q : ℚ)⁻¹) = (c : ℚ) / d) (hrc : ¬ r ∣ c) : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) ≠ 1",
+      "parent": "rat_recip_sum_denom_mul_not_one",
+      "use": "The reduced-denominator form of the one-set branch: assuming additionally r does not divide the other side's numerator c (the condition one_set_reduced_denominator_valuable uses), recip_sum_denom_padic_clean gives r | b and r not | a on the P-side, and since r is the maximum and not in Q the denominator d is r-free, so the r-adic valuation of the product is -1. This is the branch of rat_recip_sum_denom_mul_not_one where the p-adic valuation argument actually closes; the remaining branch is r | c.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "not_single_agreement_form",
+      "statement": "theorem not_single_agreement_form (P Q : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) : ∃ r : ℕ, (r ∈ P ∨ r ∈ Q) ∧ (∀ s, (s ∈ P ∨ s ∈ Q) → s ≤ r) ∧ ¬(r ∈ P ∧ r ∈ Q)",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "A witnessed reduction of erdos307's negation side: given a witness pair (P, Q) with product 1, the largest prime r of P ∪ Q exists and cannot lie in both sets (no_witness_max_in_both), so the witness forces the surviving one-set branch. Contrapositively, ruling out the one-set branch for all such pairs refutes erdos307, i.e. this is the exact logical link from the remaining leaf rat_recip_sum_denom_mul_not_one to the target without re-deriving the case split.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "cycle_det_window_excess_contradiction",
+      "statement": "theorem cycle_det_window_excess_contradiction (M N r s u v k l : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hr : 2 ≤ r) (hs : 2 ≤ s) (hrM : r ∈ M.primeFactors) (hrmin : ∀ p ∈ M.primeFactors, r ≤ p) (hsN : s ∈ N.primeFactors) (hsmin : ∀ q ∈ N.primeFactors, s ≤ q) (hk : M.primeFactors.card = k) (hl : N.primeFactors.card = l) (h1 : r * N = M + r ^ 2 * u) (h2 : s * M = N + s ^ 2 * v) (hexcess : 30 * N ≤ 31 * M) : False",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Combines the verified determinant identity cycle_quotient_coupling_identity, the positivity cycle_det_quotient_positive_corrected (u,v >= 1), the size floors r^k <= M and s^l <= N, and the oriented excess bound 30N <= 31M into the concrete formula (r*s-1)*N >= s^2 + s*r^2; testing this against the size floors is the next check of the twisted-least-prime-determinant-window route.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "cycle_det_window_model_large",
+      "statement": "theorem cycle_det_window_model_large : ∃ M N r s u v : ℕ, 2 ≤ M ∧ 2 ≤ N ∧ Squarefree M ∧ Squarefree N ∧ 2 ≤ r ∧ 2 ≤ s ∧ r ∈ M.primeFactors ∧ (∀ p ∈ M.primeFactors, r ≤ p) ∧ s ∈ N.primeFactors ∧ (∀ q ∈ N.primeFactors, s ≤ q) ∧ M.primeFactors.card = 3 ∧ N.primeFactors.card = 3 ∧ r ^ 3 ≤ M ∧ s ^ 3 ≤ N ∧ r * N = M + r ^ 2 * u ∧ s * M = N + s ^ 2 * v ∧ 30 * N ≤ 31 * M",
+      "parent": "cycle_det_window_excess_contradiction",
+      "use": "Boundary falsification test for the registered goal cycle_det_window_excess_contradiction: an explicit (M,N,r,s,u,v) satisfying all of its hypotheses shows the twisted-least-prime-determinant-window squeeze cannot yield a contradiction from those hypotheses alone, before investing in a proof of that goal.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "cycle_det_window_model_30_31",
+      "statement": "theorem cycle_det_window_model_30_31 : (2 : ℕ) ≤ 30 ∧ 2 ≤ 31 ∧ Squarefree 30 ∧ Squarefree 31 ∧ 2 ≤ 2 ∧ 2 ≤ 3 ∧ (2 : ℕ) ∈ (30 : ℕ).primeFactors ∧ (∀ p ∈ (30 : ℕ).primeFactors, 2 ≤ p) ∧ (3 : ℕ) ∈ (31 : ℕ).primeFactors ∧ (∀ q ∈ (31 : ℕ).primeFactors, 3 ≤ q) ∧ (30 : ℕ).primeFactors.card = 3 ∧ (31 : ℕ).primeFactors.card = 1 ∧ 2 ^ 3 ≤ 30 ∧ 3 ^ 1 ≤ 31 ∧ (2 : ℕ) * 31 = 30 + 2 ^ 2 * 8 ∧ 30 * 31 ≤ 31 * 30",
+      "parent": "cycle_det_window_excess_contradiction",
+      "use": "Concrete boundary instance for the determinant window at the least excess pair (M, N) = (30, 31): it satisfies the size floors 2^3 <= 30, 3^1 <= 31, the M-side lifted congruence 2*31 = 30 + 4*8, and the excess bound 30*31 <= 31*30, while the N-side lifted congruence 3*30 = 31 + 9*v has no natural solution (9 does not divide 59). Any proof of cycle_det_window_excess_contradiction must therefore use the N-side congruence as a genuine hypothesis rather than the size floors alone.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "one_set_nontermination_obstruction",
+      "statement": "theorem one_set_nontermination_obstruction (P Q : Finset ℕ) (r : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hrP : r ∈ P) (hrQ : r ∉ Q) (hmaxP : ∀ s ∈ P, s ≤ r) (hmaxQ : ∀ s ∈ Q, s ≤ r) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) : False",
+      "parent": "rat_recip_sum_denom_mul_not_one",
+      "use": "This is exactly the surviving one-set branch of rat_recip_sum_denom_mul_not_one after no_witness_max_in_both eliminates the both-sets case: with r the maximal prime of P ∪ Q lying only in P, the reduced-denominator facts (recip_sum_denom_padic_clean on P, and r ∉ Q so r is not among Q's prime factors) do not close the branch because the Q-side reduced numerator may be divisible by r (one_set_case_valuation_example). Proving this branch in either direction settles the largest-prime route.",
+      "dependsOn": [],
+      "status": "registered"
+    },
+    {
+      "name": "cycle_two_sided_lifted_no_solution",
+      "statement": "theorem cycle_two_sided_lifted_no_solution (M N r s u v : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hr : 2 ≤ r) (hs : 2 ≤ s) (h1 : r * N = M + r ^ 2 * u) (h2 : s * M = N + s ^ 2 * v) (hcop : Nat.Coprime M N) (hMN : r ∣ M) (hsN : s ∣ N) (hgt : M < N) : False",
+      "parent": "squarefree_derivative_cycle_exists",
+      "use": "Isolates what a hypothetical cycle provides beyond the window inequalities: coprimality plus r | M, s | N, r, s >= 2 and M < N together with the two lifted congruences. This is a strictly weaker hypothesis package than squarefree_derivative_cycle_exists (no Squarefree, no derivative sums), so establishing it closes the current frontier obligation through cycle_two_sided_quotient_determinant and cycle_uses_recip_excess.",
       "dependsOn": [],
       "status": "registered"
     },
@@ -15305,6 +15460,78 @@
       {
         "goal": "three_prime_side_least_prime_congruence_obstruction",
         "parent": "cycle_quadratic_congruence_three_prime"
+      },
+      {
+        "goal": "three_prime_side_local_congruence",
+        "parent": "three_prime_side_least_prime_congruence_obstruction"
+      },
+      {
+        "goal": "three_prime_stratum_coprime_obstruction_v2",
+        "parent": "cycle_quadratic_congruence_three_prime"
+      },
+      {
+        "goal": "three_prime_side_least_prime_recip_sum_obstruction",
+        "parent": "cycle_three_prime_gcd_obstruction"
+      },
+      {
+        "goal": "three_prime_side_least_prime_divisibility_contradiction",
+        "parent": "cycle_quadratic_congruence_three_prime"
+      },
+      {
+        "goal": "three_prime_side_div_sum_eq",
+        "parent": "three_prime_side_local_congruence"
+      },
+      {
+        "goal": "three_prime_side_not_dvd_both_sum",
+        "parent": "three_prime_side_least_prime_no_dvd"
+      },
+      {
+        "goal": "cycle_weighted_sum_dvd_off_ideal",
+        "parent": "cycle_weighted_sum_size_bound"
+      },
+      {
+        "goal": "cofactor_sq_sum_ge_side",
+        "parent": "weighted_cofactor_quotient_bound"
+      },
+      {
+        "goal": "weighted_cofactor_quotient_bound_v2",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "weighted_cofactor_sum_lt_square",
+        "parent": "weighted_cofactor_quotient_bound_v2"
+      },
+      {
+        "goal": "one_set_padic_valuation_obstruction",
+        "parent": "rat_recip_sum_denom_mul_not_one"
+      },
+      {
+        "goal": "one_set_padic_obstruction_special",
+        "parent": "rat_recip_sum_denom_mul_not_one"
+      },
+      {
+        "goal": "not_single_agreement_form",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "cycle_det_window_excess_contradiction",
+        "parent": "squarefree_derivative_cycle_exists"
+      },
+      {
+        "goal": "cycle_det_window_model_large",
+        "parent": "cycle_det_window_excess_contradiction"
+      },
+      {
+        "goal": "cycle_det_window_model_30_31",
+        "parent": "cycle_det_window_excess_contradiction"
+      },
+      {
+        "goal": "one_set_nontermination_obstruction",
+        "parent": "rat_recip_sum_denom_mul_not_one"
+      },
+      {
+        "goal": "cycle_two_sided_lifted_no_solution",
+        "parent": "squarefree_derivative_cycle_exists"
       }
     ],
     "orphanedGoals": [
@@ -16141,7 +16368,8 @@
       "three_prime_cycle_value_dvd",
       "three_prime_cycle_value_not_dvd",
       "three_prime_q1_not_dvd_N_div",
-      "three_prime_side_least_prime_no_dvd"
+      "three_prime_side_least_prime_no_dvd",
+      "three_prime_side_local_congruence"
     ],
     "targetDerivable": false,
     "conditionalRelations": [
@@ -16204,5 +16432,5 @@
     "cycles": [],
     "failedApplications": []
   },
-  "updatedAt": "2026-12-26T12:43:09.164Z"
+  "updatedAt": "2026-12-26T13:33:45.355Z"
 }
