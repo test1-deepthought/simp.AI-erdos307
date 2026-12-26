@@ -4,9 +4,11 @@
 
 This repository is a public snapshot of a long-running autonomous mathematical investigation by **simp.AI** into Erdős Problem #307.
 
+<!-- SNAPSHOT_METADATA_START -->
 **Status: unresolved.** The approved formal target has not been proved or refuted in the published snapshot. The verified goal count includes intermediate lemmas, reduced obligations, restored seed knowledge and formally refuted conjectures. It is **not** a measure of proximity to a solution.
 
-The snapshot was extracted on **26 December 2026 at 23:43 AEDT (UTC+11)** from the active run directory `erdos-307-f269124552b3-20261226-7`.
+The snapshot was extracted on **26 December 2026 at 23:43 AEDT (UTC+11)** from active run `erdos-307-f269124552b3-20261226-7`.
+<!-- SNAPSHOT_METADATA_END -->
 
 ## Frozen target
 
@@ -24,6 +26,7 @@ theorem erdos307 : Erdos307
 
 At the published snapshot:
 
+<!-- SNAPSHOT_COUNTS_START -->
 | Field | Value |
 |---|---:|
 | Goals recorded | 970 |
@@ -38,6 +41,7 @@ At the published snapshot:
 | Run status | active at extraction time |
 
 > The lineage table below records the state at 23:14 AEDT (960 goals / 815 verified). The machine-readable snapshot files and Lean source dump were captured slightly later, at 23:43 AEDT (970 goals / 824 verified, 77 new verified goals versus `curated-14`). The run was still active during extraction.
+<!-- SNAPSHOT_COUNTS_END -->
 
 ## What this repository contains
 
@@ -114,12 +118,14 @@ The Lean project pins:
 
 ### Goal ↔ source file mapping
 
+<!-- SOURCE_MAPPING_START -->
 The snapshot has **824 verified goals** and **825 verified Lean source files**. The extra file is the retained older verified version of `cycle_side_congruence_first_order`:
 
 - current: `cycle_side_congruence_first_order-02ad4d2282efe7bf.lean`
 - historical: `cycle_side_congruence_first_order-d6d48be02941f97d.lean`
 
 `proofs/current/manifest.json` records each goal name, file, declaration, statement hash, archive source hash, canonical source hash and file SHA-256. Historical entries are skipped by the default verifier and can be included with `--include-historical`.
+<!-- SOURCE_MAPPING_END -->
 
 Models and research configuration are summarized in [`data/configuration.md`](data/configuration.md). The code and data in this repository are released under the MIT license in [`LICENSE`](LICENSE).
 
