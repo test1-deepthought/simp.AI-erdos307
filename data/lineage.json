@@ -34,7 +34,7 @@
     "run:erdos-307-f269124552b3-20261226-7"
   ],
   "latest_run": "erdos-307-f269124552b3-20261226-7",
-  "latest_snapshot_id": "20261226T133450Z",
+  "latest_snapshot_id": "20261226T220258Z",
   "runs": [
     {
       "id": "erdos-307-20261219-4",
@@ -579,16 +579,16 @@
     {
       "id": "erdos-307-f269124552b3-20261226-7",
       "created_at": "2026-12-26T06:18:36.508Z",
-      "updated_at": "2026-12-26T13:33:45.355Z",
-      "archive_mtime_local": "2026-12-27T00:34:10+11:00",
+      "updated_at": "2026-12-26T21:28:03.309Z",
+      "archive_mtime_local": "2026-12-27T08:28:03+11:00",
       "loaded_seed": "curated-14",
-      "goals": 988,
-      "verified": 825,
-      "pending": 163,
-      "refuted_by_evidence": 58,
-      "relations": 9,
+      "goals": 1102,
+      "verified": 921,
+      "pending": 181,
+      "refuted_by_evidence": 63,
+      "relations": 11,
       "module_declarations": 30,
-      "strategies": 34,
+      "strategies": 73,
       "target_approved": true,
       "target_verified": false,
       "target_refuted": false,

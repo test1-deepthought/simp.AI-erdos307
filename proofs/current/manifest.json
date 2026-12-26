@@ -1,13 +1,13 @@
 {
-  "snapshot_id": "20261226T133450Z",
-  "snapshot_extracted_local": "27 December 2026 at 00:34 AEDT",
-  "snapshot_updated_at": "2026-12-26T13:33:45.355Z",
-  "goals_recorded": 988,
-  "verified_goals": 825,
-  "pending_goals": 163,
-  "lean_source_files": 826,
-  "current_sources": 825,
-  "historical_sources": 1,
+  "snapshot_id": "20261226T220258Z",
+  "snapshot_extracted_local": "27 December 2026 at 09:03 AEDT",
+  "snapshot_updated_at": "2026-12-26T21:28:03.309Z",
+  "goals_recorded": 1102,
+  "verified_goals": 921,
+  "pending_goals": 181,
+  "lean_source_files": 924,
+  "current_sources": 921,
+  "historical_sources": 3,
   "mapping_note": "Current entries match the current plan verified source hash. Historical entries are older verified files retained for provenance and are skipped by the default verifier.",
   "standard_axioms": [
     "propext",
@@ -212,6 +212,20 @@
       "source_tag": "822375ddba39e2d7"
     },
     {
+      "goal": "card_ge_of_sum_ge_17_and_upper_nine",
+      "file": "proofs/current/verified/card_ge_of_sum_ge_17_and_upper_nine-0cd60242a3cbaa83.lean",
+      "role": "current",
+      "declaration": "card_ge_of_sum_ge_17_and_upper_nine",
+      "verified_at": "2026-12-26T18:29:37.428Z",
+      "goal_status": "verified",
+      "statement": "theorem card_ge_of_sum_ge_17_and_upper_nine (a b : ℕ) (h : a ≤ 9) (hsum : 17 ≤ a + b) : 8 ≤ b",
+      "statement_sha256": "eb465a2879bc32d555cd253d553024c7815969cf74946acbff62adbb78cd9572",
+      "plan_source_sha256": "0cd60242a3cbaa834fc72e1bbc8927e22dee5902293b5e000006e20b37808705",
+      "canonical_source_sha256": "0cd60242a3cbaa834fc72e1bbc8927e22dee5902293b5e000006e20b37808705",
+      "file_sha256": "2c71bbc00b773d84be85ae6ee0fd9e18b9f7515f239bea24c6c2820037eeb96f",
+      "source_tag": "0cd60242a3cbaa83"
+    },
+    {
       "goal": "card_ge_sixteen_of_two_element_side",
       "file": "proofs/current/verified/card_ge_sixteen_of_two_element_side-7b3c63f96f3f97c6.lean",
       "role": "current",
@@ -324,6 +338,20 @@
       "source_tag": "995ad5ca40b830f9"
     },
     {
+      "goal": "card_transfer_lower_nine_insufficient",
+      "file": "proofs/current/verified/card_transfer_lower_nine_insufficient-88f80f2bae45e161.lean",
+      "role": "current",
+      "declaration": "card_transfer_lower_nine_insufficient",
+      "verified_at": "2026-12-26T19:07:54.854Z",
+      "goal_status": "verified",
+      "statement": "theorem card_transfer_lower_nine_insufficient : ¬ (∀ a b : ℕ, 9 ≤ a → 17 ≤ a + b → 8 ≤ b)",
+      "statement_sha256": "aad1a5e28edd5e173dc28bf4652f9f09c4ac124818190126a065f9aa738065f3",
+      "plan_source_sha256": "88f80f2bae45e1616e232a20e1b214f4558a7562675c75718405d00581668780",
+      "canonical_source_sha256": "88f80f2bae45e1616e232a20e1b214f4558a7562675c75718405d00581668780",
+      "file_sha256": "89183485ab2a8817d576c46fede561052337d2e58344470ebd80e1310470a957",
+      "source_tag": "88f80f2bae45e161"
+    },
+    {
       "goal": "card_two_recip_le",
       "file": "proofs/current/verified/card_two_recip_le-357de780e82ea52b.lean",
       "role": "current",
@@ -364,6 +392,20 @@
       "canonical_source_sha256": "ed5789446c2d8ffb1a12d5a66c8d3c7949375fffcde222a4088597d5396d4a43",
       "file_sha256": "47bbf4b8e50ec3b94a8be98d073d35bc74843335a9297189c864c047003baa00",
       "source_tag": "ed5789446c2d8ffb"
+    },
+    {
+      "goal": "cofactor_235p_degenerate_branch_excluded",
+      "file": "proofs/current/verified/cofactor_235p_degenerate_branch_excluded-20e2acb1ccf30225.lean",
+      "role": "current",
+      "declaration": "cofactor_235p_degenerate_branch_excluded",
+      "verified_at": "2026-12-26T17:58:38.647Z",
+      "goal_status": "verified",
+      "statement": "theorem cofactor_235p_degenerate_branch_excluded (p N r : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p) (hsq : Squarefree N) (hN : N = 31 * p + 30) (hderiv : (∑ q ∈ N.primeFactors, N / q) = 30 * p) (hr : r ∈ N.primeFactors) : 30 * p ≠ N / r",
+      "statement_sha256": "7a8e31e59ac71254da03ff92ab681a90d41ed7dc960f0aa6710c845bbf29b36b",
+      "plan_source_sha256": "20e2acb1ccf30225363d49848734cd9630bce927936232010bb330721986ecdb",
+      "canonical_source_sha256": "20e2acb1ccf30225363d49848734cd9630bce927936232010bb330721986ecdb",
+      "file_sha256": "3d863953c84b93bbb625232b0f99b6c3327d9c35a8f58140427bcc786f65f14d",
+      "source_tag": "20e2acb1ccf30225"
     },
     {
       "goal": "cofactor_235p_injective",
@@ -702,6 +744,20 @@
       "source_tag": "aa6c8661672b5e28"
     },
     {
+      "goal": "coprime_sym_sum_prod",
+      "file": "proofs/current/verified/coprime_sym_sum_prod-c4e561adee49602c.lean",
+      "role": "current",
+      "declaration": "coprime_sym_sum_prod",
+      "verified_at": "2026-12-26T16:16:36.818Z",
+      "goal_status": "verified",
+      "statement": "theorem coprime_sym_sum_prod (Q : Finset ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q) : Nat.Coprime (∑ q ∈ Q, ∏ x ∈ Q.erase q, x) (∏ x ∈ Q, x)",
+      "statement_sha256": "d9aa7e29fba84dd40ae6f7f799b820e1fc9cc84dcd44cca991973284f254bc48",
+      "plan_source_sha256": "c4e561adee49602c04d3a0cb5536409dbfa04f0a2acc1a9e0a06e52ca6a7aeee",
+      "canonical_source_sha256": "c4e561adee49602c04d3a0cb5536409dbfa04f0a2acc1a9e0a06e52ca6a7aeee",
+      "file_sha256": "8c37b06bb114d20817d9ba3e78378cd4fe38a54fcb550ebf48257bbf9c631c53",
+      "source_tag": "c4e561adee49602c"
+    },
+    {
       "goal": "count_squeeze_inv_identity",
       "file": "proofs/current/verified/count_squeeze_inv_identity-5af7197c62fcf452.lean",
       "role": "current",
@@ -884,6 +940,20 @@
       "source_tag": "577711e6210f7f3b"
     },
     {
+      "goal": "cycle_235p_defect_window_shifted",
+      "file": "proofs/current/verified/cycle_235p_defect_window_shifted-27b6d92d7a71417c.lean",
+      "role": "current",
+      "declaration": "cycle_235p_defect_window_shifted",
+      "verified_at": "2026-12-26T17:47:17.755Z",
+      "goal_status": "verified",
+      "statement": "theorem cycle_235p_defect_window_shifted (p N r : ℕ) (hp : Nat.Prime p) (hp7 : 7 ≤ p) (hsq : Squarefree N) (hN : N = 31 * p + 30) (hderiv : (∑ q ∈ N.primeFactors, N / q) = 30 * p) (hr : r ∈ N.primeFactors) (hrmin : ∀ q ∈ N.primeFactors, r ≤ q) : 7 * (30 * p) ≤ (N.primeFactors.card : ℕ) * N ∧ r ^ 16 ≤ N",
+      "statement_sha256": "5a646026e4821eb3ff4256337b113c87b8dc51ec858c2d025c74abf7d90aa5ee",
+      "plan_source_sha256": "27b6d92d7a71417c072cc338b524eaeb01c137f773feda5fd3a4178c7907e4cd",
+      "canonical_source_sha256": "27b6d92d7a71417c072cc338b524eaeb01c137f773feda5fd3a4178c7907e4cd",
+      "file_sha256": "c41a0127f72b2a28cb0e9210d2d82e6f52f7bd841f64aaecfafe5fecf554b1aa",
+      "source_tag": "27b6d92d7a71417c"
+    },
+    {
       "goal": "cycle_235p_least_prime_candidates_card",
       "file": "proofs/current/verified/cycle_235p_least_prime_candidates_card-89fa6264e05c5b80.lean",
       "role": "current",
@@ -896,6 +966,20 @@
       "canonical_source_sha256": "89fa6264e05c5b8097bcae3f0483e0c73c85f51e211d80d4d5b2cf41cac3e947",
       "file_sha256": "1eca08f7cec05abc122fc58cf88e9c58f6a6d35c647c36fef16312457105c78d",
       "source_tag": "89fa6264e05c5b80"
+    },
+    {
+      "goal": "cycle_235p_least_prime_cofactor_floor",
+      "file": "proofs/current/verified/cycle_235p_least_prime_cofactor_floor-41b3a0632f0051c0.lean",
+      "role": "current",
+      "declaration": "cycle_235p_least_prime_cofactor_floor",
+      "verified_at": "2026-12-26T17:51:01.987Z",
+      "goal_status": "verified",
+      "statement": "theorem cycle_235p_least_prime_cofactor_floor (p N r : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p) (hsq : Squarefree N) (hN : N = 31 * p + 30) (hderiv : (∑ q ∈ N.primeFactors, N / q) = 30 * p) (hr : r ∈ N.primeFactors) (hrmin : ∀ q ∈ N.primeFactors, r ≤ q) : r ^ 15 ≤ 30 * p",
+      "statement_sha256": "7e8226efbb85dad49f143e8cb1c14a00e03af6e6407731c32d46c0bb394f2657",
+      "plan_source_sha256": "41b3a0632f0051c0448a155a3055f16a22ad5c6111c1c2ad92d476fe478c1991",
+      "canonical_source_sha256": "41b3a0632f0051c0448a155a3055f16a22ad5c6111c1c2ad92d476fe478c1991",
+      "file_sha256": "5d83d8aec35de6711b3318c29e42bc123917b89a5ca63652a7ae437e0e1d01eb",
+      "source_tag": "41b3a0632f0051c0"
     },
     {
       "goal": "cycle_235p_least_prime_finite",
@@ -1008,6 +1092,20 @@
       "canonical_source_sha256": "e51dee75e93a27ec89edf7725ef365c47f1fd5b592eb1be2856fc51b45ebd0a1",
       "file_sha256": "79c304df6744b3db04ba3cfb2dabab9dd7bb0891dd9c958ff2d071d31239503c",
       "source_tag": "e51dee75e93a27ec"
+    },
+    {
+      "goal": "cycle_235p_least_prime_upper_29",
+      "file": "proofs/current/verified/cycle_235p_least_prime_upper_29-939e45bf767d3175.lean",
+      "role": "current",
+      "declaration": "cycle_235p_least_prime_upper_29",
+      "verified_at": "2026-12-26T19:16:02.746Z",
+      "goal_status": "verified",
+      "statement": "theorem cycle_235p_least_prime_upper_29 (p N r : ℕ) (hp : Nat.Prime p) (hp7 : 7 ≤ p) (hsq : Squarefree N) (hN : N = 31 * p + 30) (hderiv : (∑ q ∈ N.primeFactors, N / q) = 30 * p) (hr : r ∈ N.primeFactors) (hrmin : ∀ q ∈ N.primeFactors, r ≤ q) (hcard : N.primeFactors.card = 16) : r ≤ 29",
+      "statement_sha256": "56929c03fd1310bdd923fc894672d139719a70a83768dd519ac712644787ab5f",
+      "plan_source_sha256": "939e45bf767d3175ca2634e6b304242e81d07620539918e053675d33193435df",
+      "canonical_source_sha256": "939e45bf767d3175ca2634e6b304242e81d07620539918e053675d33193435df",
+      "file_sha256": "c63392c44d58f05878b32c706a092578c24c58c7969da17f1f4fec46049149cf",
+      "source_tag": "939e45bf767d3175"
     },
     {
       "goal": "cycle_235p_least_prime_upper_derived",
@@ -1178,6 +1276,20 @@
       "source_tag": "8c5b1285ff3a6108"
     },
     {
+      "goal": "cycle_235p_r7_class_meets_floor",
+      "file": "proofs/current/verified/cycle_235p_r7_class_meets_floor-59ee4c921b2fad82.lean",
+      "role": "current",
+      "declaration": "cycle_235p_r7_class_meets_floor",
+      "verified_at": "2026-12-26T19:30:36.602Z",
+      "goal_status": "verified",
+      "statement": "theorem cycle_235p_r7_class_meets_floor : ∃ p : ℕ, 1072030018374 ≤ p ∧ p % 49 = 4",
+      "statement_sha256": "53b304e28b154b47cd328762a11c471af04ec12508ce7c05b748e996eab45de8",
+      "plan_source_sha256": "59ee4c921b2fad82561c7703f129b14b79a9f960fc02d00fe69e884a46332b0e",
+      "canonical_source_sha256": "59ee4c921b2fad82561c7703f129b14b79a9f960fc02d00fe69e884a46332b0e",
+      "file_sha256": "6d7538cdffedc8424799981ad1b5a808d6658e069d98fddb15eb44d11c4e7174",
+      "source_tag": "59ee4c921b2fad82"
+    },
+    {
       "goal": "cycle_235p_r_dvd_930p_add_900",
       "file": "proofs/current/verified/cycle_235p_r_dvd_930p_add_900-34b455525bbbf871.lean",
       "role": "current",
@@ -1316,6 +1428,20 @@
       "canonical_source_sha256": "27ac05947d09dcd39dc65b3ccb6aeaf79bf27e62e62bb3f2f3087493c310bb9e",
       "file_sha256": "8987be1c0b53bf8dac78678c7b93b3a180ae265ed18d63119d6e2cdd9cb69a05",
       "source_tag": "27ac05947d09dcd3"
+    },
+    {
+      "goal": "cycle_235p_residue_r7_class",
+      "file": "proofs/current/verified/cycle_235p_residue_r7_class-cfc37406d7931424.lean",
+      "role": "current",
+      "declaration": "cycle_235p_residue_r7_class",
+      "verified_at": "2026-12-26T19:19:28.591Z",
+      "goal_status": "verified",
+      "statement": "theorem cycle_235p_residue_r7_class (p N : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p) (hsq : Squarefree N) (hN : N = 31 * p + 30) (hr : 7 ∈ N.primeFactors) (hderiv : (∑ q ∈ N.primeFactors, N / q) = 30 * p) : p % 49 = 4",
+      "statement_sha256": "7d964582fb28ef981e6a29fc2421d5b0f03703bc3423f4681d15b93db06fa96f",
+      "plan_source_sha256": "cfc37406d793142430b50076bb6295f6cba7c967c5b3ff7e8b3b76a1b34c08e0",
+      "canonical_source_sha256": "cfc37406d793142430b50076bb6295f6cba7c967c5b3ff7e8b3b76a1b34c08e0",
+      "file_sha256": "1824c1abc3a6d8de4e27daa7539208a468e94f67c60187f64612f169a8e2829d",
+      "source_tag": "cfc37406d7931424"
     },
     {
       "goal": "cycle_235p_seven_pow_sixteen_le",
@@ -1696,6 +1822,20 @@
       "source_tag": "0bcff0cafbd767e4"
     },
     {
+      "goal": "cycle_card_sum_ge_seventeen",
+      "file": "proofs/current/verified/cycle_card_sum_ge_seventeen-f99084e5e824e16b.lean",
+      "role": "current",
+      "declaration": "cycle_card_sum_ge_seventeen",
+      "verified_at": "2026-12-26T18:19:51.509Z",
+      "goal_status": "verified",
+      "statement": "theorem cycle_card_sum_ge_seventeen (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hMsq : Squarefree M) (hNsq : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : 17 ≤ M.primeFactors.card + N.primeFactors.card",
+      "statement_sha256": "f614c7484ce6d501ebfb46d612245b576b0e74fafc59ac492034b9f0d897618a",
+      "plan_source_sha256": "f99084e5e824e16b3272bd783bf2126143874f27adec1bb34ae8d7254d9d428d",
+      "canonical_source_sha256": "f99084e5e824e16b3272bd783bf2126143874f27adec1bb34ae8d7254d9d428d",
+      "file_sha256": "7324d27824d9c66231e045dd0ffe2ec7604d667c31113b02090149520b75e9fb",
+      "source_tag": "f99084e5e824e16b"
+    },
+    {
       "goal": "cycle_cofactor_congruence",
       "file": "proofs/current/verified/cycle_cofactor_congruence-b8a44cb8d26007ed.lean",
       "role": "current",
@@ -1890,6 +2030,34 @@
       "canonical_source_sha256": "408806024ab1b4743357e35b959a8ba0a6fb76903cac453d2f05f08ea2e52cd8",
       "file_sha256": "408806024ab1b4743357e35b959a8ba0a6fb76903cac453d2f05f08ea2e52cd8",
       "source_tag": "408806024ab1b474"
+    },
+    {
+      "goal": "cycle_defect_window",
+      "file": "proofs/current/verified/cycle_defect_window-d2e335664f1cfb4c.lean",
+      "role": "current",
+      "declaration": "cycle_defect_window",
+      "verified_at": "2026-12-26T14:55:24.309Z",
+      "goal_status": "verified",
+      "statement": "theorem cycle_defect_window (N M r : ℕ) (hN : 2 ≤ N) (hsq : Squarefree N) (hr : r ∈ N.primeFactors) (hrmin : ∀ q ∈ N.primeFactors, r ≤ q) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : r * M ≤ N.primeFactors.card * N ∧ r ^ (N.primeFactors.card - 1) ≤ N / r",
+      "statement_sha256": "efc1dd7ec0ec7039833fe2db1cd2d3c422690e32049f32ecfcc605d527a9e51f",
+      "plan_source_sha256": "d2e335664f1cfb4cdb9f3f734acda91b253ac085b1e4e7015ef1068a00bd4bcf",
+      "canonical_source_sha256": "d2e335664f1cfb4cdb9f3f734acda91b253ac085b1e4e7015ef1068a00bd4bcf",
+      "file_sha256": "a9cc629151696fc8069a0167679bbd833220e4bb3b4d5c4e0455501d14c7c9f7",
+      "source_tag": "d2e335664f1cfb4c"
+    },
+    {
+      "goal": "cycle_deficit_side_card_ge_eight_v2",
+      "file": "proofs/current/verified/cycle_deficit_side_card_ge_eight_v2-5db312388958f28d.lean",
+      "role": "current",
+      "declaration": "cycle_deficit_side_card_ge_eight_v2",
+      "verified_at": "2026-12-26T18:56:22.451Z",
+      "goal_status": "verified",
+      "statement": "theorem cycle_deficit_side_card_ge_eight_v2 (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hlt : M < N) (hprimeM : ∀ p ∈ M.primeFactors, p ≠ 2) (hcardM : M.primeFactors.card ≤ 9) : 8 ≤ N.primeFactors.card",
+      "statement_sha256": "f84aabb5d4ce383d2e9ad99c0dbbba526267d5f464278f0cdeacee2466f75321",
+      "plan_source_sha256": "5db312388958f28d2e95b8e45e02aed837ec969e3081eac07715e92f25aa3dca",
+      "canonical_source_sha256": "5db312388958f28d2e95b8e45e02aed837ec969e3081eac07715e92f25aa3dca",
+      "file_sha256": "8d6fe3f32c2ca362051d8c99512d88a0400589217583c6be178ecc7ed35ff883",
+      "source_tag": "5db312388958f28d"
     },
     {
       "goal": "cycle_deriv_cofactor_floor",
@@ -2270,6 +2438,20 @@
       "source_tag": "b0a96b01e3909668"
     },
     {
+      "goal": "cycle_lifted_congruence_iff",
+      "file": "proofs/current/verified/cycle_lifted_congruence_iff-c6fe2de5da857548.lean",
+      "role": "current",
+      "declaration": "cycle_lifted_congruence_iff",
+      "verified_at": "2026-12-26T19:39:06.340Z",
+      "goal_status": "verified",
+      "statement": "theorem cycle_lifted_congruence_iff (M N p : ℕ) (hM : 2 ≤ M) (hsq : Squarefree M) (hp : p ∈ M.primeFactors) (hN : (∑ q ∈ M.primeFactors, M / q) = N) : p * p ∣ N - M / p ↔ p ∣ (∑ r ∈ (M / p).primeFactors, (M / p) / r)",
+      "statement_sha256": "5ed5b2a6b3f2a9f4bca76802d0d1c1e86e7340d3096d9cec4a88a5d4fb1b9f0b",
+      "plan_source_sha256": "c6fe2de5da857548010cfdfc950e142672098975ba955a23dc7b1c21fa30ae24",
+      "canonical_source_sha256": "c6fe2de5da857548010cfdfc950e142672098975ba955a23dc7b1c21fa30ae24",
+      "file_sha256": "7a0e0e518c290a3a8a2b2f53a706b096ca18fa0e8a5c83d93bd3d22eac3d64d1",
+      "source_tag": "c6fe2de5da857548"
+    },
+    {
       "goal": "cycle_lower_bound_deriv",
       "file": "proofs/current/verified/cycle_lower_bound_deriv-884aa5d0c9293f19.lean",
       "role": "current",
@@ -2296,6 +2478,20 @@
       "canonical_source_sha256": "a6e65a1c36cb7f0f2d414d8ff30fcaf3307b15934ea1476b80fa5bf6e4e9129d",
       "file_sha256": "f123ebff141cd2fe27e37ab50c1c3d64d6198a360dedb996c6152190716092ca",
       "source_tag": "a6e65a1c36cb7f0f"
+    },
+    {
+      "goal": "cycle_mod_p_sq_coupled_pair",
+      "file": "proofs/current/verified/cycle_mod_p_sq_coupled_pair-cf27fa7abace97ad.lean",
+      "role": "current",
+      "declaration": "cycle_mod_p_sq_coupled_pair",
+      "verified_at": "2026-12-26T19:55:58.728Z",
+      "goal_status": "verified",
+      "statement": "theorem cycle_mod_p_sq_coupled_pair (M N : ℕ) (hM : 2 ≤ M) (hsq : Squarefree M) (hMN : (∑ q ∈ M.primeFactors, M / q) = N) (p : ℕ) (hp : p ∈ M.primeFactors) : p * N % p ^ 2 = M % p ^ 2",
+      "statement_sha256": "8582116ced4e28792ea99afe985d79b724e712bbb21af3405057cbbe8dfac3f6",
+      "plan_source_sha256": "cf27fa7abace97adbdbbab714520fffa545f871553adf5bd740a119782973c60",
+      "canonical_source_sha256": "cf27fa7abace97adbdbbab714520fffa545f871553adf5bd740a119782973c60",
+      "file_sha256": "1558aac772d753841985f3fc41c37d5c6a04c3db77d864a81e8ae562bb4117fe",
+      "source_tag": "cf27fa7abace97ad"
     },
     {
       "goal": "cycle_non_square_class_count",
@@ -2338,6 +2534,20 @@
       "canonical_source_sha256": "788c8be5693ca1327c77e3b3c8ed2a8e8cae620b7bacc60507404d7bbc9ea69e",
       "file_sha256": "651a081784e28ba52578df9c8d66f109016ef433c3e630f34756899af18805d6",
       "source_tag": "788c8be5693ca132"
+    },
+    {
+      "goal": "cycle_odd_card_ge_three",
+      "file": "proofs/current/verified/cycle_odd_card_ge_three-1bf36a2961285561.lean",
+      "role": "current",
+      "declaration": "cycle_odd_card_ge_three",
+      "verified_at": "2026-12-26T14:27:38.228Z",
+      "goal_status": "verified",
+      "statement": "theorem cycle_odd_card_ge_three (M N : ℕ) (hM2 : 2 ≤ M) (hN2 : 2 ≤ N) (hM : Odd M) (hN : Odd N) (hsqM : Squarefree M) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : 3 ≤ M.primeFactors.card ∧ 3 ≤ N.primeFactors.card",
+      "statement_sha256": "a032ef50c9ebfebf4fd456dd13b625bfffa2d27b9a67aa36ab8d4a5cf1b3b2a8",
+      "plan_source_sha256": "1bf36a2961285561b6f331c01cc2643ef63bb4238ea8775a6ae6f863e44281cb",
+      "canonical_source_sha256": "1bf36a2961285561b6f331c01cc2643ef63bb4238ea8775a6ae6f863e44281cb",
+      "file_sha256": "1bf36a2961285561b6f331c01cc2643ef63bb4238ea8775a6ae6f863e44281cb",
+      "source_tag": "1bf36a2961285561"
     },
     {
       "goal": "cycle_odd_card_ge_three_v2",
@@ -2422,6 +2632,20 @@
       "canonical_source_sha256": "655047d21fcfaa245f661e658ac94fa0fab38dc59fcb5e56263429e44a987b81",
       "file_sha256": "916c0bb51c3ca8078a9e3316676ffdbd53572edc79b2d3ad9a42fa393c6d8005",
       "source_tag": "655047d21fcfaa24"
+    },
+    {
+      "goal": "cycle_odd_structural_bundle",
+      "file": "proofs/current/verified/cycle_odd_structural_bundle-5bec11105a86d154.lean",
+      "role": "current",
+      "declaration": "cycle_odd_structural_bundle",
+      "verified_at": "2026-12-26T14:33:38.488Z",
+      "goal_status": "verified",
+      "statement": "theorem cycle_odd_structural_bundle (M N : ℕ) (hM2 : 2 ≤ M) (hN2 : 2 ≤ N) (hM : Odd M) (hN : Odd N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hcop : Nat.Coprime M N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : 3 ≤ M.primeFactors.card ∧ 3 ≤ N.primeFactors.card ∧ Disjoint M.primeFactors N.primeFactors ∧ Nat.ModEq 2 (∑ p ∈ M.primeFactors, p) M.primeFactors.card ∧ Nat.ModEq 2 (∑ q ∈ N.primeFactors, q) N.primeFactors.card",
+      "statement_sha256": "15a9f0a29770e0069d41f9f18e7839bab52becf86ba2c6edf73f4d930d94f9a2",
+      "plan_source_sha256": "5bec11105a86d154787b87112cab3288c46f76a3ab170df6194708fae50d0c75",
+      "canonical_source_sha256": "5bec11105a86d154787b87112cab3288c46f76a3ab170df6194708fae50d0c75",
+      "file_sha256": "f9448fdce463729103177c9be45eaee3f277e4700ba011e1b76e93858f8236f4",
+      "source_tag": "5bec11105a86d154"
     },
     {
       "goal": "cycle_odd_sum_odd",
@@ -2690,6 +2914,20 @@
       "source_tag": "7d7f6665fa9d66a2"
     },
     {
+      "goal": "cycle_prod_dvd_side_and_quotient_identity",
+      "file": "proofs/current/verified/cycle_prod_dvd_side_and_quotient_identity-90bca5d75fae4d2a.lean",
+      "role": "current",
+      "declaration": "cycle_prod_dvd_side_and_quotient_identity",
+      "verified_at": "2026-12-26T17:26:29.127Z",
+      "goal_status": "verified",
+      "statement": "theorem cycle_prod_dvd_side_and_quotient_identity (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : M ∣ ∏ p ∈ M.primeFactors, (p * N - M) ∧ (∏ p ∈ M.primeFactors, (p * N - M)) = M ^ 2 * ∏ p ∈ M.primeFactors, (∑ r ∈ (M / p).primeFactors, (M / p) / r)",
+      "statement_sha256": "6b8abb2c67115e6f96ba2c82242082e78e78c15c8cf32e06a7edff3381d86f51",
+      "plan_source_sha256": "90bca5d75fae4d2acbd0b765e39b8496d02210e37dfc599f7e060a76a2c55a53",
+      "canonical_source_sha256": "90bca5d75fae4d2acbd0b765e39b8496d02210e37dfc599f7e060a76a2c55a53",
+      "file_sha256": "9d2e0f232dcb9e467a68b351195e3d3020280d18c281bd04dc3fb0e50b79192a",
+      "source_tag": "90bca5d75fae4d2a"
+    },
+    {
       "goal": "cycle_prod_factor_le_pow",
       "file": "proofs/current/verified/cycle_prod_factor_le_pow-75f2564331c89f8e.lean",
       "role": "current",
@@ -2746,6 +2984,20 @@
       "source_tag": "270861c2f343bcb9"
     },
     {
+      "goal": "cycle_product_recip_identity",
+      "file": "proofs/current/verified/cycle_product_recip_identity-7c2e7ddd59904868.lean",
+      "role": "current",
+      "declaration": "cycle_product_recip_identity",
+      "verified_at": "2026-12-26T21:28:03.216Z",
+      "goal_status": "verified",
+      "statement": "theorem cycle_product_recip_identity (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : (∑ p ∈ (M * N).primeFactors, ((p : ℚ))⁻¹) = ((M : ℚ) ^ 2 + (N : ℚ) ^ 2) / ((M : ℚ) * (N : ℚ))",
+      "statement_sha256": "42823b587edc90c5a1a7156f4641de3b7eb691da8ce33fd87bc7780a68f0bcc4",
+      "plan_source_sha256": "7c2e7ddd59904868be4a0e7d29e9818123b2b5c2a77e5b1ab129053b76897652",
+      "canonical_source_sha256": "7c2e7ddd59904868be4a0e7d29e9818123b2b5c2a77e5b1ab129053b76897652",
+      "file_sha256": "7c2e7ddd59904868be4a0e7d29e9818123b2b5c2a77e5b1ab129053b76897652",
+      "source_tag": "7c2e7ddd59904868"
+    },
+    {
       "goal": "cycle_qr_deriv_product",
       "file": "proofs/current/verified/cycle_qr_deriv_product-361a722497704f7a.lean",
       "role": "current",
@@ -2758,6 +3010,20 @@
       "canonical_source_sha256": "361a722497704f7a5116c3db3aa315e76bccff0014802d7f008ff57472fa832d",
       "file_sha256": "d239f8231ea8d0335c51625f728982d4e3e6628c1ff5608d16c4c58e5421394a",
       "source_tag": "361a722497704f7a"
+    },
+    {
+      "goal": "cycle_qr_lift_window_selfcontained",
+      "file": "proofs/current/verified/cycle_qr_lift_window_selfcontained-10c9afb862f2002c.lean",
+      "role": "current",
+      "declaration": "cycle_qr_lift_window_selfcontained",
+      "verified_at": "2026-12-26T17:33:24.068Z",
+      "goal_status": "verified",
+      "statement": "theorem cycle_qr_lift_window_selfcontained (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : ∃ Q : ℕ, Q = ∏ p ∈ M.primeFactors, (∑ r ∈ (M / p).primeFactors, (M / p) / r) ∧ (∏ p ∈ M.primeFactors, (p * N - M)) = M ^ 2 * Q ∧ 1 ≤ Q ∧ Q * M ≤ N ^ M.primeFactors.card",
+      "statement_sha256": "c5a3d3c447adc71ad8990ead68b5ac349bd17252a437c8f289e9fc5f32b5e4b2",
+      "plan_source_sha256": "10c9afb862f2002cc482d0ded458cc539c039a4e0626899a1f66d24566cf27f2",
+      "canonical_source_sha256": "10c9afb862f2002cc482d0ded458cc539c039a4e0626899a1f66d24566cf27f2",
+      "file_sha256": "11e439c9567cff02d342b0d9226bb2a35d5e534a06a92ee56c7b232301cb6a1f",
+      "source_tag": "10c9afb862f2002c"
     },
     {
       "goal": "cycle_qr_positive_window",
@@ -2814,6 +3080,20 @@
       "canonical_source_sha256": "aab7751ea6fc9abde9d154c04adea4a222b7334b2917ec20404383dde8ca4e0c",
       "file_sha256": "58464bab0ba1f9d14dddf257f372c497f163ee5967c568eab549af9ae6c443f4",
       "source_tag": "aab7751ea6fc9abd"
+    },
+    {
+      "goal": "cycle_qr_window_side_size",
+      "file": "proofs/current/verified/cycle_qr_window_side_size-bbbbea49e02c9773.lean",
+      "role": "current",
+      "declaration": "cycle_qr_window_side_size",
+      "verified_at": "2026-12-26T17:36:48.334Z",
+      "goal_status": "verified",
+      "statement": "theorem cycle_qr_window_side_size (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : M ≤ N ^ M.primeFactors.card ∧ N ≤ M ^ N.primeFactors.card",
+      "statement_sha256": "05b23afe6c97d92ff40da376eb9629331e6f66dbc90390f8f085ccde220f1bdb",
+      "plan_source_sha256": "bbbbea49e02c977367c835b810dd3f94e90e6875276755687f90ef3e85ce95f6",
+      "canonical_source_sha256": "bbbbea49e02c977367c835b810dd3f94e90e6875276755687f90ef3e85ce95f6",
+      "file_sha256": "1fa116b9aa270935861058ab931fb3d0e714a332f7a01b654238a4fdbaf8d02e",
+      "source_tag": "bbbbea49e02c9773"
     },
     {
       "goal": "cycle_quad_congruence_four",
@@ -2956,6 +3236,20 @@
       "source_tag": "eb39ee44cbde3227"
     },
     {
+      "goal": "cycle_recip_reduced_denominator_exact",
+      "file": "proofs/current/verified/cycle_recip_reduced_denominator_exact-b38faa340a132347.lean",
+      "role": "current",
+      "declaration": "cycle_recip_reduced_denominator_exact",
+      "verified_at": "2026-12-26T19:26:34.503Z",
+      "goal_status": "verified",
+      "statement": "theorem cycle_recip_reduced_denominator_exact (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : (∑ p ∈ M.primeFactors, (p : ℚ)⁻¹) = (N : ℚ) / M ∧ Nat.Coprime N M ∧ M ≠ 0",
+      "statement_sha256": "659ff501b22a988fdecd1beac5bb7d20728cb2f83b2eaf6dbc2ef36aa397f627",
+      "plan_source_sha256": "b38faa340a1323476a3e5cf272cc3424484bb4738d1ffc97bc6f0571a18352cd",
+      "canonical_source_sha256": "b38faa340a1323476a3e5cf272cc3424484bb4738d1ffc97bc6f0571a18352cd",
+      "file_sha256": "2c07d8881e26e9571cdd8d7d90d09b8588c386324dace87725c089317c6c4e95",
+      "source_tag": "b38faa340a132347"
+    },
+    {
       "goal": "cycle_reciprocal_asymmetry",
       "file": "proofs/current/verified/cycle_reciprocal_asymmetry-f835ed0b2e4d4901.lean",
       "role": "current",
@@ -3068,6 +3362,20 @@
       "source_tag": "b253ffad4df93abc"
     },
     {
+      "goal": "cycle_side_lifted_congruence_pair_iff",
+      "file": "proofs/current/verified/cycle_side_lifted_congruence_pair_iff-48caf619ad131580.lean",
+      "role": "current",
+      "declaration": "cycle_side_lifted_congruence_pair_iff",
+      "verified_at": "2026-12-26T19:47:43.139Z",
+      "goal_status": "verified",
+      "statement": "theorem cycle_side_lifted_congruence_pair_iff (M N p : ℕ) (hM : 2 ≤ M) (hsq : Squarefree M) (hp : p ∈ M.primeFactors) (hN : (∑ q ∈ M.primeFactors, M / q) = N) : (p * p ∣ N - M / p ↔ p ∣ (∑ r ∈ (M / p).primeFactors, (M / p) / r)) ∧ (M / p ≤ N ∧ N = M / p + p * (∑ r ∈ (M / p).primeFactors, (M / p) / r))",
+      "statement_sha256": "19e046c04fd23a357c6f3ac73df7f7b2e93aa73dcce2803dce34da65cf8d2aac",
+      "plan_source_sha256": "48caf619ad131580e81b18d0bf8b1155191041edb7b6c4f89d638f234a398f90",
+      "canonical_source_sha256": "48caf619ad131580e81b18d0bf8b1155191041edb7b6c4f89d638f234a398f90",
+      "file_sha256": "53ea3422417cc9d5ac47fc29d9740a6109687411a6ff0087333532b3f85e402e",
+      "source_tag": "48caf619ad131580"
+    },
+    {
       "goal": "cycle_side_primeFactors_disjoint_modEq",
       "file": "proofs/current/verified/cycle_side_primeFactors_disjoint_modEq-52fe53e1b50d78d3.lean",
       "role": "current",
@@ -3094,6 +3402,20 @@
       "canonical_source_sha256": "b6a2aac6683c380ced532798e5340ec7b16e600eef42dceae011d402a2c9cb63",
       "file_sha256": "b6a2aac6683c380ced532798e5340ec7b16e600eef42dceae011d402a2c9cb63",
       "source_tag": "b6a2aac6683c380c"
+    },
+    {
+      "goal": "cycle_side_primes_disjoint",
+      "file": "proofs/current/verified/cycle_side_primes_disjoint-fec95deba84ab27a.lean",
+      "role": "current",
+      "declaration": "cycle_side_primes_disjoint",
+      "verified_at": "2026-12-26T14:28:28.270Z",
+      "goal_status": "verified",
+      "statement": "theorem cycle_side_primes_disjoint (M N : ℕ) (hcop : Nat.Coprime M N) : Disjoint M.primeFactors N.primeFactors",
+      "statement_sha256": "c0c5cf4547d3f794ce71435359e718085d13f2fddb18b071b9f1c940e309d9dd",
+      "plan_source_sha256": "fec95deba84ab27a73e7b77b608e80235a78488db6d37ceec5b478469124c353",
+      "canonical_source_sha256": "fec95deba84ab27a73e7b77b608e80235a78488db6d37ceec5b478469124c353",
+      "file_sha256": "fec95deba84ab27a73e7b77b608e80235a78488db6d37ceec5b478469124c353",
+      "source_tag": "fec95deba84ab27a"
     },
     {
       "goal": "cycle_side_quotient_deriv",
@@ -4314,6 +4636,20 @@
       "source_tag": "c0cc917518bf7354"
     },
     {
+      "goal": "determinant_window_pair_model_210_247",
+      "file": "proofs/current/verified/determinant_window_pair_model_210_247-1b6a6a55adc7fc82.lean",
+      "role": "current",
+      "declaration": "determinant_window_pair_model_210_247",
+      "verified_at": "2026-12-26T19:12:20.887Z",
+      "goal_status": "verified",
+      "statement": "theorem determinant_window_pair_model_210_247 : (2 : ℕ) * 247 = 210 + 2 ^ 2 * 71 ∧ (247 : ℕ) = (∑ p ∈ (210 : ℕ).primeFactors, 210 / p) ∧ (∑ q ∈ (247 : ℕ).primeFactors, 247 / q) = 32 ∧ (32 : ℕ) ≠ 210 ∧ (247 : ℕ).primeFactors = {13, 19} ∧ ¬ ∃ v : ℕ, (13 : ℕ) * 210 = 247 + 13 ^ 2 * v ∧ ¬ ∃ v : ℕ, (19 : ℕ) * 210 = 247 + 19 ^ 2 * v",
+      "statement_sha256": "a18c6a746f3e29534d0a76693c36c364b053c668f0560087e22231a7e979e251",
+      "plan_source_sha256": "1b6a6a55adc7fc826a88ffeb4dd28267fc5f5ae9b4ca19667629f666459a7524",
+      "canonical_source_sha256": "1b6a6a55adc7fc826a88ffeb4dd28267fc5f5ae9b4ca19667629f666459a7524",
+      "file_sha256": "4b83925bd59191a92c40e6db16e07bc410522b92772e1f1cb6faf49bbbd819de",
+      "source_tag": "1b6a6a55adc7fc82"
+    },
+    {
       "goal": "determinant_window_pair_model_210_247_v2",
       "file": "proofs/current/verified/determinant_window_pair_model_210_247_v2-90a941e94965d33c.lean",
       "role": "current",
@@ -4354,6 +4690,20 @@
       "canonical_source_sha256": "185f53dfa856e36891b512ad466b9732eb00a9e9f0d6178feb9a6fdc0146d5b4",
       "file_sha256": "a712ad70cced894cdf29dd336be1e3dc93cc84da3f8973699950c8c198fc76c2",
       "source_tag": "185f53dfa856e368"
+    },
+    {
+      "goal": "eight_mul_prime_add_one_square",
+      "file": "proofs/current/verified/eight_mul_prime_add_one_square-e878307054bcefc0.lean",
+      "role": "current",
+      "declaration": "eight_mul_prime_add_one_square",
+      "verified_at": "2026-12-26T17:12:05.975Z",
+      "goal_status": "verified",
+      "statement": "theorem eight_mul_prime_add_one_square (r m : ℕ) (hr : Nat.Prime r) (hm : 1 + 8 * r = m ^ 2) : r = 3",
+      "statement_sha256": "5059bfb5cc49120b2550c20555648709f9c091ff35d8d93b2cac5eb7ac3b0f4f",
+      "plan_source_sha256": "e878307054bcefc08295b9949246fd4fa0aae46ad172e6aaa3fcff8d092bcd68",
+      "canonical_source_sha256": "e878307054bcefc08295b9949246fd4fa0aae46ad172e6aaa3fcff8d092bcd68",
+      "file_sha256": "f29ffe605851b954f148569b045a9d98b70bdc7235b161270ad5df071e86d8cf",
+      "source_tag": "e878307054bcefc0"
     },
     {
       "goal": "eight_pow_sixteen_gt_floor_235p",
@@ -5378,6 +5728,20 @@
       "source_tag": "1db08f1242a74135"
     },
     {
+      "goal": "model_30_31_M_side_congruences",
+      "file": "proofs/current/verified/model_30_31_M_side_congruences-991c7e8253c310e7.lean",
+      "role": "current",
+      "declaration": "model_30_31_M_side_congruences",
+      "verified_at": "2026-12-26T20:58:50.896Z",
+      "goal_status": "verified",
+      "statement": "theorem model_30_31_M_side_congruences : (31 - 30 / 2) % 2 = 0 ∧ (31 - 30 / 3) % 3 = 0 ∧ (31 - 30 / 5) % 5 = 0 ∧ (30 - 31 / 31) % 31 = 29",
+      "statement_sha256": "9e9b49c89b1e55804b0f0769ba990eabb9586c977114d40c92d4df5bb1373e39",
+      "plan_source_sha256": "991c7e8253c310e7b43b9b9cdf7676d6f701e7f1a09e325b41817e400b175f75",
+      "canonical_source_sha256": "991c7e8253c310e7b43b9b9cdf7676d6f701e7f1a09e325b41817e400b175f75",
+      "file_sha256": "f5270678a8965e54dda1000c0e54b0388b7aec014943747a2cac9ff229286d10",
+      "source_tag": "991c7e8253c310e7"
+    },
+    {
       "goal": "nat_sub_mul_self_identity",
       "file": "proofs/current/verified/nat_sub_mul_self_identity-753282c1a09539f9.lean",
       "role": "current",
@@ -5798,6 +6162,20 @@
       "source_tag": "8a43c09d69ad2ecb"
     },
     {
+      "goal": "no_swap_witness",
+      "file": "proofs/current/verified/no_swap_witness-33e66564a17fee43.lean",
+      "role": "current",
+      "declaration": "no_swap_witness",
+      "verified_at": "2026-12-26T17:19:59.793Z",
+      "goal_status": "verified",
+      "statement": "theorem no_swap_witness (P Q : Finset ℕ) (r : ℕ) (hr : Nat.Prime r) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hrP : r ∈ P) (hmax : ∀ s, s ∈ P ∨ s ∈ Q → s ≤ r) (hQ0 : 0 < ∑ q ∈ Q, (q : ℚ)⁻¹) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) : (∑ p ∈ P, (p : ℚ)⁻¹ - 1 / (r : ℚ)) * (∑ q ∈ Q, (q : ℚ)⁻¹ + 1 / 2) ≠ 1",
+      "statement_sha256": "85bf784e287f39cec439f88774deffa0d0b9eaa08fbb042ecdfa010f7f2fb981",
+      "plan_source_sha256": "33e66564a17fee43a284678f1eb4b524330775ba571cff876ad20409abe2b083",
+      "canonical_source_sha256": "33e66564a17fee43a284678f1eb4b524330775ba571cff876ad20409abe2b083",
+      "file_sha256": "bf5538a42c63e4c83cd750e635893f6b8de8fa61cc30dcb20cf0f4ca6e44cd79",
+      "source_tag": "33e66564a17fee43"
+    },
+    {
       "goal": "no_two_element_side_both_card_two",
       "file": "proofs/current/verified/no_two_element_side_both_card_two-5dbfa2e5237af088.lean",
       "role": "current",
@@ -5896,6 +6274,20 @@
       "source_tag": "601e9c9674aa22ec"
     },
     {
+      "goal": "no_witness_card_le_one",
+      "file": "proofs/current/verified/no_witness_card_le_one-f16ab6b073b2386d.lean",
+      "role": "current",
+      "declaration": "no_witness_card_le_one",
+      "verified_at": "2026-12-26T14:06:04.334Z",
+      "goal_status": "verified",
+      "statement": "theorem no_witness_card_le_one (P Q : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hPc : P.card ≤ 1) (hQc : Q.card ≤ 1) : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) ≠ 1",
+      "statement_sha256": "fcfb325647a2fc7558d4cfd5ac0b113e6b499602f92b584a43e90739b2f63625",
+      "plan_source_sha256": "f16ab6b073b2386d080f212728e5cf6f9fec1ed28d5d64b76aa9b436550229cb",
+      "canonical_source_sha256": "f16ab6b073b2386d080f212728e5cf6f9fec1ed28d5d64b76aa9b436550229cb",
+      "file_sha256": "f16ab6b073b2386d080f212728e5cf6f9fec1ed28d5d64b76aa9b436550229cb",
+      "source_tag": "f16ab6b073b2386d"
+    },
+    {
       "goal": "no_witness_max_in_both",
       "file": "proofs/current/verified/no_witness_max_in_both-bbf7a278dd5a32c3.lean",
       "role": "current",
@@ -5964,6 +6356,20 @@
       "canonical_source_sha256": "70c94a3eed86ecd8058e5e7f7b78128d161a4590f45cffc2f0176cacb6389854",
       "file_sha256": "70c94a3eed86ecd8058e5e7f7b78128d161a4590f45cffc2f0176cacb6389854",
       "source_tag": "70c94a3eed86ecd8"
+    },
+    {
+      "goal": "not_complementary_cofactor_dvd_fails",
+      "file": "proofs/current/verified/not_complementary_cofactor_dvd_fails-4fb6a6db7b8cb1b0.lean",
+      "role": "current",
+      "declaration": "not_complementary_cofactor_dvd_fails",
+      "verified_at": "2026-12-26T20:56:27.976Z",
+      "goal_status": "verified",
+      "statement": "theorem not_complementary_cofactor_dvd_fails : ¬ ((31 - 30 / 2) % 15 = 1 ∧ (31 - 30 / 3) % 10 = 2 ∧ (31 - 30 / 5) % 6 = 1)",
+      "statement_sha256": "44b0269d8c662264d6215465a6da0db22fd18408ca5ca8e731010bbcef90273c",
+      "plan_source_sha256": "4fb6a6db7b8cb1b0fe057f7a73225a92af0078a588667ffc3ad475a2c48a7829",
+      "canonical_source_sha256": "4fb6a6db7b8cb1b0fe057f7a73225a92af0078a588667ffc3ad475a2c48a7829",
+      "file_sha256": "8431a000144f23be35c90b7bfd985dab967b6146de9f1f042a33c285cb78323b",
+      "source_tag": "4fb6a6db7b8cb1b0"
     },
     {
       "goal": "not_corridor_least_prime_sq_dvd_clean",
@@ -6162,6 +6568,20 @@
       "source_tag": "50c65905c27e9937"
     },
     {
+      "goal": "not_cycle_prime_not_dvd_cofactor_deriv",
+      "file": "proofs/current/verified/not_cycle_prime_not_dvd_cofactor_deriv-fa28cf12eb531f84.lean",
+      "role": "current",
+      "declaration": "not_cycle_prime_not_dvd_cofactor_deriv",
+      "verified_at": "2026-12-26T19:44:15.719Z",
+      "goal_status": "verified",
+      "statement": "theorem not_cycle_prime_not_dvd_cofactor_deriv : ¬ (∀ (M N : ℕ), 2 ≤ M → Squarefree M → (∀ p ∈ M.primeFactors, Nat.Prime p) → (∑ p ∈ M.primeFactors, M / p) = N → ∀ p ∈ M.primeFactors, ¬ p ∣ (∑ r ∈ (M / p).primeFactors, (M / p) / r))",
+      "statement_sha256": "8488654b066f3e040b21f36473f929a9daf943a49cfeaf6c6c2f1d095070153a",
+      "plan_source_sha256": "fa28cf12eb531f84b2d4d5d9eed063254c987d526764af2131bdb2bebcc03d8e",
+      "canonical_source_sha256": "fa28cf12eb531f84b2d4d5d9eed063254c987d526764af2131bdb2bebcc03d8e",
+      "file_sha256": "69199c138f85529848504fa7efcf4980ea390b1b7168f67208db15b70483146a",
+      "source_tag": "fa28cf12eb531f84"
+    },
+    {
       "goal": "not_cycle_quotient_coupled_bounds",
       "file": "proofs/current/verified/not_cycle_quotient_coupled_bounds-d68d0fb42f1f4274.lean",
       "role": "current",
@@ -6174,6 +6594,20 @@
       "canonical_source_sha256": "d68d0fb42f1f4274e3868ea7477ae5bea72f5cb24c9957874eaa2835d1759638",
       "file_sha256": "c63dce9bc248797f2e11782cf560cc8381135f380a5ea14e28c85c128041ed28",
       "source_tag": "d68d0fb42f1f4274"
+    },
+    {
+      "goal": "not_cycle_quotient_mul_bound",
+      "file": "proofs/current/verified/not_cycle_quotient_mul_bound-d6c6204dffad1522.lean",
+      "role": "current",
+      "declaration": "not_cycle_quotient_mul_bound",
+      "verified_at": "2026-12-26T17:42:18.349Z",
+      "goal_status": "verified",
+      "statement": "theorem not_cycle_quotient_mul_bound : ¬ (∀ (M N r k : ℕ), 2 ≤ M → Squarefree M → r ∈ M.primeFactors → (∀ p ∈ M.primeFactors, r ≤ p) → M.primeFactors.card = k → (∑ p ∈ M.primeFactors, M / p) = N → r ^ k ≤ M ∧ ∃ t : ℕ, N = M / r + r * t ∧ r ^ (k - 1) ≤ t)",
+      "statement_sha256": "c0501999dc2144c31ee2b9b4a1fa28cafca616edcb55685c86098a7bbf8fd281",
+      "plan_source_sha256": "d6c6204dffad1522314655c2f4bd26ec97e995f3c5a2405408001aa52dc31f70",
+      "canonical_source_sha256": "d6c6204dffad1522314655c2f4bd26ec97e995f3c5a2405408001aa52dc31f70",
+      "file_sha256": "be392083abcfc33eee9011e9c5e95c274bfd3d4de119229cb581a86a25f78e3d",
+      "source_tag": "d6c6204dffad1522"
     },
     {
       "goal": "not_deficiency_inequality",
@@ -6246,6 +6680,20 @@
       "source_tag": "2bb919cdd6e839b7"
     },
     {
+      "goal": "not_determinant_window_pair_model",
+      "file": "proofs/current/verified/not_determinant_window_pair_model-68467ba1887dbb0a.lean",
+      "role": "current",
+      "declaration": "not_determinant_window_pair_model",
+      "verified_at": "2026-12-26T19:09:15.520Z",
+      "goal_status": "verified",
+      "statement": "theorem not_determinant_window_pair_model : ¬ ((2 : ℕ) * 31 = 30 + 2 ^ 2 * 8 ∧ (3 : ℕ) * 30 = 31 + 3 ^ 2 * 9 ∧ Nat.Prime 2 ∧ Nat.Prime 3 ∧ Squarefree (30 : ℕ) ∧ Squarefree (31 : ℕ) ∧ Nat.Coprime 30 31 ∧ (2 : ℕ) ∣ 30 ∧ (3 : ℕ) ∣ 31 ∧ 2 ^ 2 ≤ 30 ∧ 3 ^ 2 ≤ 31 ∧ (30 : ℕ).primeFactors.card = 3 ∧ (31 : ℕ).primeFactors.card = 1 ∧ (∑ p ∈ (30 : ℕ).primeFactors, 30 / p) = 31 ∧ (∑ q ∈ (31 : ℕ).primeFactors, 31 / q) = 1 ∧ (1 : ℕ) ≠ 30)",
+      "statement_sha256": "72c8a6ebd46ec6fbe8f76ac563487ce6925bb5b3a457461b87c7236bfcc1504a",
+      "plan_source_sha256": "68467ba1887dbb0a540c5411d97ea81d2f9e4f8e2a40a3cc4d679dfc7277539c",
+      "canonical_source_sha256": "68467ba1887dbb0a540c5411d97ea81d2f9e4f8e2a40a3cc4d679dfc7277539c",
+      "file_sha256": "9113ed5edb499f150b154657f0c18f0520af7516b560be744cdefa7b2a849120",
+      "source_tag": "68467ba1887dbb0a"
+    },
+    {
       "goal": "not_dvd_sum_erase_prod",
       "file": "proofs/current/verified/not_dvd_sum_erase_prod-190f09ebd4eadb42.lean",
       "role": "current",
@@ -6286,6 +6734,20 @@
       "canonical_source_sha256": "0c7160ad38cf4df17aee8aa2ce7bdd83decea125a7dd57dc1d7bd003dfa46e01",
       "file_sha256": "415de984e65a282896fffea39aff4c1dc8c1a29c22ac0aa30c3a74f2328795d3",
       "source_tag": "0c7160ad38cf4df1"
+    },
+    {
+      "goal": "not_erdos307_of_largest_prime_one_set",
+      "file": "proofs/current/verified/not_erdos307_of_largest_prime_one_set-f86d8208f21a88d6.lean",
+      "role": "current",
+      "declaration": "not_erdos307_of_largest_prime_one_set",
+      "verified_at": "2026-12-26T16:50:12.150Z",
+      "goal_status": "verified",
+      "statement": "theorem not_erdos307_of_largest_prime_one_set (P Q : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) (r : ℕ) (hPne : P.Nonempty) (hQne : Q.Nonempty) : ∃ r : ℕ, (r ∈ P ∨ r ∈ Q) ∧ (∀ s, (s ∈ P ∨ s ∈ Q) → s ≤ r) ∧ ¬(r ∈ P ∧ r ∈ Q)",
+      "statement_sha256": "e6c4f1de74796710279f9cf82c364bf3b5596d6906ccb4ba1f4d4036c50e4922",
+      "plan_source_sha256": "f86d8208f21a88d6ecfcbce124e52c9ca2a30fc6f68f030754ca144e92d734ac",
+      "canonical_source_sha256": "f86d8208f21a88d6ecfcbce124e52c9ca2a30fc6f68f030754ca144e92d734ac",
+      "file_sha256": "10eaac481848c0cf578e3ae123e93a2240073b98cf0c872c2c287ecc45c1ba67",
+      "source_tag": "f86d8208f21a88d6"
     },
     {
       "goal": "not_erdos307_of_ratio_bound",
@@ -6696,16 +7158,30 @@
     {
       "goal": "not_odd_prime_dichotomy",
       "file": "proofs/current/verified/not_odd_prime_dichotomy-cb1d69f9b9433f75.lean",
-      "role": "current",
+      "role": "historical",
       "declaration": "not_odd_prime_dichotomy",
-      "verified_at": "2026-12-26T06:26:35.913Z",
+      "verified_at": "2026-12-26T18:48:06.741Z",
       "goal_status": "verified",
       "statement": "theorem not_odd_prime_dichotomy : ¬ (∀ N : ℕ, 3 ≤ N → Odd N → Squarefree N → (∑ q ∈ N.primeFactors, N / q) ≠ N → N.primeFactors.card ≠ 1)",
       "statement_sha256": "1ae1e41d07289b6d009cbed114cf82fe5878041c487174ab64746efd1d035a0d",
-      "plan_source_sha256": "cb1d69f9b9433f753773c7dd50d5a6567ea86d622a7a3db001faf657e25ae3e5",
+      "plan_source_sha256": "f8eb80938745238cbd85d514766b30cd2c2120d5d31664a9a5e128e815f3630d",
       "canonical_source_sha256": "cb1d69f9b9433f753773c7dd50d5a6567ea86d622a7a3db001faf657e25ae3e5",
       "file_sha256": "a796ed6a67023ab9f5a508c18a5282ddd8bc836b85c0be537c522854db103205",
       "source_tag": "cb1d69f9b9433f75"
+    },
+    {
+      "goal": "not_odd_prime_dichotomy",
+      "file": "proofs/current/verified/not_odd_prime_dichotomy-f8eb80938745238c.lean",
+      "role": "current",
+      "declaration": "not_odd_prime_dichotomy",
+      "verified_at": "2026-12-26T18:48:06.741Z",
+      "goal_status": "verified",
+      "statement": "theorem not_odd_prime_dichotomy : ¬ (∀ N : ℕ, 3 ≤ N → Odd N → Squarefree N → (∑ q ∈ N.primeFactors, N / q) ≠ N → N.primeFactors.card ≠ 1)",
+      "statement_sha256": "1ae1e41d07289b6d009cbed114cf82fe5878041c487174ab64746efd1d035a0d",
+      "plan_source_sha256": "f8eb80938745238cbd85d514766b30cd2c2120d5d31664a9a5e128e815f3630d",
+      "canonical_source_sha256": "f8eb80938745238cbd85d514766b30cd2c2120d5d31664a9a5e128e815f3630d",
+      "file_sha256": "68ad39effa97ab4252382d5dd694105ece7bd6e2abf986930f6c566611799947",
+      "source_tag": "f8eb80938745238c"
     },
     {
       "goal": "not_odd_prime_recip_sum_seventeen_ge",
@@ -6776,6 +7252,20 @@
       "canonical_source_sha256": "3f7b469c0a0f557e0ff5d94c1132e2ae37975eecd35c743b873459a5c8095cb4",
       "file_sha256": "b2b0a718cb6d00858895cd9cbf582acac86e49b94c6a97897008662b71bd5a2c",
       "source_tag": "3f7b469c0a0f557e"
+    },
+    {
+      "goal": "not_one_set_odd_sym_sum_odd",
+      "file": "proofs/current/verified/not_one_set_odd_sym_sum_odd-636c89f6dfaea7bd.lean",
+      "role": "current",
+      "declaration": "not_one_set_odd_sym_sum_odd",
+      "verified_at": "2026-12-26T20:07:38.698Z",
+      "goal_status": "verified",
+      "statement": "theorem not_one_set_odd_sym_sum_odd : ¬ (∀ Q : Finset ℕ, (∀ q ∈ Q, Nat.Prime q) → (2 : ℕ) ∉ Q → Q.Nonempty → Odd (∑ q ∈ Q, ∏ x ∈ Q.erase q, x))",
+      "statement_sha256": "cdaa0dc094ee0f6776b2ecfea9f77702f7ba2a70d96c65da2fdfbca38d7c360d",
+      "plan_source_sha256": "636c89f6dfaea7bde46c8d7acc2f13769d3fd2f06b8147ef8df81f235aa6bd3c",
+      "canonical_source_sha256": "636c89f6dfaea7bde46c8d7acc2f13769d3fd2f06b8147ef8df81f235aa6bd3c",
+      "file_sha256": "b66ca35d97cf0608e4cb14c5d238efc297ed4930e996855329c05cce02581da2",
+      "source_tag": "636c89f6dfaea7bd"
     },
     {
       "goal": "not_one_sided_lifted_congruence",
@@ -6862,6 +7352,20 @@
       "source_tag": "a34d1da1957d7c85"
     },
     {
+      "goal": "not_sq_prime_dvd_prod_primeFinset",
+      "file": "proofs/current/verified/not_sq_prime_dvd_prod_primeFinset-4cbee17edeb605f6.lean",
+      "role": "current",
+      "declaration": "not_sq_prime_dvd_prod_primeFinset",
+      "verified_at": "2026-12-26T19:01:16.599Z",
+      "goal_status": "verified",
+      "statement": "theorem not_sq_prime_dvd_prod_primeFinset (P : Finset ℕ) (r : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hrP : r ∈ P) (hr : Nat.Prime r) : ¬ r ^ 2 ∣ ∏ p ∈ P, p",
+      "statement_sha256": "1f2239b43bc4a12050e88c307482ae7a02a25f4cbe812cd07586c26d4bca5a08",
+      "plan_source_sha256": "4cbee17edeb605f69a4f50f4769b91f88a9131722f49ddbf094fe02eb801ca04",
+      "canonical_source_sha256": "4cbee17edeb605f69a4f50f4769b91f88a9131722f49ddbf094fe02eb801ca04",
+      "file_sha256": "f41af0e83a5c31765ffd4c937adccbf04b1005dbf2d126afb4095a6d0008ea82",
+      "source_tag": "4cbee17edeb605f6"
+    },
+    {
       "goal": "not_squarefree_derivative_cycle_exists_of_prime_successor",
       "file": "proofs/current/verified/not_squarefree_derivative_cycle_exists_of_prime_successor-2c6b99aefe3dad05.lean",
       "role": "current",
@@ -6930,6 +7434,20 @@
       "canonical_source_sha256": "95ffe02ccfba47556416d0eaafd46473d7b04457551ddaaf590713c124b549c8",
       "file_sha256": "3f0c1878750b7f885438f39a524995048e4fd2e2978c327131994e2d6e1fd1c7",
       "source_tag": "95ffe02ccfba4755"
+    },
+    {
+      "goal": "not_three_prime_side_least_prime_divisibility_contradiction",
+      "file": "proofs/current/verified/not_three_prime_side_least_prime_divisibility_contradiction-738e3de416a3c9f1.lean",
+      "role": "current",
+      "declaration": "not_three_prime_side_least_prime_divisibility_contradiction",
+      "verified_at": "2026-12-26T13:50:35.801Z",
+      "goal_status": "verified",
+      "statement": "theorem not_three_prime_side_least_prime_divisibility_contradiction : ¬ (∀ (M N q1 q2 q3 : ℕ), Nat.Prime q1 → Nat.Prime q2 → Nat.Prime q3 → q1 ≠ q2 → q1 ≠ q3 → q2 ≠ q3 → N = q1 * q2 * q3 → Squarefree N → (∑ q ∈ N.primeFactors, N / q) = M → False)",
+      "statement_sha256": "3ca9f0bbeea9761566131a09c8f2ecc609795d3b6ed239c927b7fb5cd6886df7",
+      "plan_source_sha256": "738e3de416a3c9f14a01cdcd59f38d521018b142fddc0eae487c146d4ea9efbf",
+      "canonical_source_sha256": "738e3de416a3c9f14a01cdcd59f38d521018b142fddc0eae487c146d4ea9efbf",
+      "file_sha256": "738e3de416a3c9f14a01cdcd59f38d521018b142fddc0eae487c146d4ea9efbf",
+      "source_tag": "738e3de416a3c9f1"
     },
     {
       "goal": "not_twisted_least_prime_descent_arith",
@@ -8682,6 +9200,20 @@
       "source_tag": "7ee476926e977639"
     },
     {
+      "goal": "odd_cycle_deriv_two_parity_obstruction",
+      "file": "proofs/current/verified/odd_cycle_deriv_two_parity_obstruction-ef165a53a9a79976.lean",
+      "role": "current",
+      "declaration": "odd_cycle_deriv_two_parity_obstruction",
+      "verified_at": "2026-12-26T18:37:35.758Z",
+      "goal_status": "verified",
+      "statement": "theorem odd_cycle_deriv_two_parity_obstruction (M N : ℕ) (hM : Odd M) (hN : Odd N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) : M.primeFactors.card % 2 = 1 ∧ N.primeFactors.card % 2 = 1",
+      "statement_sha256": "296a1e5d6f2ea32c7f714f8c43d1c30ce8b1fa83494b3af002352a13e0b1d108",
+      "plan_source_sha256": "ef165a53a9a79976bdb33028a3404e3bfba56fb7047ad252604f583b5c71448d",
+      "canonical_source_sha256": "ef165a53a9a79976bdb33028a3404e3bfba56fb7047ad252604f583b5c71448d",
+      "file_sha256": "db8d876fb29b6a3ac9f86943a37af679bcb4cc83289fd178a7b0cb7c5ed9316d",
+      "source_tag": "ef165a53a9a79976"
+    },
+    {
       "goal": "odd_cycle_mod8_excludes_two_classes",
       "file": "proofs/current/verified/odd_cycle_mod8_excludes_two_classes-bd09495e79487ac9.lean",
       "role": "current",
@@ -8948,6 +9480,174 @@
       "source_tag": "bc571e0d345c145b"
     },
     {
+      "goal": "one_set_denominator_eq_sym_sum",
+      "file": "proofs/current/verified/one_set_denominator_eq_sym_sum-1b42cbc5ae7cbd29.lean",
+      "role": "current",
+      "declaration": "one_set_denominator_eq_sym_sum",
+      "verified_at": "2026-12-26T16:30:10.800Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_denominator_eq_sym_sum (P Q : Finset ℕ) (r a b : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hQne : Q.Nonempty) (hab : Nat.Coprime a b) (hb0 : b ≠ 0) (hrepP : (∑ p ∈ P, (p : ℚ)⁻¹) = (a : ℚ) / b) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ x ∈ Q, (x : ℚ)⁻¹) = 1) : b = ∑ q ∈ Q, ∏ x ∈ Q.erase q, x",
+      "statement_sha256": "cf278a83add1fb6fcc7839281ab64bde08b15dfea45c827ae24013b8c7100724",
+      "plan_source_sha256": "1b42cbc5ae7cbd29181e0d53dd0e4d6a8c8eecbed7b708c143c6976e7d8e5ce8",
+      "canonical_source_sha256": "1b42cbc5ae7cbd29181e0d53dd0e4d6a8c8eecbed7b708c143c6976e7d8e5ce8",
+      "file_sha256": "848d7193770630d0482565fcfd6166e4e5136071db3387582f74c39e3f589026",
+      "source_tag": "1b42cbc5ae7cbd29"
+    },
+    {
+      "goal": "one_set_denominator_free",
+      "file": "proofs/current/verified/one_set_denominator_free-bda63861b4b8f1e1.lean",
+      "role": "current",
+      "declaration": "one_set_denominator_free",
+      "verified_at": "2026-12-26T15:24:39.778Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_denominator_free (Q : Finset ℕ) (r c d : ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q) (hr : Nat.Prime r) (hlt : ∀ q ∈ Q, q < r) (hd : d ≠ 0) (hcd : Nat.Coprime c d) (hrep : (∑ q ∈ Q, (q : ℚ)⁻¹) = (c : ℚ) / d) : ¬ r ∣ d",
+      "statement_sha256": "454ec5e9761608fa04b727d644d53466f686a4e5d5baa154e3978935681dad0d",
+      "plan_source_sha256": "bda63861b4b8f1e17c35cbc8cb9c35eba415c9f7b2072544ebeb570d0e32cea4",
+      "canonical_source_sha256": "bda63861b4b8f1e17c35cbc8cb9c35eba415c9f7b2072544ebeb570d0e32cea4",
+      "file_sha256": "700d5f471a6f56417c99570b422ac10293a160fe8014372f339d0ab27dfcf9f6",
+      "source_tag": "bda63861b4b8f1e1"
+    },
+    {
+      "goal": "one_set_denominator_squarefree",
+      "file": "proofs/current/verified/one_set_denominator_squarefree-da17a32570865b3e.lean",
+      "role": "current",
+      "declaration": "one_set_denominator_squarefree",
+      "verified_at": "2026-12-26T19:02:53.255Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_denominator_squarefree (P Q : Finset ℕ) (r a b : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hQne : Q.Nonempty) (hab : Nat.Coprime a b) (hb0 : b ≠ 0) (hrepP : (∑ p ∈ P, (p : ℚ)⁻¹) = (a : ℚ) / b) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ x ∈ Q, (x : ℚ)⁻¹) = 1) (hr : Nat.Prime r) (hrP : r ∈ P) : ¬ r ^ 2 ∣ b",
+      "statement_sha256": "0f92a714dc5a86a6ce57d5b9ffedf2c287ceefdd54c6d268be5d9b208cc9a55a",
+      "plan_source_sha256": "da17a32570865b3ea6bc998b0fb16afac51fff078cc8e296e4a9ec45645a1b77",
+      "canonical_source_sha256": "da17a32570865b3ea6bc998b0fb16afac51fff078cc8e296e4a9ec45645a1b77",
+      "file_sha256": "eb260f68947306c973394c3777a588430bd15662e096ae5bd5c2ffc594a8ffff",
+      "source_tag": "da17a32570865b3e"
+    },
+    {
+      "goal": "one_set_denominator_squarefree_fact",
+      "file": "proofs/current/verified/one_set_denominator_squarefree_fact-4dab4dde1993adf4.lean",
+      "role": "current",
+      "declaration": "one_set_denominator_squarefree_fact",
+      "verified_at": "2026-12-26T18:51:41.002Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_denominator_squarefree_fact (P Q : Finset ℕ) (r a b : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hQne : Q.Nonempty) (hab : Nat.Coprime a b) (hb0 : b ≠ 0) (hrepP : (∑ p ∈ P, (p : ℚ)⁻¹) = (a : ℚ) / b) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ x ∈ Q, (x : ℚ)⁻¹) = 1) (hr : Nat.Prime r) (hrP : r ∈ P) : b ∣ ∏ p ∈ P, p",
+      "statement_sha256": "b6b14aa72bce5bd634be220dbcf503b14e938dbcba431f8b2408f4ff23058653",
+      "plan_source_sha256": "4dab4dde1993adf4e336a9e5e5dba8b2639791fb7f999ee805c17d6331973261",
+      "canonical_source_sha256": "4dab4dde1993adf4e336a9e5e5dba8b2639791fb7f999ee805c17d6331973261",
+      "file_sha256": "2971d96d37121b6a36c7983d7bfec40b0e18c9a6e813b08bce0c36de5aad6182",
+      "source_tag": "4dab4dde1993adf4"
+    },
+    {
+      "goal": "one_set_even_card_double_divisor",
+      "file": "proofs/current/verified/one_set_even_card_double_divisor-4341f9f047f132a3.lean",
+      "role": "current",
+      "declaration": "one_set_even_card_double_divisor",
+      "verified_at": "2026-12-26T20:23:41.380Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_even_card_double_divisor (P Q : Finset ℕ) (r : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hr : Nat.Prime r) (hrP : r ∈ P) (hrQ : r ∉ Q) (hmaxP : ∀ s ∈ P, s ≤ r) (hlt : ∀ q ∈ Q, q < r) (hQne : Q.Nonempty) (h2 : (2 : ℕ) ∉ Q) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) (heven : Q.card % 2 = 0) : (2 * r) ∣ (∑ q ∈ Q, ∏ x ∈ Q.erase q, x)",
+      "statement_sha256": "3e08091c81f15e0acc3814fd1c6f3bb004f4df5c5899bcb65ab60c4ab871d71e",
+      "plan_source_sha256": "4341f9f047f132a38f9c6faabc74010ede9477ce7c04383316ba114eba81fa67",
+      "canonical_source_sha256": "4341f9f047f132a38f9c6faabc74010ede9477ce7c04383316ba114eba81fa67",
+      "file_sha256": "71791187179550082779464b91a79dd2b01bad05fed5331629c136cf6ffc1267",
+      "source_tag": "4341f9f047f132a3"
+    },
+    {
+      "goal": "one_set_even_card_odd_part_bound",
+      "file": "proofs/current/verified/one_set_even_card_odd_part_bound-f5938cbc621dd9da.lean",
+      "role": "current",
+      "declaration": "one_set_even_card_odd_part_bound",
+      "verified_at": "2026-12-26T20:27:09.491Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_even_card_odd_part_bound (P Q : Finset ℕ) (r : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hr : Nat.Prime r) (hrP : r ∈ P) (hrQ : r ∉ Q) (hmaxP : ∀ s ∈ P, s ≤ r) (hlt : ∀ q ∈ Q, q < r) (hQne : Q.Nonempty) (h2 : (2 : ℕ) ∉ Q) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) (heven : Q.card % 2 = 0) : r * 2 ≤ (Q.card : ℕ) * ∏ x ∈ Q, x ∧ (2 * r) ∣ (∑ q ∈ Q, ∏ x ∈ Q.erase q, x) ∧ 2 * r ≤ (Q.card : ℕ) * ∏ x ∈ Q, x",
+      "statement_sha256": "3c0272dd6d6ff43a4da76acfb349f7e52fcc2239e8909de8f9cd4358fbc3edb0",
+      "plan_source_sha256": "f5938cbc621dd9da51990f4e981e2483faa67703e93a10d1c1fef52f439f99fe",
+      "canonical_source_sha256": "f5938cbc621dd9da51990f4e981e2483faa67703e93a10d1c1fef52f439f99fe",
+      "file_sha256": "1c6133ff4830875cc41c3d8a0b4a9a8adf7fe16fe3327a296b7fd9f358f5f5d6",
+      "source_tag": "f5938cbc621dd9da"
+    },
+    {
+      "goal": "one_set_even_card_swap_r_three",
+      "file": "proofs/current/verified/one_set_even_card_swap_r_three-fc20d2799b371abd.lean",
+      "role": "current",
+      "declaration": "one_set_even_card_swap_r_three",
+      "verified_at": "2026-12-26T20:32:16.296Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_even_card_swap_r_three (P Q : Finset ℕ) (r : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hr : Nat.Prime r) (hrP : r ∈ P) (hrQ : r ∉ Q) (hmaxP : ∀ s ∈ P, s ≤ r) (hlt : ∀ q ∈ Q, q < r) (hQne : Q.Nonempty) (h2 : (2 : ℕ) ∉ Q) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) (hswap : (∑ p ∈ P, (p : ℚ)⁻¹ - 1 / (r : ℚ)) * (∑ q ∈ Q, (q : ℚ)⁻¹ + 1 / 2) = 1) : r = 3",
+      "statement_sha256": "823f50b47cd9f4d452bc73a7694ebbb8de7ffe487c32a3fce304f6afb8e4ecbd",
+      "plan_source_sha256": "fc20d2799b371abd180f7c7fd8f96debcc72d77ca8bf55ac84034f5ab635f6c5",
+      "canonical_source_sha256": "fc20d2799b371abd180f7c7fd8f96debcc72d77ca8bf55ac84034f5ab635f6c5",
+      "file_sha256": "54a2679bd0425da5ed83bc163528a537320a009fb8f4a8fcbfc0c00952ba95a9",
+      "source_tag": "fc20d2799b371abd"
+    },
+    {
+      "goal": "one_set_general_sym_sum_dvd",
+      "file": "proofs/current/verified/one_set_general_sym_sum_dvd-d666ec5b3a158dc7.lean",
+      "role": "current",
+      "declaration": "one_set_general_sym_sum_dvd",
+      "verified_at": "2026-12-26T15:58:33.187Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_general_sym_sum_dvd (P Q : Finset ℕ) (r : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hr : Nat.Prime r) (hrP : r ∈ P) (hrQ : r ∉ Q) (hmaxP : ∀ s ∈ P, s ≤ r) (hlt : ∀ s ∈ Q, s < r) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ x ∈ Q, (x : ℚ)⁻¹) = 1) : r ∣ ∑ q ∈ Q, ∏ x ∈ Q.erase q, x",
+      "statement_sha256": "e0bb72692759f2a4852f344a0fd46b8844eac6056c5d150a5eaf2de88340dafe",
+      "plan_source_sha256": "d666ec5b3a158dc72e5a3fcafcf08415ec94139c924f26e6fb64717462db8c18",
+      "canonical_source_sha256": "d666ec5b3a158dc72e5a3fcafcf08415ec94139c924f26e6fb64717462db8c18",
+      "file_sha256": "ef411a116b244aff363e7f6047b5189d6e29c700a195c2e3bfb08fda91cc6679",
+      "source_tag": "d666ec5b3a158dc7"
+    },
+    {
+      "goal": "one_set_general_sym_sum_dvd_v2",
+      "file": "proofs/current/verified/one_set_general_sym_sum_dvd_v2-4a52b67c167f28ec.lean",
+      "role": "current",
+      "declaration": "one_set_general_sym_sum_dvd_v2",
+      "verified_at": "2026-12-26T16:12:04.468Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_general_sym_sum_dvd_v2 (P Q : Finset ℕ) (r : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hr : Nat.Prime r) (hrP : r ∈ P) (hrQ : r ∉ Q) (hmaxP : ∀ s ∈ P, s ≤ r) (hlt : ∀ q ∈ Q, q < r) (hQne : Q.Nonempty) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) : r ∣ ∑ q ∈ Q, ∏ x ∈ Q.erase q, x",
+      "statement_sha256": "b913003e047cbf05ab8b9b933413d5852aa5886ba5c80f83b3b48ef7db6fea5b",
+      "plan_source_sha256": "4a52b67c167f28ec2e070920eef703a1a4bf48850ff174bc9b27edd849958ae4",
+      "canonical_source_sha256": "4a52b67c167f28ec2e070920eef703a1a4bf48850ff174bc9b27edd849958ae4",
+      "file_sha256": "6732a2ca7f40297ce6a2f1cb16219ee38823bc98ccd9b8f2ccd8ae11c0322254",
+      "source_tag": "4a52b67c167f28ec"
+    },
+    {
+      "goal": "one_set_max_dvd_N_Q",
+      "file": "proofs/current/verified/one_set_max_dvd_N_Q-be8c9a323be53dec.lean",
+      "role": "current",
+      "declaration": "one_set_max_dvd_N_Q",
+      "verified_at": "2026-12-26T15:33:59.130Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_max_dvd_N_Q (Q : Finset ℕ) (c d r : ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q) (hne : Q.Nonempty) (hr : Nat.Prime r) (hd : d ≠ 0) (hrd : ¬ r ∣ d) (hrc : r ∣ c) (hrep : (∑ q ∈ Q, (q : ℚ)⁻¹) = (c : ℚ) / d) : r ∣ ∑ q ∈ Q, ∏ q' ∈ Q.erase q, q'",
+      "statement_sha256": "5ba114315292e8410a10836ad772e0e5c94e90b3c35f6c454cf07368e10aa758",
+      "plan_source_sha256": "be8c9a323be53dec9f023628793c174a7284488440bc8a22584c28e8789ec99e",
+      "canonical_source_sha256": "be8c9a323be53dec9f023628793c174a7284488440bc8a22584c28e8789ec99e",
+      "file_sha256": "15831b9639c4e60f40d651914c409da5111649002e917efeada9138bfa4ad652",
+      "source_tag": "be8c9a323be53dec"
+    },
+    {
+      "goal": "one_set_numerator_divides_other",
+      "file": "proofs/current/verified/one_set_numerator_divides_other-6d33bea6b1826e73.lean",
+      "role": "current",
+      "declaration": "one_set_numerator_divides_other",
+      "verified_at": "2026-12-26T15:12:24.108Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_numerator_divides_other (a b c d r : ℕ) (hr : Nat.Prime r) (hb : b ≠ 0) (hd : d ≠ 0) (hab : Nat.Coprime a b) (hcd : Nat.Coprime c d) (hrb : r ∣ b) (hra : ¬ r ∣ a) (hrd : ¬ r ∣ d) (heq : a * c = b * d) : r ∣ c",
+      "statement_sha256": "d3217f93c91bcd5b04e05a8ba8ddf631f8dd469d9b0173b215f7eb28a0ee26e7",
+      "plan_source_sha256": "6d33bea6b1826e73883871c1ffbd291b0d0901ba30a10049089159a53ca92208",
+      "canonical_source_sha256": "6d33bea6b1826e73883871c1ffbd291b0d0901ba30a10049089159a53ca92208",
+      "file_sha256": "0b1910f7b233fb1f7e20b2d9d2ad63d8b623e7f6d3a7102c42c8ac62fde17128",
+      "source_tag": "6d33bea6b1826e73"
+    },
+    {
+      "goal": "one_set_numerator_divides_prod_Q",
+      "file": "proofs/current/verified/one_set_numerator_divides_prod_Q-99f2ad1e5c5264a0.lean",
+      "role": "current",
+      "declaration": "one_set_numerator_divides_prod_Q",
+      "verified_at": "2026-12-26T16:02:51.320Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_numerator_divides_prod_Q (P Q : Finset ℕ) (r a b : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hr : Nat.Prime r) (hrP : r ∈ P) (hmaxP : ∀ s ∈ P, s ≤ r) (hab : Nat.Coprime a b) (hrepP : (∑ p ∈ P, (p : ℚ)⁻¹) = (a : ℚ) / b) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ x ∈ Q, (x : ℚ)⁻¹) = 1) : a ∣ ∏ x ∈ Q, x",
+      "statement_sha256": "6442af2a852eefe819cd83173fb760f6ab27a364160eb22cc6851108d5f11a03",
+      "plan_source_sha256": "99f2ad1e5c5264a039b5c160366bddebeae698309ec4571f662ec4515cfcbef7",
+      "canonical_source_sha256": "99f2ad1e5c5264a039b5c160366bddebeae698309ec4571f662ec4515cfcbef7",
+      "file_sha256": "6b93cd3460d22dcd1b7fed98a44a09b7b17082108d2a0959f3f34853e99d0c53",
+      "source_tag": "99f2ad1e5c5264a0"
+    },
+    {
       "goal": "one_set_numerator_dvd_witness",
       "file": "proofs/current/verified/one_set_numerator_dvd_witness-51a1810fa00dcc7e.lean",
       "role": "current",
@@ -8960,6 +9660,286 @@
       "canonical_source_sha256": "51a1810fa00dcc7ea3960e32ae9dbfed537e5750de834c370266ea4257057f3a",
       "file_sha256": "815c460636fbd3acf9bb7d8e96c1a73c43764c4a29341a1bb0d474fe79fb93e5",
       "source_tag": "51a1810fa00dcc7e"
+    },
+    {
+      "goal": "one_set_numerator_eq_prod_Q",
+      "file": "proofs/current/verified/one_set_numerator_eq_prod_Q-bdac8b9c52909f72.lean",
+      "role": "current",
+      "declaration": "one_set_numerator_eq_prod_Q",
+      "verified_at": "2026-12-26T16:20:40.577Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_numerator_eq_prod_Q (P Q : Finset ℕ) (r a b : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hQne : Q.Nonempty) (hab : Nat.Coprime a b) (hrepP : (∑ p ∈ P, (p : ℚ)⁻¹) = (a : ℚ) / b) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ x ∈ Q, (x : ℚ)⁻¹) = 1) : a = ∏ x ∈ Q, x",
+      "statement_sha256": "65e0ea242bdce3edbfe6673df14624c8338377fc0137109c40713056a24e6a99",
+      "plan_source_sha256": "bdac8b9c52909f7274338c1f711e80585c6bace6cd545d0bb21bf724499061ed",
+      "canonical_source_sha256": "bdac8b9c52909f7274338c1f711e80585c6bace6cd545d0bb21bf724499061ed",
+      "file_sha256": "0faa634e91b0d5e1b6763b15c0afdea7fa8434272c361d9ea36a3b73262c9c81",
+      "source_tag": "bdac8b9c52909f72"
+    },
+    {
+      "goal": "one_set_numerator_eq_prod_div_gcd",
+      "file": "proofs/current/verified/one_set_numerator_eq_prod_div_gcd-e2e0f670eb9b6f0e.lean",
+      "role": "current",
+      "declaration": "one_set_numerator_eq_prod_div_gcd",
+      "verified_at": "2026-12-26T16:07:51.367Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_numerator_eq_prod_div_gcd (P Q : Finset ℕ) (r a b : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hQne : Q.Nonempty) (hab : Nat.Coprime a b) (hrepP : (∑ p ∈ P, (p : ℚ)⁻¹) = (a : ℚ) / b) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ x ∈ Q, (x : ℚ)⁻¹) = 1) : a * Nat.gcd (∑ q ∈ Q, ∏ x ∈ Q.erase q, x) (∏ x ∈ Q, x) = ∏ x ∈ Q, x",
+      "statement_sha256": "120c24f7f188d5f03faf9547e6dfb9a9d8ce1852fec48a33c50be29453d804ae",
+      "plan_source_sha256": "e2e0f670eb9b6f0ec2dd4a32bd19bc34feb6d06d9e0adb2ef360f127bf52ea63",
+      "canonical_source_sha256": "e2e0f670eb9b6f0ec2dd4a32bd19bc34feb6d06d9e0adb2ef360f127bf52ea63",
+      "file_sha256": "4a0b06dd8c6de5b9f8236daf31f52b29113355c6407252481a484b5b1e55b69c",
+      "source_tag": "e2e0f670eb9b6f0e"
+    },
+    {
+      "goal": "one_set_odd_sym_sum_parity",
+      "file": "proofs/current/verified/one_set_odd_sym_sum_parity-e67bf33c021b043a.lean",
+      "role": "current",
+      "declaration": "one_set_odd_sym_sum_parity",
+      "verified_at": "2026-12-26T20:11:40.891Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_odd_sym_sum_parity (Q : Finset ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q) (h2 : (2 : ℕ) ∉ Q) : (Odd (∑ q ∈ Q, ∏ x ∈ Q.erase q, x) ↔ Odd Q.card)",
+      "statement_sha256": "69d84d5de28400b144070aa33c385d2bb0b0471ff176b538416da7151bfe00f1",
+      "plan_source_sha256": "e67bf33c021b043afc12370542f0118912a45ac8e2b4e93ec39c8b8503786e52",
+      "canonical_source_sha256": "e67bf33c021b043afc12370542f0118912a45ac8e2b4e93ec39c8b8503786e52",
+      "file_sha256": "c2b60b3784d4ed3438602e5b018ede202e44352bf17b141b7f152723d1be390f",
+      "source_tag": "e67bf33c021b043a"
+    },
+    {
+      "goal": "one_set_other_not_singleton",
+      "file": "proofs/current/verified/one_set_other_not_singleton-c03a3e9706a4f95c.lean",
+      "role": "current",
+      "declaration": "one_set_other_not_singleton",
+      "verified_at": "2026-12-26T15:37:08.173Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_other_not_singleton (P Q : Finset ℕ) (r : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hr : Nat.Prime r) (hrP : r ∈ P) (hcard : Q.card = 1) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) : False",
+      "statement_sha256": "2b5f02c8476a38b86fbc759a2d01e3b197dfeff62028501032f56a55b2ca3547",
+      "plan_source_sha256": "c03a3e9706a4f95cdd89ef393f36e6b58df886d3adb2881ebeea3ae18b4f7d52",
+      "canonical_source_sha256": "c03a3e9706a4f95cdd89ef393f36e6b58df886d3adb2881ebeea3ae18b4f7d52",
+      "file_sha256": "d25b954287627d56fc28b2551cba78de3385e97ed84ed4c728f6ac7f2c8afea7",
+      "source_tag": "c03a3e9706a4f95c"
+    },
+    {
+      "goal": "one_set_padic_obstruction_special",
+      "file": "proofs/current/verified/one_set_padic_obstruction_special-7c3984fd8e4c4038.lean",
+      "role": "current",
+      "declaration": "one_set_padic_obstruction_special",
+      "verified_at": "2026-12-26T14:16:37.657Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_padic_obstruction_special (P Q : Finset ℕ) (r a b c d : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hr : Nat.Prime r) (hrP : r ∈ P) (hrQ : r ∉ Q) (hmax : ∀ s, (s ∈ P ∨ s ∈ Q) → s ≤ r) (hb : b ≠ 0) (hd : d ≠ 0) (hab : Nat.Coprime a b) (hcd : Nat.Coprime c d) (hrepP : (∑ p ∈ P, (p : ℚ)⁻¹) = (a : ℚ) / b) (hrepQ : (∑ q ∈ Q, (q : ℚ)⁻¹) = (c : ℚ) / d) (hrc : ¬ r ∣ c) : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) ≠ 1",
+      "statement_sha256": "99c45ad08d21a9447835abffc3ac09491a1d9c5d1a31a4a86b44bb83135c3054",
+      "plan_source_sha256": "7c3984fd8e4c40389235040dbeaa09decee2dc3ff01881aeb09602bce5ff118d",
+      "canonical_source_sha256": "7c3984fd8e4c40389235040dbeaa09decee2dc3ff01881aeb09602bce5ff118d",
+      "file_sha256": "7c3984fd8e4c40389235040dbeaa09decee2dc3ff01881aeb09602bce5ff118d",
+      "source_tag": "7c3984fd8e4c4038"
+    },
+    {
+      "goal": "one_set_qmax_coprime_cofactor",
+      "file": "proofs/current/verified/one_set_qmax_coprime_cofactor-c58edbdc7e29ba5b.lean",
+      "role": "current",
+      "declaration": "one_set_qmax_coprime_cofactor",
+      "verified_at": "2026-12-26T18:08:26.024Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_qmax_coprime_cofactor (Q : Finset ℕ) (qmax : ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q) (hqmax : qmax ∈ Q) : Nat.Coprime (qmax) (∏ x ∈ Q.erase qmax, x)",
+      "statement_sha256": "6eb8185d048df33bd25538c32efe032f932b9e00154c9a6e79e458b8fea79fd4",
+      "plan_source_sha256": "c58edbdc7e29ba5ba3cb0ce3c2f0962f9ae02d473fb87d02729c611778d52b1c",
+      "canonical_source_sha256": "c58edbdc7e29ba5ba3cb0ce3c2f0962f9ae02d473fb87d02729c611778d52b1c",
+      "file_sha256": "a2a7bc9372b615ac52155b9c831cfe83a036e9149926cd6bfb73dbb8f004e51a",
+      "source_tag": "c58edbdc7e29ba5b"
+    },
+    {
+      "goal": "one_set_r_dvd_sym_sum_three_primes",
+      "file": "proofs/current/verified/one_set_r_dvd_sym_sum_three_primes-87159df129574133.lean",
+      "role": "current",
+      "declaration": "one_set_r_dvd_sym_sum_three_primes",
+      "verified_at": "2026-12-26T15:52:11.689Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_r_dvd_sym_sum_three_primes (r q1 q2 q3 : ℕ) (hr : Nat.Prime r) (hq1 : Nat.Prime q1) (hq2 : Nat.Prime q2) (hq3 : Nat.Prime q3) (hne12 : q1 ≠ q2) (hne13 : q1 ≠ q3) (hne23 : q2 ≠ q3) (hlt1 : q1 < r) (hlt2 : q2 < r) (hlt3 : q3 < r) (hdvd : r ∣ q1 * q2 + q1 * q3 + q2 * q3) : r * r * r ≥ q1 * q2 + q1 * q3 + q2 * q3 ∧ r ∣ q1 * q2 + q1 * q3 + q2 * q3 ∧ q1 * q2 + q1 * q3 + q2 * q3 < 3 * r * r",
+      "statement_sha256": "230bd507b50dd2bfb547a4b4da556c5933d8afab144c7c3188c399326ea19dcb",
+      "plan_source_sha256": "87159df12957413320ba49c893fa779af3729abedca8015dc4ad94ff0e7ab834",
+      "canonical_source_sha256": "87159df12957413320ba49c893fa779af3729abedca8015dc4ad94ff0e7ab834",
+      "file_sha256": "0665a1186b5c7812c4ae0c90ba89bec48a2a3afc0cb9b96a112baec7e7b5d0ff",
+      "source_tag": "87159df129574133"
+    },
+    {
+      "goal": "one_set_r_killed_coprime_to_qmax",
+      "file": "proofs/current/verified/one_set_r_killed_coprime_to_qmax-9e0c34be2e259884.lean",
+      "role": "current",
+      "declaration": "one_set_r_killed_coprime_to_qmax",
+      "verified_at": "2026-12-26T18:14:43.511Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_r_killed_coprime_to_qmax (Q : Finset ℕ) (r k qmax : ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q) (hqmax : qmax ∈ Q) (hr : Nat.Prime r) (hrQ : r ∉ Q) (hdiv : ∑ q ∈ Q, ∏ x ∈ Q.erase q, x = r * k) : ¬ qmax ∣ r",
+      "statement_sha256": "1b69167a305cc9d28961f8b66fbf2e436d1e62f8a83520acb6429310dc80ade0",
+      "plan_source_sha256": "9e0c34be2e25988452c0c41598f578cf29d6808f90422d874d31e91eef852aca",
+      "canonical_source_sha256": "9e0c34be2e25988452c0c41598f578cf29d6808f90422d874d31e91eef852aca",
+      "file_sha256": "c48c5bde29a52838d41b7e497c26029bdbd3c2574b83b24c80da62b94ef3aeb0",
+      "source_tag": "9e0c34be2e259884"
+    },
+    {
+      "goal": "one_set_recip_sum_exchange",
+      "file": "proofs/current/verified/one_set_recip_sum_exchange-5df85abd3cda843c.lean",
+      "role": "current",
+      "declaration": "one_set_recip_sum_exchange",
+      "verified_at": "2026-12-26T16:23:06.339Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_recip_sum_exchange (Q : Finset ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q) : (∑ q ∈ Q, (q : ℚ)⁻¹) = ((∑ q ∈ Q, ∏ x ∈ Q.erase q, x : ℕ) : ℚ) / ((∏ x ∈ Q, x : ℕ) : ℚ)",
+      "statement_sha256": "06bfe9422a18971bc04a0e8a8c5fd3b43b0c73ff7efdb915fb26dea0ff87b26d",
+      "plan_source_sha256": "5df85abd3cda843cc3bb879d9134b428f32b45b6a7965486f2336e3338cfeac3",
+      "canonical_source_sha256": "5df85abd3cda843cc3bb879d9134b428f32b45b6a7965486f2336e3338cfeac3",
+      "file_sha256": "aac86b3d753e096beebb71d32b8aa2387fe54bd4220bb65396d63de15611d038",
+      "source_tag": "5df85abd3cda843c"
+    },
+    {
+      "goal": "one_set_reduced_denominator_valuable",
+      "file": "proofs/current/verified/one_set_reduced_denominator_valuable-721af7fe5eca6e3d.lean",
+      "role": "current",
+      "declaration": "one_set_reduced_denominator_valuable",
+      "verified_at": "2026-12-26T14:18:58.964Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_reduced_denominator_valuable (P Q : Finset ℕ) (r a b c d : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hrP : r ∈ P) (hrQ : r ∉ Q) (hmaxP : ∀ s ∈ P, s ≤ r) (hmaxQ : ∀ s ∈ Q, s ≤ r) (hb : b ≠ 0) (hd : d ≠ 0) (hab : Nat.Coprime a b) (hcd : Nat.Coprime c d) (hrepP : (∑ p ∈ P, (p : ℚ)⁻¹) = (a : ℚ) / b) (hrepQ : (∑ q ∈ Q, (q : ℚ)⁻¹) = (c : ℚ) / d) (hn : ¬ r ∣ c) : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) ≠ 1",
+      "statement_sha256": "e3bb5e723d6ca27365ec0fa704582ee2ad15b742346d57716cac7163f20102d7",
+      "plan_source_sha256": "721af7fe5eca6e3ddd9e8b119ee53d723acf9ec789b97b9a99b593ab07248544",
+      "canonical_source_sha256": "721af7fe5eca6e3ddd9e8b119ee53d723acf9ec789b97b9a99b593ab07248544",
+      "file_sha256": "721af7fe5eca6e3ddd9e8b119ee53d723acf9ec789b97b9a99b593ab07248544",
+      "source_tag": "721af7fe5eca6e3d"
+    },
+    {
+      "goal": "one_set_swap_ne_one_of_not_square",
+      "file": "proofs/current/verified/one_set_swap_ne_one_of_not_square-935b31601628853a.lean",
+      "role": "current",
+      "declaration": "one_set_swap_ne_one_of_not_square",
+      "verified_at": "2026-12-26T20:02:05.052Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_swap_ne_one_of_not_square (P Q : Finset ℕ) (r : ℕ) (hQ0 : 0 < ∑ q ∈ Q, (q : ℚ)⁻¹) (hr : (0 : ℚ) < (r : ℚ)) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) (hns : ∀ m : ℕ, 1 + 8 * r ≠ m ^ 2) : (∑ p ∈ P, (p : ℚ)⁻¹ - 1 / (r : ℚ)) * (∑ q ∈ Q, (q : ℚ)⁻¹ + 1 / 2) ≠ 1",
+      "statement_sha256": "6de459d6f643316164cbff225869a7f8f050dcbf7bc6cbb5f1a02c6e52d7fe9a",
+      "plan_source_sha256": "935b31601628853a7597c6cd0ee51fe210ff127ceed9f78650050ff54d03ed9a",
+      "canonical_source_sha256": "935b31601628853a7597c6cd0ee51fe210ff127ceed9f78650050ff54d03ed9a",
+      "file_sha256": "ba9e2f7a8d6958f4cc07c61aceab25e0d6659bd7cbb6a8e163e0d17787748e4e",
+      "source_tag": "935b31601628853a"
+    },
+    {
+      "goal": "one_set_sym_sum_divisor_residue",
+      "file": "proofs/current/verified/one_set_sym_sum_divisor_residue-c5d3c32647782d41.lean",
+      "role": "current",
+      "declaration": "one_set_sym_sum_divisor_residue",
+      "verified_at": "2026-12-26T17:02:04.638Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_sym_sum_divisor_residue (Q : Finset ℕ) (r k qmax : ℕ) (hqmax : qmax ∈ Q) (hdiv : ∑ q ∈ Q, ∏ x ∈ Q.erase q, x = r * k) : (r * k) % qmax = (∏ x ∈ Q.erase qmax, x) % qmax",
+      "statement_sha256": "46811a6d2d4469b2be351f8fcf8cad44c389c5642a17331437404bebd927caf9",
+      "plan_source_sha256": "c5d3c32647782d4143a041f999dc530fd78ab0224de908ea85621af8fac001e8",
+      "canonical_source_sha256": "c5d3c32647782d4143a041f999dc530fd78ab0224de908ea85621af8fac001e8",
+      "file_sha256": "67371ff63ec7db5870192966b073d393b25938d7d3101f8d91a4527ca4ad1c69",
+      "source_tag": "c5d3c32647782d41"
+    },
+    {
+      "goal": "one_set_sym_sum_mod_max_prime",
+      "file": "proofs/current/verified/one_set_sym_sum_mod_max_prime-4180922abcb26c48.lean",
+      "role": "current",
+      "declaration": "one_set_sym_sum_mod_max_prime",
+      "verified_at": "2026-12-26T16:58:26.154Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_sym_sum_mod_max_prime (Q : Finset ℕ) (qmax : ℕ) (hqmax : qmax ∈ Q) : (∑ q ∈ Q, ∏ x ∈ Q.erase q, x) ≡ (∏ x ∈ Q.erase qmax, x) [MOD qmax]",
+      "statement_sha256": "88f605acd04a5e0c5ab49c71a2e0edf9b52b7105971ea37a3c8f9f13c8c3b549",
+      "plan_source_sha256": "4180922abcb26c4830ada3bcda842b678d0bd61052aa4b950a9318df5e9dd563",
+      "canonical_source_sha256": "4180922abcb26c4830ada3bcda842b678d0bd61052aa4b950a9318df5e9dd563",
+      "file_sha256": "d98287b7e6a89437cbd27bbb635b15efcc2191138793e127a01cb703c883acc7",
+      "source_tag": "4180922abcb26c48"
+    },
+    {
+      "goal": "one_set_three_prime_other_sum_dvd",
+      "file": "proofs/current/verified/one_set_three_prime_other_sum_dvd-a34b7a5b42388b88.lean",
+      "role": "current",
+      "declaration": "one_set_three_prime_other_sum_dvd",
+      "verified_at": "2026-12-26T15:47:36.275Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_three_prime_other_sum_dvd (P Q : Finset ℕ) (r q1 q2 q3 : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hr : Nat.Prime r) (hrP : r ∈ P) (hmaxP : ∀ s ∈ P, s ≤ r) (hq1 : Nat.Prime q1) (hq2 : Nat.Prime q2) (hq3 : Nat.Prime q3) (hne12 : q1 ≠ q2) (hne13 : q1 ≠ q3) (hne23 : q2 ≠ q3) (hQeq : Q = {q1, q2, q3}) (hlt : ∀ s ∈ Q, s < r) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ x ∈ Q, (x : ℚ)⁻¹) = 1) : r ∣ q1 * q2 + q1 * q3 + q2 * q3",
+      "statement_sha256": "6cd6221f98211214144b7641ff1acc1d7be3bcbd70c85d338f1d682f9a75e9d1",
+      "plan_source_sha256": "a34b7a5b42388b884269314ca2c104ba585ce6434970d0c67134003905afebdc",
+      "canonical_source_sha256": "a34b7a5b42388b884269314ca2c104ba585ce6434970d0c67134003905afebdc",
+      "file_sha256": "fb80c6513886d0777cc33c9356a9462859d89357bf79a4110fa8591f84bfbcbd",
+      "source_tag": "a34b7a5b42388b88"
+    },
+    {
+      "goal": "one_set_two_prime_other_has_two",
+      "file": "proofs/current/verified/one_set_two_prime_other_has_two-c4b3453ff641e3ac.lean",
+      "role": "current",
+      "declaration": "one_set_two_prime_other_has_two",
+      "verified_at": "2026-12-26T15:43:41.540Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_two_prime_other_has_two (P Q : Finset ℕ) (r q1 q2 : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hr : Nat.Prime r) (hrP : r ∈ P) (hmaxP : ∀ s ∈ P, s ≤ r) (hq1 : Nat.Prime q1) (hq2 : Nat.Prime q2) (hne12 : q1 ≠ q2) (hQeq : Q = {q1, q2}) (hlt : ∀ s ∈ Q, s < r) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ x ∈ Q, (x : ℚ)⁻¹) = 1) : (2 : ℕ) ∈ Q",
+      "statement_sha256": "c865cd9553991ac8589c567bb1feb80ae7dbd2f84e1b7b3ae3f37657d16126db",
+      "plan_source_sha256": "c4b3453ff641e3acf0d6fde7cbe399ceca2590d4b26fe2ad226b08ed3fd6a6a4",
+      "canonical_source_sha256": "c4b3453ff641e3acf0d6fde7cbe399ceca2590d4b26fe2ad226b08ed3fd6a6a4",
+      "file_sha256": "97eb4b07f7fc9e610f11c47ac9c751aaf5fbdfdfb865ee69bca0a615069c0dda",
+      "source_tag": "c4b3453ff641e3ac"
+    },
+    {
+      "goal": "one_set_two_prime_other_sum",
+      "file": "proofs/current/verified/one_set_two_prime_other_sum-fddbfb7e474e018e.lean",
+      "role": "current",
+      "declaration": "one_set_two_prime_other_sum",
+      "verified_at": "2026-12-26T15:41:12.186Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_two_prime_other_sum (P Q : Finset ℕ) (r q1 q2 : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hr : Nat.Prime r) (hrP : r ∈ P) (hmaxP : ∀ s ∈ P, s ≤ r) (hq1 : Nat.Prime q1) (hq2 : Nat.Prime q2) (hne12 : q1 ≠ q2) (hQeq : Q = {q1, q2}) (hlt : ∀ s ∈ Q, s < r) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ x ∈ Q, (x : ℚ)⁻¹) = 1) : r = q1 + q2",
+      "statement_sha256": "26e0f8a5d0a62800377332231b2539db0a2f26d84ccfa9dfe9f55b0d8368e48f",
+      "plan_source_sha256": "fddbfb7e474e018e18c9ba14fd43c16c76b59c35db180c6739d0dfee7bd1bc5b",
+      "canonical_source_sha256": "fddbfb7e474e018e18c9ba14fd43c16c76b59c35db180c6739d0dfee7bd1bc5b",
+      "file_sha256": "dcb1233528cb1a4f403a2fcfce89d0d22d262718481d9480e835575683bf26a6",
+      "source_tag": "fddbfb7e474e018e"
+    },
+    {
+      "goal": "one_set_two_set_recip_sum_lt_two",
+      "file": "proofs/current/verified/one_set_two_set_recip_sum_lt_two-3a96f0ba61f193c7.lean",
+      "role": "current",
+      "declaration": "one_set_two_set_recip_sum_lt_two",
+      "verified_at": "2026-12-26T16:04:40.576Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_two_set_recip_sum_lt_two (P Q : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) : (∑ p ∈ P, (p : ℚ)⁻¹) < 2 ∨ (∑ q ∈ Q, (q : ℚ)⁻¹) < 2",
+      "statement_sha256": "5de38e4a7b0be08346b3c49cdd631a5ef68a86977e9b2766af3da0421647897f",
+      "plan_source_sha256": "3a96f0ba61f193c70f7fb7ab2870148a2b1944785b7b73c02a06621d639ad5e9",
+      "canonical_source_sha256": "3a96f0ba61f193c70f7fb7ab2870148a2b1944785b7b73c02a06621d639ad5e9",
+      "file_sha256": "d19ab687307f0eb632dd4587b63cf004ea14bc1dc47a85b1ea0faeea19651d55",
+      "source_tag": "3a96f0ba61f193c7"
+    },
+    {
+      "goal": "one_set_valuation_match",
+      "file": "proofs/current/verified/one_set_valuation_match-21d41811cd1a4c00.lean",
+      "role": "current",
+      "declaration": "one_set_valuation_match",
+      "verified_at": "2026-12-26T15:31:45.496Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_valuation_match (a b c d r : ℕ) (hr : Nat.Prime r) (hra : ¬ r ∣ a) (hrd : ¬ r ∣ d) (heq : a * c = b * d) (k : ℕ) : r ^ k ∣ b ↔ r ^ k ∣ c",
+      "statement_sha256": "3455ca69824de91bda2bb85bbd69fe2370dc098e9232e993cc6d5250f9901bff",
+      "plan_source_sha256": "21d41811cd1a4c0090b03258847bd2a0106aa70399999141be9f18245211f4ad",
+      "canonical_source_sha256": "21d41811cd1a4c0090b03258847bd2a0106aa70399999141be9f18245211f4ad",
+      "file_sha256": "5dfaed87c913216169a6fdf73ee9d00e4409bdc0d118516ef04ffce2bd8bc51f",
+      "source_tag": "21d41811cd1a4c00"
+    },
+    {
+      "goal": "one_set_window_collapse",
+      "file": "proofs/current/verified/one_set_window_collapse-e747178ae9512ad3.lean",
+      "role": "current",
+      "declaration": "one_set_window_collapse",
+      "verified_at": "2026-12-26T16:37:17.525Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_window_collapse (P Q : Finset ℕ) (r a b : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hr : Nat.Prime r) (hrP : r ∈ P) (hrQ : r ∉ Q) (hQne : Q.Nonempty) (hmax : ∀ s, (s ∈ P ∨ s ∈ Q) → s ≤ r) (hQlt : ∀ q ∈ Q, q < r) (hr1 : 1 ≤ r) (hrepP : (∑ p ∈ P, (p : ℚ)⁻¹) = (a : ℚ) / b) (hab : Nat.Coprime a b) (hb0 : b ≠ 0) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) : ∃ qmin : ℕ, qmin ∈ Q ∧ (∀ q ∈ Q, qmin ≤ q) ∧ r * qmin ≤ Q.card * ∏ x ∈ Q, x",
+      "statement_sha256": "054c665d67b9d4ae287d447e25edeb4757bf1448385097872990c149f9473777",
+      "plan_source_sha256": "e747178ae9512ad34578c6c213ace4fa31d41665b7b2dc56d36a0bb0d7c35227",
+      "canonical_source_sha256": "e747178ae9512ad34578c6c213ace4fa31d41665b7b2dc56d36a0bb0d7c35227",
+      "file_sha256": "a46348fc1f98338b3b80666f2a640b57df05650df822d0b38c090cf723a1b5aa",
+      "source_tag": "e747178ae9512ad3"
+    },
+    {
+      "goal": "one_set_window_parity",
+      "file": "proofs/current/verified/one_set_window_parity-58d41953d41996ca.lean",
+      "role": "current",
+      "declaration": "one_set_window_parity",
+      "verified_at": "2026-12-26T20:19:51.793Z",
+      "goal_status": "verified",
+      "statement": "theorem one_set_window_parity (P Q : Finset ℕ) (r : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hr : Nat.Prime r) (hrP : r ∈ P) (hrQ : r ∉ Q) (hmaxP : ∀ s ∈ P, s ≤ r) (hlt : ∀ q ∈ Q, q < r) (hQne : Q.Nonempty) (h2 : (2 : ℕ) ∉ Q) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) : r ∣ (∑ q ∈ Q, ∏ x ∈ Q.erase q, x) ∧ (Odd (∑ q ∈ Q, ∏ x ∈ Q.erase q, x) ↔ Odd Q.card) ∧ r * 2 ≤ (Q.card : ℕ) * ∏ x ∈ Q, x",
+      "statement_sha256": "3cffa37469b1d73cae10e59abd8c25be26d909bf36bd8f8e7d456f309e9edcff",
+      "plan_source_sha256": "58d41953d41996caf86f4fa6d7f8a5261edb49f5f05f48736261718d18d053f6",
+      "canonical_source_sha256": "58d41953d41996caf86f4fa6d7f8a5261edb49f5f05f48736261718d18d053f6",
+      "file_sha256": "62c42fc1fa2079e72d0524f8258f17c2f64fd26e84b2428343279029063662f6",
+      "source_tag": "58d41953d41996ca"
     },
     {
       "goal": "orientation_dichotomy_of_cycle",
@@ -9354,6 +10334,34 @@
       "source_tag": "4f503ed63828212e"
     },
     {
+      "goal": "rat_product_one_nat",
+      "file": "proofs/current/verified/rat_product_one_nat-8d9eba89c1688e63.lean",
+      "role": "current",
+      "declaration": "rat_product_one_nat",
+      "verified_at": "2026-12-26T15:15:43.631Z",
+      "goal_status": "verified",
+      "statement": "theorem rat_product_one_nat (a b c d : ℕ) (hb : b ≠ 0) (hd : d ≠ 0) (h : (a : ℚ) / b * ((c : ℚ) / d) = 1) : a * c = b * d",
+      "statement_sha256": "d742f6506d7d3e17f52fc894282597d12f0d546cddd1275abf5351e5654d538f",
+      "plan_source_sha256": "8d9eba89c1688e63f780e631dc46d3b2c30e7b679cdf4a1976d74e3d20086ca6",
+      "canonical_source_sha256": "8d9eba89c1688e63f780e631dc46d3b2c30e7b679cdf4a1976d74e3d20086ca6",
+      "file_sha256": "984d5092381e1e478bb436dfe9a028b1b968cadb7e17c4de36c0d64a5498b184",
+      "source_tag": "8d9eba89c1688e63"
+    },
+    {
+      "goal": "rat_sum_shrink_step",
+      "file": "proofs/current/verified/rat_sum_shrink_step-d42f31890ba4e333.lean",
+      "role": "current",
+      "declaration": "rat_sum_shrink_step",
+      "verified_at": "2026-12-26T13:57:50.612Z",
+      "goal_status": "verified",
+      "statement": "theorem rat_sum_shrink_step (A : Finset ℕ) (hA : ∀ p ∈ A, Nat.Prime p) (p : ℕ) (hp : Nat.Prime p) (hpA : p ∈ A) : ∃ a b : ℕ, b ≠ 0 ∧ Nat.Coprime a b ∧ (∑ q ∈ A.erase p, (q : ℚ)⁻¹) = (a : ℚ) / b ∧ b ≤ ∏ q ∈ A, q - 1",
+      "statement_sha256": "178acf1547845ffd7765857409e5cd5d9b0f600a5304d56c802a691b3e7d968a",
+      "plan_source_sha256": "d42f31890ba4e3338bf91e39b6ef914879f041a8711c4141858396d32eb754b4",
+      "canonical_source_sha256": "d42f31890ba4e3338bf91e39b6ef914879f041a8711c4141858396d32eb754b4",
+      "file_sha256": "d42f31890ba4e3338bf91e39b6ef914879f041a8711c4141858396d32eb754b4",
+      "source_tag": "d42f31890ba4e333"
+    },
+    {
       "goal": "ratio_bound_composite_successor_210",
       "file": "proofs/current/verified/ratio_bound_composite_successor_210-df26bc5ec94b2557.lean",
       "role": "current",
@@ -9564,6 +10572,20 @@
       "source_tag": "82be7e495932d198"
     },
     {
+      "goal": "reduced_denom_dvd_prod",
+      "file": "proofs/current/verified/reduced_denom_dvd_prod-237587d399111d64.lean",
+      "role": "current",
+      "declaration": "reduced_denom_dvd_prod",
+      "verified_at": "2026-12-26T15:28:20.967Z",
+      "goal_status": "verified",
+      "statement": "theorem reduced_denom_dvd_prod (Q : Finset ℕ) (c d : ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q) (hd : d ≠ 0) (hcd : Nat.Coprime c d) (hrep : (∑ q ∈ Q, (q : ℚ)⁻¹) = (c : ℚ) / d) : d ∣ ∏ q ∈ Q, q",
+      "statement_sha256": "087eed7f121982379066435dda1ac38f6547f4fdc094d6e6253ddf15de34794b",
+      "plan_source_sha256": "237587d399111d64f10793b4be15488705cb3a4bb55ff8ffdf0eee6b15e855e1",
+      "canonical_source_sha256": "237587d399111d64f10793b4be15488705cb3a4bb55ff8ffdf0eee6b15e855e1",
+      "file_sha256": "db9f098fe95a15fd9ad15e285d469d72b670d5263f16b78e2ff6c28b14ed67b5",
+      "source_tag": "237587d399111d64"
+    },
+    {
       "goal": "second_prime_cofactor_size_235p",
       "file": "proofs/current/verified/second_prime_cofactor_size_235p-8c82387d777588b6.lean",
       "role": "current",
@@ -9646,6 +10668,20 @@
       "canonical_source_sha256": "c4a1f110df7d922ca6d1622f899f8befc16045104d212259992b56c227455ec6",
       "file_sha256": "266ecbc710f0963f165214861acdd227eae399c643a6319829f8d0f79ad878ae",
       "source_tag": "c4a1f110df7d922c"
+    },
+    {
+      "goal": "simp_cert_16166707d72053e947b50fb5",
+      "file": "proofs/current/verified/simp_cert_16166707d72053e947b50fb5-b9944d17ba26775e.lean",
+      "role": "current",
+      "declaration": "simp_cert_16166707d72053e947b50fb5",
+      "verified_at": "2026-12-26T21:17:51.356Z",
+      "goal_status": "verified",
+      "statement": "theorem simp_cert_16166707d72053e947b50fb5 : ((∀ (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M), (∑ p ∈ (M * N).primeFactors, ((p : ℚ))⁻¹) = ((M : ℚ) ^ 2 + (N : ℚ) ^ 2) / ((M : ℚ) * (N : ℚ))) ∧ (∀ (M : ℕ) (hM : 2 ≤ M) (hsq : Squarefree M), (∑ p ∈ M.primeFactors, M / p) ≠ M)) → (∀ (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M), (2 : ℚ) < ∑ p ∈ (M * N).primeFactors, (p : ℚ)⁻¹)",
+      "statement_sha256": "45d7b540afa0763bc3353d15bf26c1d8d4bd5efcf3f0d0e44e79342c8bbaab91",
+      "plan_source_sha256": "b9944d17ba26775e2b57f471bed27fd8e4e344acbb96fc3e51ee11c964c91a94",
+      "canonical_source_sha256": "b9944d17ba26775e2b57f471bed27fd8e4e344acbb96fc3e51ee11c964c91a94",
+      "file_sha256": "268ad0f1c492941fc1e35ecf152f25c942a43f02d4ec688abf5845b0b63a18d2",
+      "source_tag": "b9944d17ba26775e"
     },
     {
       "goal": "simp_cert_245ff868a9502957063ab9dd",
@@ -9842,6 +10878,20 @@
       "canonical_source_sha256": "69518305bf0ae93b26c36a3bc6650f7d871305fcac47e47acf329a317b4d154d",
       "file_sha256": "1c8cd3ab24e55a84158351a24d2b88a16b3b8a6a76ceb9303df66fbc1dcebe9f",
       "source_tag": "69518305bf0ae93b"
+    },
+    {
+      "goal": "simp_cert_d8d2a5ecbc1405e5a58d2c3f",
+      "file": "proofs/current/verified/simp_cert_d8d2a5ecbc1405e5a58d2c3f-e71a0b1b2540b35a.lean",
+      "role": "current",
+      "declaration": "simp_cert_d8d2a5ecbc1405e5a58d2c3f",
+      "verified_at": "2026-12-26T21:11:41.687Z",
+      "goal_status": "verified",
+      "statement": "theorem simp_cert_d8d2a5ecbc1405e5a58d2c3f : ((∀ (a b : ℕ) (h : Nat.Coprime a b) (ha : 2 ≤ a) (hb : 2 ≤ b) (hsa : Squarefree a) (hsb : Squarefree b), (∑ p ∈ (a * b).primeFactors, (a * b) / p) = a * (∑ q ∈ b.primeFactors, b / q) + b * (∑ p ∈ a.primeFactors, a / p))) → (∀ (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M), (∑ p ∈ (M * N).primeFactors, (M * N) / p) = M ^ 2 + N ^ 2)",
+      "statement_sha256": "128a63222195fc344d8791f4f4ee9a51f09dd0903c37aeb678989bd3f6896569",
+      "plan_source_sha256": "e71a0b1b2540b35a35af0d6ba3f33b56f2a1efc682126744d13f4c148675ce72",
+      "canonical_source_sha256": "e71a0b1b2540b35a35af0d6ba3f33b56f2a1efc682126744d13f4c148675ce72",
+      "file_sha256": "4ed694e72f2687196aab4b10d10c7ec22ac1f17b6d553933029a44aa557daf34",
+      "source_tag": "e71a0b1b2540b35a"
     },
     {
       "goal": "simp_discovery_07273a6758bcbe3a1a939276",
@@ -10320,6 +11370,62 @@
       "source_tag": "5b3be31a7593c215"
     },
     {
+      "goal": "swap_product_identity",
+      "file": "proofs/current/verified/swap_product_identity-7637ddfc3623a9b3.lean",
+      "role": "current",
+      "declaration": "swap_product_identity",
+      "verified_at": "2026-12-26T16:44:05.157Z",
+      "goal_status": "verified",
+      "statement": "theorem swap_product_identity (a b : ℚ) (r : ℕ) (hr : 0 < r) (hprod : a * b = 1) : (a - 1 / (r : ℚ)) * (b + 1 / 2) = 1 + (a - 1 / (r : ℚ)) / 2 - b / (r : ℚ)",
+      "statement_sha256": "55117595102a2cde8fc880f8a6f449a1ecba11b4b9cd34e4ca8c256e1292ef57",
+      "plan_source_sha256": "7637ddfc3623a9b398a76d2fddae3442735543dc075b9fbbf907b4e601a3bc5a",
+      "canonical_source_sha256": "7637ddfc3623a9b398a76d2fddae3442735543dc075b9fbbf907b4e601a3bc5a",
+      "file_sha256": "f9c2ef0f196383a1465b4172e37dfc17abe4b6b40a08d41524a820eae587090e",
+      "source_tag": "7637ddfc3623a9b3"
+    },
+    {
+      "goal": "sym_sum_mul_least_le",
+      "file": "proofs/current/verified/sym_sum_mul_least_le-9cf44d4af495f224.lean",
+      "role": "current",
+      "declaration": "sym_sum_mul_least_le",
+      "verified_at": "2026-12-26T16:31:48.554Z",
+      "goal_status": "verified",
+      "statement": "theorem sym_sum_mul_least_le (Q : Finset ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q) (qmin : ℕ) (hqmin : ∀ q ∈ Q, qmin ≤ q) : (∑ q ∈ Q, ∏ x ∈ Q.erase q, x) * qmin ≤ Q.card * ∏ x ∈ Q, x",
+      "statement_sha256": "1ddc72bba27c9f2ffc9c02a4febcf64652a56005f63c317654ae7936ef92b952",
+      "plan_source_sha256": "9cf44d4af495f2248384f7d2880d0f5a06eeea1a33af80f0be2de83154917274",
+      "canonical_source_sha256": "9cf44d4af495f2248384f7d2880d0f5a06eeea1a33af80f0be2de83154917274",
+      "file_sha256": "8ca927eaabb5ff9a439f46244b5c0db2a336ad057939a875a5dce1ec1de85aca",
+      "source_tag": "9cf44d4af495f224"
+    },
+    {
+      "goal": "sym_sum_two_mul_le_card_mul_prod",
+      "file": "proofs/current/verified/sym_sum_two_mul_le_card_mul_prod-176e58e8b294a688.lean",
+      "role": "current",
+      "declaration": "sym_sum_two_mul_le_card_mul_prod",
+      "verified_at": "2026-12-26T16:27:10.551Z",
+      "goal_status": "verified",
+      "statement": "theorem sym_sum_two_mul_le_card_mul_prod (Q : Finset ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q) : 2 * (∑ q ∈ Q, ∏ x ∈ Q.erase q, x) ≤ Q.card * ∏ x ∈ Q, x",
+      "statement_sha256": "4484ab95aa5da341b639b16064283774f765929b3e6fb5845c0392bd6042525a",
+      "plan_source_sha256": "176e58e8b294a688c49f94d8c4cb6ed9f032fa1a566152aee34eb1c66e2946fd",
+      "canonical_source_sha256": "176e58e8b294a688c49f94d8c4cb6ed9f032fa1a566152aee34eb1c66e2946fd",
+      "file_sha256": "8305c8dc2dc1cdc4d370ab11d4ca0e3d131d037bf28ce637803ada5ae0703d5a",
+      "source_tag": "176e58e8b294a688"
+    },
+    {
+      "goal": "sym_sum_window_with_divisor",
+      "file": "proofs/current/verified/sym_sum_window_with_divisor-f3bb7179de5776e4.lean",
+      "role": "current",
+      "declaration": "sym_sum_window_with_divisor",
+      "verified_at": "2026-12-26T16:33:47.554Z",
+      "goal_status": "verified",
+      "statement": "theorem sym_sum_window_with_divisor (Q : Finset ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q) (hne : Q.Nonempty) (qmin r : ℕ) (hqmin : ∀ q ∈ Q, qmin ≤ q) (hr : 1 ≤ r) (hdiv : r ∣ ∑ q ∈ Q, ∏ x ∈ Q.erase q, x) : r * qmin ≤ Q.card * ∏ x ∈ Q, x",
+      "statement_sha256": "9b62027d2643ab6153b7e6eee7d33b0589570b21b5aed9c65016c630000e8c3c",
+      "plan_source_sha256": "f3bb7179de5776e4ba51158211ec74dcf3000a048fac8aca3a03463b254fa90a",
+      "canonical_source_sha256": "f3bb7179de5776e4ba51158211ec74dcf3000a048fac8aca3a03463b254fa90a",
+      "file_sha256": "6b883cdb1777f2ed3a7cd71260a018550d9ad4f3a6990bc75d2ad9d5ee1975bf",
+      "source_tag": "f3bb7179de5776e4"
+    },
+    {
       "goal": "thirty_family_card_sixteen_and_floor",
       "file": "proofs/current/verified/thirty_family_card_sixteen_and_floor-108e75e332eb0478.lean",
       "role": "current",
@@ -10332,6 +11438,34 @@
       "canonical_source_sha256": "108e75e332eb0478c1a407b4dd1d14010c2094f1e45f005ce8aaeddd90c41325",
       "file_sha256": "fb69a616e468dec2c71f498ea3ccd849166d1b8f921990582981de9d3d9cdcbf",
       "source_tag": "108e75e332eb0478"
+    },
+    {
+      "goal": "three_prime_card_three_partner_card_ge_four",
+      "file": "proofs/current/verified/three_prime_card_three_partner_card_ge_four-74127d4a4f76a063.lean",
+      "role": "current",
+      "declaration": "three_prime_card_three_partner_card_ge_four",
+      "verified_at": "2026-12-26T14:51:30.592Z",
+      "goal_status": "verified",
+      "statement": "theorem three_prime_card_three_partner_card_ge_four (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hcardN : N.primeFactors.card = 3) (hN30 : N ≠ 30) : 4 ≤ M.primeFactors.card",
+      "statement_sha256": "ebee0a6f841ebadf7fbea67b95b3d2d7399e2d0f3ce836505278a812f48b6cf8",
+      "plan_source_sha256": "74127d4a4f76a0631342034ad958b0a8f5d213ac05f5f1ab643b4402a3f9fb77",
+      "canonical_source_sha256": "74127d4a4f76a0631342034ad958b0a8f5d213ac05f5f1ab643b4402a3f9fb77",
+      "file_sha256": "18ab7b9d4f85a04355181360d63559411169ff881b17edcf1534a75080d71d85",
+      "source_tag": "74127d4a4f76a063"
+    },
+    {
+      "goal": "three_prime_card_three_partner_card_ge_four",
+      "file": "proofs/current/verified/three_prime_card_three_partner_card_ge_four-fd3f5a0126f0bffe.lean",
+      "role": "historical",
+      "declaration": "three_prime_card_three_partner_card_ge_four",
+      "verified_at": "2026-12-26T14:51:30.592Z",
+      "goal_status": "verified",
+      "statement": "theorem three_prime_card_three_partner_card_ge_four (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hcardN : N.primeFactors.card = 3) (hN30 : N ≠ 30) : 4 ≤ M.primeFactors.card",
+      "statement_sha256": "ebee0a6f841ebadf7fbea67b95b3d2d7399e2d0f3ce836505278a812f48b6cf8",
+      "plan_source_sha256": "74127d4a4f76a0631342034ad958b0a8f5d213ac05f5f1ab643b4402a3f9fb77",
+      "canonical_source_sha256": "fd3f5a0126f0bffeb9b7b86f977540b99b9a36846619215236392c3c825a3496",
+      "file_sha256": "1058060bc8c336e1da13fb62b071a92a4ac6a6df1b092fa77158bcaf5eb62138",
+      "source_tag": "fd3f5a0126f0bffe"
     },
     {
       "goal": "three_prime_cycle_value",
@@ -10432,6 +11566,20 @@
       "source_tag": "5a8c76e3ff9789ab"
     },
     {
+      "goal": "three_prime_partner_defect_bound",
+      "file": "proofs/current/verified/three_prime_partner_defect_bound-9f0105d9f1d8c440.lean",
+      "role": "current",
+      "declaration": "three_prime_partner_defect_bound",
+      "verified_at": "2026-12-26T14:58:15.428Z",
+      "goal_status": "verified",
+      "statement": "theorem three_prime_partner_defect_bound (M N q1 q2 q3 r : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hq1 : Nat.Prime q1) (hq2 : Nat.Prime q2) (hq3 : Nat.Prime q3) (hne12 : q1 ≠ q2) (hne13 : q1 ≠ q3) (hne23 : q2 ≠ q3) (h12 : q1 < q2) (h23 : q2 < q3) (hNfac : N = q1 * q2 * q3) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hN30 : N ≠ 30) (hr : r ∈ M.primeFactors) (hrmin : ∀ p ∈ M.primeFactors, r ≤ p) : 4 ≤ M.primeFactors.card ∧ r ^ 4 ≤ M",
+      "statement_sha256": "538b7be39f46ec637ecaaa6d3f66f4beadae6eef7cf0747c206fe38ca07a4170",
+      "plan_source_sha256": "9f0105d9f1d8c4403423ad4dcb6babb8819241e24d42b72a9defc9a88480b156",
+      "canonical_source_sha256": "9f0105d9f1d8c4403423ad4dcb6babb8819241e24d42b72a9defc9a88480b156",
+      "file_sha256": "0c891c0ac80a7171005e3fa90926c857525af1c766b44898a2dc6fa04228478e",
+      "source_tag": "9f0105d9f1d8c440"
+    },
+    {
       "goal": "three_prime_q1_dvd_Nq1_iff",
       "file": "proofs/current/verified/three_prime_q1_dvd_Nq1_iff-0241ffb0e9880299.lean",
       "role": "current",
@@ -10514,6 +11662,20 @@
       "canonical_source_sha256": "b18d304adc15e6c22b30ef3c3da838b23ea6841e5f03b6858e8fa58354686037",
       "file_sha256": "b24bf745106ffa78466b52db42124ab2ec1afb7100721391fffb149ca7b466cb",
       "source_tag": "b18d304adc15e6c2"
+    },
+    {
+      "goal": "three_prime_side_defect_window",
+      "file": "proofs/current/verified/three_prime_side_defect_window-44c13d411ad7047f.lean",
+      "role": "current",
+      "declaration": "three_prime_side_defect_window",
+      "verified_at": "2026-12-26T15:09:36.504Z",
+      "goal_status": "verified",
+      "statement": "theorem three_prime_side_defect_window (M N q1 q2 q3 r : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hq1 : Nat.Prime q1) (hq2 : Nat.Prime q2) (hq3 : Nat.Prime q3) (h12 : q1 < q2) (h23 : q2 < q3) (hNfac : N = q1 * q2 * q3) (hN30 : N ≠ 30) (hr : r ∈ M.primeFactors) (hrmin : ∀ p ∈ M.primeFactors, r ≤ p) : M < N ∧ 4 ≤ M.primeFactors.card ∧ r ^ 4 ≤ M ∧ r * N ≤ M.primeFactors.card * M",
+      "statement_sha256": "c441f45b0b3c48b2c501d45ce055e44530d0816e2759065d34ea02aee3b4cc68",
+      "plan_source_sha256": "44c13d411ad7047fd9915edac63c1840d5ef1aa5c3a93e42cc48988d61945448",
+      "canonical_source_sha256": "44c13d411ad7047fd9915edac63c1840d5ef1aa5c3a93e42cc48988d61945448",
+      "file_sha256": "78cf55d43c9282f374ba1c7465e5f08eb0dcd32209bb38fa1ce180f4bd89d68c",
+      "source_tag": "44c13d411ad7047f"
     },
     {
       "goal": "three_prime_side_deriv_eq_prod",
@@ -10654,6 +11816,48 @@
       "canonical_source_sha256": "c1b6e9eeef099ad2a0370bde38441d8551fca3b42c720354977ffa6b6d62484f",
       "file_sha256": "45185334fbf309a8d3490b80463de79d38ce6718c8452f1309a7d72a6e286a25",
       "source_tag": "c1b6e9eeef099ad2"
+    },
+    {
+      "goal": "three_prime_side_partner_lt",
+      "file": "proofs/current/verified/three_prime_side_partner_lt-ebd1bf6d9badfa2b.lean",
+      "role": "current",
+      "declaration": "three_prime_side_partner_lt",
+      "verified_at": "2026-12-26T14:47:46.533Z",
+      "goal_status": "verified",
+      "statement": "theorem three_prime_side_partner_lt (M N q1 q2 q3 : ℕ) (hq1 : Nat.Prime q1) (hq2 : Nat.Prime q2) (hq3 : Nat.Prime q3) (h12 : q1 < q2) (h23 : q2 < q3) (hNfac : N = q1 * q2 * q3) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hN30 : N ≠ 30) : M < N",
+      "statement_sha256": "a0b63bd65c06f15b4d39a9f8d3c6822332527cacc8f4b7054c446de0e1f9564b",
+      "plan_source_sha256": "ebd1bf6d9badfa2bc698a739650e20a5a555ff03a56b1a177b1c597626d68d16",
+      "canonical_source_sha256": "ebd1bf6d9badfa2bc698a739650e20a5a555ff03a56b1a177b1c597626d68d16",
+      "file_sha256": "f7d94157ae9fbb225915fd95a0578e8be7200afa14efa1b440948290a233ed45",
+      "source_tag": "ebd1bf6d9badfa2b"
+    },
+    {
+      "goal": "three_prime_side_partner_squarefree",
+      "file": "proofs/current/verified/three_prime_side_partner_squarefree-a2c81929a8cde872.lean",
+      "role": "current",
+      "declaration": "three_prime_side_partner_squarefree",
+      "verified_at": "2026-12-26T14:38:53.387Z",
+      "goal_status": "verified",
+      "statement": "theorem three_prime_side_partner_squarefree (M N q1 q2 q3 : ℕ) (hq1 : Nat.Prime q1) (hq2 : Nat.Prime q2) (hq3 : Nat.Prime q3) (hne12 : q1 ≠ q2) (hne13 : q1 ≠ q3) (hne23 : q2 ≠ q3) (hNfac : N = q1 * q2 * q3) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) : Squarefree M",
+      "statement_sha256": "607c4fb893deac5db099bd321938263a1ca8dee685c7b88d5d37fcb0918ad93f",
+      "plan_source_sha256": "a2c81929a8cde8727c2f83a36ae6981a2d3bf3bb3da5251b21384cfb6c9dc5a1",
+      "canonical_source_sha256": "a2c81929a8cde8727c2f83a36ae6981a2d3bf3bb3da5251b21384cfb6c9dc5a1",
+      "file_sha256": "a2c81929a8cde8727c2f83a36ae6981a2d3bf3bb3da5251b21384cfb6c9dc5a1",
+      "source_tag": "a2c81929a8cde872"
+    },
+    {
+      "goal": "three_prime_side_size_contradiction_core",
+      "file": "proofs/current/verified/three_prime_side_size_contradiction_core-5045ad58b096a923.lean",
+      "role": "current",
+      "declaration": "three_prime_side_size_contradiction_core",
+      "verified_at": "2026-12-26T15:06:46.692Z",
+      "goal_status": "verified",
+      "statement": "theorem three_prime_side_size_contradiction_core (M N q1 q2 q3 : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N) (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) (hNM : (∑ q ∈ N.primeFactors, N / q) = M) (hq1 : Nat.Prime q1) (hq2 : Nat.Prime q2) (hq3 : Nat.Prime q3) (hne12 : q1 ≠ q2) (hne13 : q1 ≠ q3) (hne23 : q2 ≠ q3) (hNfac : N = q1 * q2 * q3) (hN30 : N ≠ 30) : M < N",
+      "statement_sha256": "687289d8cad67b0c4be11ccf6a225e45200a92a7eaac27100157ae9ab2f23ffc",
+      "plan_source_sha256": "5045ad58b096a9234949a66fd80d357e388bbb387830374866b6a0fa3616e2de",
+      "canonical_source_sha256": "5045ad58b096a9234949a66fd80d357e388bbb387830374866b6a0fa3616e2de",
+      "file_sha256": "a16222f0ccae91b4649eedf0fcdc22aac713ef25349bccfaf2c5e775c8546310",
+      "source_tag": "5045ad58b096a923"
     },
     {
       "goal": "three_prime_side_two_case",
@@ -11188,6 +12392,20 @@
       "source_tag": "c268e206bebefeba"
     },
     {
+      "goal": "two_prime_cofactor_product_dvd",
+      "file": "proofs/current/verified/two_prime_cofactor_product_dvd-a1b2975f0eeff381.lean",
+      "role": "current",
+      "declaration": "two_prime_cofactor_product_dvd",
+      "verified_at": "2026-12-26T20:50:18.307Z",
+      "goal_status": "verified",
+      "statement": "theorem two_prime_cofactor_product_dvd (M N r s : ℕ) (hMsq : Squarefree M) (hMN : N = ∑ p ∈ M.primeFactors, M / p) (hr : r ∈ M.primeFactors) (hs : s ∈ M.primeFactors) (hle_r : M / r ≤ N) (hle_s : M / s ≤ N) (hcop : Nat.Coprime r s) : r * s ∣ (N - M / r) * (N - M / s)",
+      "statement_sha256": "a883ad6450f974de9bd619b127e0d1650abb5dffccda75a6c390d4bac0fa4d56",
+      "plan_source_sha256": "a1b2975f0eeff3818e3db4d19ee193c85273d9cc6e9dfe67747c3654f8cfe594",
+      "canonical_source_sha256": "a1b2975f0eeff3818e3db4d19ee193c85273d9cc6e9dfe67747c3654f8cfe594",
+      "file_sha256": "95fe8123a16dd522f9991c958e1be22787407bfee4cd788b28b90345b7325905",
+      "source_tag": "a1b2975f0eeff381"
+    },
+    {
       "goal": "two_prime_recip_le_one",
       "file": "proofs/current/verified/two_prime_recip_le_one-a4d2cfa611db0e80.lean",
       "role": "current",
@@ -11200,6 +12418,20 @@
       "canonical_source_sha256": "a4d2cfa611db0e80270a5e48825be5cfbd1a7a84e70476ac75e17b805468361b",
       "file_sha256": "67dd6add2c8b638a47a0adf6a47e68420d60187808301da69084a9a95a2a6302",
       "source_tag": "a4d2cfa611db0e80"
+    },
+    {
+      "goal": "two_prime_window_floors_satisfiable",
+      "file": "proofs/current/verified/two_prime_window_floors_satisfiable-f608fc6291b7fd4a.lean",
+      "role": "current",
+      "declaration": "two_prime_window_floors_satisfiable",
+      "verified_at": "2026-12-26T19:22:04.041Z",
+      "goal_status": "verified",
+      "statement": "theorem two_prime_window_floors_satisfiable : ∃ p r s : ℕ, 7 ≤ r ∧ r < s ∧ r ^ 15 ≤ 30 * p ∧ r * s ^ 14 + s ≤ 30 * p ∧ 1072030018374 ≤ p ∧ 7 ^ 16 ≤ 31 * p + 30",
+      "statement_sha256": "11be6c12bf4baf1b77c3a25ed9b104eea0a5640dae4ddc04c372f80983972822",
+      "plan_source_sha256": "f608fc6291b7fd4a2c2c5fa34ef80d227b316c020e083969087468dae6cc2bfa",
+      "canonical_source_sha256": "f608fc6291b7fd4a2c2c5fa34ef80d227b316c020e083969087468dae6cc2bfa",
+      "file_sha256": "5cc1ae756f62d66eea14a254f8d00d97c49f90063a2c613a6b56819c615a96db",
+      "source_tag": "f608fc6291b7fd4a"
     },
     {
       "goal": "two_sided_least_prime_envelope",
@@ -11454,6 +12686,20 @@
       "source_tag": "8b9c75a83adb8c7c"
     },
     {
+      "goal": "union_max_both_sides_obstruction",
+      "file": "proofs/current/verified/union_max_both_sides_obstruction-ad7e014c4c889209.lean",
+      "role": "current",
+      "declaration": "union_max_both_sides_obstruction",
+      "verified_at": "2026-12-26T15:18:33.353Z",
+      "goal_status": "verified",
+      "statement": "theorem union_max_both_sides_obstruction (P Q : Finset ℕ) (r a b c d : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hrP : r ∈ P) (hrQ : r ∈ Q) (hb : b ≠ 0) (hd : d ≠ 0) (hab : Nat.Coprime a b) (hcd : Nat.Coprime c d) (hrepP : (∑ p ∈ P, (p : ℚ)⁻¹) = (a : ℚ) / b) (hrepQ : (∑ q ∈ Q, (q : ℚ)⁻¹) = (c : ℚ) / d) : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) ≠ 1",
+      "statement_sha256": "0356db27dc6aefe86d8b995194d9d679ac964926dd6b18d0d1a3c7100ef6569c",
+      "plan_source_sha256": "ad7e014c4c889209c33968e09fd5ab3a75885142ac129f4006bd50afd6699156",
+      "canonical_source_sha256": "ad7e014c4c889209c33968e09fd5ab3a75885142ac129f4006bd50afd6699156",
+      "file_sha256": "774ba9982b98f9572f7816198bda9eb2f9a529b8a4142f8e272b1261f37451a1",
+      "source_tag": "ad7e014c4c889209"
+    },
+    {
       "goal": "weighted_cofactor_sum_identity_proof",
       "file": "proofs/current/verified/weighted_cofactor_sum_identity_proof-d1f2b2afeda10770.lean",
       "role": "current",
@@ -11566,6 +12812,20 @@
       "source_tag": "78f4abd8a2df6693"
     },
     {
+      "goal": "witness_has_recip_excess",
+      "file": "proofs/current/verified/witness_has_recip_excess-8f746137f21322fe.lean",
+      "role": "current",
+      "declaration": "witness_has_recip_excess",
+      "verified_at": "2026-12-26T16:47:00.853Z",
+      "goal_status": "verified",
+      "statement": "theorem witness_has_recip_excess (P Q : Finset ℕ) (hP0 : 0 < ∑ p ∈ P, (p : ℚ)⁻¹) (hQ0 : 0 < ∑ q ∈ Q, (q : ℚ)⁻¹) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) : 1 ≤ ∑ p ∈ P, (p : ℚ)⁻¹ ∨ 1 ≤ ∑ q ∈ Q, (q : ℚ)⁻¹",
+      "statement_sha256": "5792292c280557ddf9a5b1d8c1f6a29be4506bb73105e589425437018bc91c0f",
+      "plan_source_sha256": "8f746137f21322fe914aa083c37286fc11b670cbd215c141325eb3a07ac1f471",
+      "canonical_source_sha256": "8f746137f21322fe914aa083c37286fc11b670cbd215c141325eb3a07ac1f471",
+      "file_sha256": "19289e09a5063fb30e7661bb52da3d0c42829e6670b3921f77b02cf9ef4019e8",
+      "source_tag": "8f746137f21322fe"
+    },
+    {
       "goal": "witness_max_not_in_both",
       "file": "proofs/current/verified/witness_max_not_in_both-f8ce00a8d063fa55.lean",
       "role": "current",
@@ -11578,6 +12838,118 @@
       "canonical_source_sha256": "f8ce00a8d063fa55acb8741b409d61557bae43f8562fee3af41d709f52196667",
       "file_sha256": "f8ce00a8d063fa55acb8741b409d61557bae43f8562fee3af41d709f52196667",
       "source_tag": "f8ce00a8d063fa55"
+    },
+    {
+      "goal": "witness_max_one_set_divides_other_numerator",
+      "file": "proofs/current/verified/witness_max_one_set_divides_other_numerator-01b1f6898bf6c5a9.lean",
+      "role": "current",
+      "declaration": "witness_max_one_set_divides_other_numerator",
+      "verified_at": "2026-12-26T14:13:37.883Z",
+      "goal_status": "verified",
+      "statement": "theorem witness_max_one_set_divides_other_numerator (P Q : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) (r : ℕ) (hrQ : r ∈ Q) (hrP : r ∉ P) (hmaxQ : ∀ q ∈ Q, q ≤ r) : ∃ a b c d : ℕ, b ≠ 0 ∧ d ≠ 0 ∧ Nat.Coprime a b ∧ Nat.Coprime c d ∧ (∑ p ∈ P, (p : ℚ)⁻¹) = (a : ℚ) / b ∧ (∑ q ∈ Q, (q : ℚ)⁻¹) = (c : ℚ) / d ∧ r ∣ d ∧ ¬ r ∣ c ∧ r ∣ a",
+      "statement_sha256": "498c7f9a98c97f85ce4b6cd954d0443ff858ad8b64b48929be2dac760aef6edd",
+      "plan_source_sha256": "01b1f6898bf6c5a9b2d765bdf4b46778b1a1e46b43210c06deeaa3793ae7c88b",
+      "canonical_source_sha256": "01b1f6898bf6c5a9b2d765bdf4b46778b1a1e46b43210c06deeaa3793ae7c88b",
+      "file_sha256": "01b1f6898bf6c5a9b2d765bdf4b46778b1a1e46b43210c06deeaa3793ae7c88b",
+      "source_tag": "01b1f6898bf6c5a9"
+    },
+    {
+      "goal": "witness_recip_bound_two",
+      "file": "proofs/current/verified/witness_recip_bound_two-7af6c2204021daab.lean",
+      "role": "current",
+      "declaration": "witness_recip_bound_two",
+      "verified_at": "2026-12-26T16:41:45.605Z",
+      "goal_status": "verified",
+      "statement": "theorem witness_recip_bound_two (P Q : Finset ℕ) (hQ : ∀ q ∈ Q, Nat.Prime q) (h2Q : 2 ∈ Q) (hPpos : 0 < ∑ p ∈ P, (p : ℚ)⁻¹) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) : (∑ p ∈ P, (p : ℚ)⁻¹) ≤ 2",
+      "statement_sha256": "adf87d0043579024d7051f91bf648ba55e53d7bc73543d57b2539fae16f42ca7",
+      "plan_source_sha256": "7af6c2204021daabc790abb571567f9e5481e646503bbe870da0301bab6b3efd",
+      "canonical_source_sha256": "7af6c2204021daabc790abb571567f9e5481e646503bbe870da0301bab6b3efd",
+      "file_sha256": "87378b3ccfcf35ab0c91dcba79843f35928fbbc410b71af997b5be3176e7b382",
+      "source_tag": "7af6c2204021daab"
+    },
+    {
+      "goal": "witness_recip_dichotomy",
+      "file": "proofs/current/verified/witness_recip_dichotomy-c7f8c6292c3836db.lean",
+      "role": "current",
+      "declaration": "witness_recip_dichotomy",
+      "verified_at": "2026-12-26T16:55:19.160Z",
+      "goal_status": "verified",
+      "statement": "theorem witness_recip_dichotomy (P Q : Finset ℕ) (hP0 : 0 < ∑ p ∈ P, (p : ℚ)⁻¹) (hQ0 : 0 < ∑ q ∈ Q, (q : ℚ)⁻¹) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) : (1 ≤ ∑ p ∈ P, (p : ℚ)⁻¹ ∧ ∑ q ∈ Q, (q : ℚ)⁻¹ ≤ 1) ∨ (1 ≤ ∑ q ∈ Q, (q : ℚ)⁻¹ ∧ ∑ p ∈ P, (p : ℚ)⁻¹ ≤ 1)",
+      "statement_sha256": "015cbd673602174752e8cdfeb3695c0857bf41cc68cb610b74473e9cad14e43e",
+      "plan_source_sha256": "c7f8c6292c3836dbd3e42397457c127191bc7cdb2903910257f94810d19523c8",
+      "canonical_source_sha256": "c7f8c6292c3836dbd3e42397457c127191bc7cdb2903910257f94810d19523c8",
+      "file_sha256": "79bd48fb56b7b73f502d9a4856870fabedd8341c75dd6564773076d056abc510",
+      "source_tag": "c7f8c6292c3836db"
+    },
+    {
+      "goal": "witness_search_reciprocal_ratio_bound",
+      "file": "proofs/current/verified/witness_search_reciprocal_ratio_bound-e4dd4da210fba0d1.lean",
+      "role": "current",
+      "declaration": "witness_search_reciprocal_ratio_bound",
+      "verified_at": "2026-12-26T14:01:40.989Z",
+      "goal_status": "verified",
+      "statement": "theorem witness_search_reciprocal_ratio_bound (P Q : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) : ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ Nat.Coprime a b ∧ (∑ p ∈ P, (p : ℚ)⁻¹) = (a : ℚ) / b ∧ b ∣ ∏ p ∈ P, p ∧ (∑ q ∈ Q, (q : ℚ)⁻¹) = (b : ℚ) / a",
+      "statement_sha256": "bfb43bacf9194313656204d0190bd89e7a9e088fdbca6adabd8afcac6abd0baa",
+      "plan_source_sha256": "e4dd4da210fba0d199d6111fe79a50675a9cb072b100a84dbcad772825ecf8c4",
+      "canonical_source_sha256": "e4dd4da210fba0d199d6111fe79a50675a9cb072b100a84dbcad772825ecf8c4",
+      "file_sha256": "e4dd4da210fba0d199d6111fe79a50675a9cb072b100a84dbcad772825ecf8c4",
+      "source_tag": "e4dd4da210fba0d1"
+    },
+    {
+      "goal": "witness_swap_disc_square",
+      "file": "proofs/current/verified/witness_swap_disc_square-d8ecb19a77592073.lean",
+      "role": "current",
+      "declaration": "witness_swap_disc_square",
+      "verified_at": "2026-12-26T17:06:32.559Z",
+      "goal_status": "verified",
+      "statement": "theorem witness_swap_disc_square (P Q : Finset ℕ) (r : ℕ) (hQ0 : 0 < ∑ q ∈ Q, (q : ℚ)⁻¹) (hr : (0 : ℚ) < (r : ℚ)) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) (hswap : (∑ p ∈ P, (p : ℚ)⁻¹ - 1 / (r : ℚ)) * (∑ q ∈ Q, (q : ℚ)⁻¹ + 1 / 2) = 1) : ∃ m : ℕ, 1 + 8 * r = m ^ 2",
+      "statement_sha256": "8ebaba274f221dbfbf0551816070850ca0fc7187a6e6ae14509a3f494694decb",
+      "plan_source_sha256": "d8ecb19a7759207331bb16ad957132ec68774371a72857ba290ba480505a0f77",
+      "canonical_source_sha256": "d8ecb19a7759207331bb16ad957132ec68774371a72857ba290ba480505a0f77",
+      "file_sha256": "dc2be7df91d38bb2fac5fa7145723203fe1f5d8febcc45220c4d70edd01e93b9",
+      "source_tag": "d8ecb19a77592073"
+    },
+    {
+      "goal": "witness_swap_product_lt_one",
+      "file": "proofs/current/verified/witness_swap_product_lt_one-b5571c3966d0ae96.lean",
+      "role": "current",
+      "declaration": "witness_swap_product_lt_one",
+      "verified_at": "2026-12-26T16:52:44.551Z",
+      "goal_status": "verified",
+      "statement": "theorem witness_swap_product_lt_one (P Q : Finset ℕ) (r : ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ0 : 0 < ∑ q ∈ Q, (q : ℚ)⁻¹) (hrP : r ∈ P) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) : (∑ p ∈ P, (p : ℚ)⁻¹ - 1 / (r : ℚ)) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1 - (∑ q ∈ Q, (q : ℚ)⁻¹) / (r : ℚ) ∧ (∑ p ∈ P, (p : ℚ)⁻¹ - 1 / (r : ℚ)) * (∑ q ∈ Q, (q : ℚ)⁻¹) ≠ 1",
+      "statement_sha256": "7a3c9487de4866284da195000b75a4326c6143cfcb5393b8a347d1820cfd8fcf",
+      "plan_source_sha256": "b5571c3966d0ae965a4c3aa3c9de3ac9a83ae084a6c894add5dbf041cd0e4d80",
+      "canonical_source_sha256": "b5571c3966d0ae965a4c3aa3c9de3ac9a83ae084a6c894add5dbf041cd0e4d80",
+      "file_sha256": "fcbf7b384f7103a87a4bd9b6319c294296acad315d93a2c8c35d868d5cfe9a8e",
+      "source_tag": "b5571c3966d0ae96"
+    },
+    {
+      "goal": "witness_swap_quadratic",
+      "file": "proofs/current/verified/witness_swap_quadratic-ae6085a94fafec80.lean",
+      "role": "current",
+      "declaration": "witness_swap_quadratic",
+      "verified_at": "2026-12-26T17:04:33.808Z",
+      "goal_status": "verified",
+      "statement": "theorem witness_swap_quadratic (P Q : Finset ℕ) (r : ℕ) (hQ0 : 0 < ∑ q ∈ Q, (q : ℚ)⁻¹) (hr : (0 : ℚ) < (r : ℚ)) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) (hswap : (∑ p ∈ P, (p : ℚ)⁻¹ - 1 / (r : ℚ)) * (∑ q ∈ Q, (q : ℚ)⁻¹ + 1 / 2) = 1) : (r : ℚ) * (∑ p ∈ P, (p : ℚ)⁻¹) ^ 2 - (∑ p ∈ P, (p : ℚ)⁻¹) - 2 = 0",
+      "statement_sha256": "48833abb564d9d0bd88230ba18c3e74736d0e291517465fd87c155913af35c0f",
+      "plan_source_sha256": "ae6085a94fafec8088386c1b4f7d07dde2593b65f5c57d5f605f7d9c1246099c",
+      "canonical_source_sha256": "ae6085a94fafec8088386c1b4f7d07dde2593b65f5c57d5f605f7d9c1246099c",
+      "file_sha256": "c1df22a785e68caf4ec4d39a46756cbb4b3b7ed21cc7429e6f721f177ca64ac4",
+      "source_tag": "ae6085a94fafec80"
+    },
+    {
+      "goal": "witness_swap_r_eq_three",
+      "file": "proofs/current/verified/witness_swap_r_eq_three-efdf63c908480ba5.lean",
+      "role": "current",
+      "declaration": "witness_swap_r_eq_three",
+      "verified_at": "2026-12-26T17:15:45.433Z",
+      "goal_status": "verified",
+      "statement": "theorem witness_swap_r_eq_three (P Q : Finset ℕ) (r : ℕ) (hr : Nat.Prime r) (hQ0 : 0 < ∑ q ∈ Q, (q : ℚ)⁻¹) (hrpos : (0 : ℚ) < (r : ℚ)) (hprod : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) (hswap : (∑ p ∈ P, (p : ℚ)⁻¹ - 1 / (r : ℚ)) * (∑ q ∈ Q, (q : ℚ)⁻¹ + 1 / 2) = 1) : r = 3",
+      "statement_sha256": "cbb22341366068c163eebd527dc32befec3f4165e6565b5ad8f59e09fdd1f0b1",
+      "plan_source_sha256": "efdf63c908480ba5674eeef1fbba80f769d2b3f3ba233961c7e39b88458de91c",
+      "canonical_source_sha256": "efdf63c908480ba5674eeef1fbba80f769d2b3f3ba233961c7e39b88458de91c",
+      "file_sha256": "044d5efe4f27477dbcf5acd65b59c2053faa43cc7f3c1bd9d6d2648ae412af05",
+      "source_tag": "efdf63c908480ba5"
     }
   ]
 }
