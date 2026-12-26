@@ -66,11 +66,13 @@ LICENSE                       MIT license
 
 ### What is included
 
+<!-- REPOSITORY_INCLUSION_START -->
 - All 31 retained run archives with a `plan.json` and `frontier.json`, including abandoned and parallel runs.
 - All 14 curated seed plans.
-- Exact verified Lean sources from the current run snapshot: 825 `.lean` files in `proofs/current/verified/`. They correspond to 824 verified goals; one goal (`cycle_side_congruence_first_order`) has two retained files, one current and one historical. `proofs/current/manifest.json` records the mapping and SHA-256 values.
-- Ten module source files from the active proof workspace.
+- Exact verified Lean sources from the current run snapshot: 826 `.lean` files in `proofs/current/verified/`. They correspond to 825 verified goals; one goal (`cycle_side_congruence_first_order`) has an additional historical file retained for provenance. `proofs/current/manifest.json` records the mapping and SHA-256 values.
+- 10 module source files from the active proof workspace.
 - Machine-readable lineage metadata with timestamps, seed sources, loaded-by relationships and goal counts.
+<!-- REPOSITORY_INCLUSION_END -->
 
 ### What is not included
 
@@ -204,7 +206,7 @@ Times are AEDT (UTC+11). “Verified” counts include restored seed lemmas and 
 | Seed | Dec 26 16:16 | `curated-14` | from `20261226-4` | 864 / 747 |
 | Run | Dec 26 16:18–17:07 | `…-20261226-5` | loaded `curated-14` | 867 / 749 (not seeded forward) |
 | Run | Dec 26 17:14–17:15 | `…-20261226-6` | loaded `curated-14` | stopped mid-restore, 40 verified |
-| Run | Dec 26 17:18–now | `…-20261226-7` | loaded `curated-14` | 960 goals / 815 verified at 23:14; snapshot at 23:43: 970 / 824 |
+| Run | Dec 26 17:18–now | `…-20261226-7` | loaded `curated-14` | 988 goals / 825 verified (snapshot 20261226T133450Z, 27 December 2026 at 00:34 AEDT) |
 
 ### Parallel / abandoned branches
 
