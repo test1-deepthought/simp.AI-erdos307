@@ -289,9 +289,12 @@ try {
   for (const file of walkFiles(sourceVerifiedDir).filter((p) => p.endsWith(".lean")).sort()) {
     writeFileSync(join(verifiedDir, basename(file)), sanitize(readFileSync(file, "utf8")), "utf8");
   }
+  const moduleFiles = [];
   if (existsSync(sourceModulesDir)) {
     for (const file of walkFiles(sourceModulesDir).filter((p) => p.endsWith(".lean")).sort()) {
-      writeFileSync(join(modulesDir, basename(file)), sanitize(readFileSync(file, "utf8")), "utf8");
+      const name = basename(file);
+      moduleFiles.push(name);
+      writeFileSync(join(modulesDir, name), sanitize(readFileSync(file, "utf8")), "utf8");
     }
   }
   const planPath = join(currentRun.dir, "plan.json");
@@ -391,6 +394,29 @@ try {
   readme = replaceBlock(readme, "<!-- SOURCE_MAPPING_START -->", "<!-- SOURCE_MAPPING_END -->", mappingText);
   const note = `> The lineage table below records the state at 23:14 AEDT (960 goals / 815 verified), before the current published snapshot. The machine-readable snapshot files and Lean source dump were captured at ${snapshot.extracted_local}: ${snapshot.goals} goals / ${snapshot.verified} verified${newVerified === null ? "" : `, ${newVerified} new verified goals versus \`${loadedSeed}\``}.`;
   readme = replaceBlock(readme, "<!-- SNAPSHOT_COUNTS_START -->", "<!-- SNAPSHOT_COUNTS_END -->", `| Field | Value |\n|---|---:|\n| Goals recorded | ${snapshot.goals} |\n| Verified goals | ${snapshot.verified} |\n| Pending goals | ${snapshot.pending} |\n| Verified Lean source files | ${snapshot.verified_source_files} (${snapshot.current_sources} current + ${snapshot.historical_sources} historical) |\n| Certified relations | ${snapshot.relations} |\n| Module declarations | ${snapshot.module_declarations} |\n| Target approved | ${snapshot.target_approved ? "yes" : "no"} |\n| Target verified | ${snapshot.target_verified ? "yes" : "no"} |\n| Target refuted | ${snapshot.target_refuted ? "yes" : "no"} |\n| Run state | snapshot at extraction time |\n\n${note}`);
+  const inclusionText = [
+    `- All ${runRecords.length} retained run archives with a \`plan.json\` and \`frontier.json\`, including abandoned and parallel runs.`,
+    `- All ${seedRecords.length} curated seed plans.`,
+    `- Exact verified Lean sources from the current run snapshot: ${snapshot.verified_source_files} \`.lean\` files in \`proofs/current/verified/\`. They correspond to ${snapshot.verified} verified goals${duplicateGoals.length ? `; ${duplicateGoals.length} goal(s) have an additional historical file retained for provenance` : ""}. \`proofs/current/manifest.json\` records the mapping and SHA-256 values.`,
+    `- ${moduleFiles.length} module source file(s) from the active proof workspace.`,
+    "- Machine-readable lineage metadata with timestamps, seed sources, loaded-by relationships and goal counts.",
+  ].join("\n");
+  if (readme.includes("<!-- REPOSITORY_INCLUSION_START -->") && readme.includes("<!-- REPOSITORY_INCLUSION_END -->")) {
+    readme = replaceBlock(readme, "<!-- REPOSITORY_INCLUSION_START -->", "<!-- REPOSITORY_INCLUSION_END -->", inclusionText);
+  } else {
+    const before = "### What is included\n\n";
+    const after = "\n### What is not included";
+    const start = readme.indexOf(before);
+    const end = readme.indexOf(after, start);
+    if (start < 0 || end < 0) throw new Error("README is missing the 'What is included' section");
+    readme = `${readme.slice(0, start)}${before}<!-- REPOSITORY_INCLUSION_START -->\n${inclusionText}\n<!-- REPOSITORY_INCLUSION_END -->${readme.slice(end)}`;
+  }
+  const runSuffix = currentRun.id.replace(/^erdos-307-(?:[a-f0-9]{12}-)?/u, "");
+  const escapedSuffix = runSuffix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const latestRow = new RegExp(`^\\| Run \\| ([^|]+?) \\| \x60…-${escapedSuffix}\x60 \\| ([^|]+?) \\| [^|]+ \\|$`, "mu");
+  if (latestRow.test(readme)) {
+    readme = readme.replace(latestRow, (_line, time, seed) => `| Run | ${time} | \x60…-${runSuffix}\x60 | ${seed} | ${snapshot.goals} goals / ${snapshot.verified} verified (snapshot ${snapshot.snapshot_id}, ${snapshot.extracted_local}) |`);
+  }
   writeFileSync(readmePath, readme, "utf8");
 
   // 7. Safety scan: no local home path or obvious secret material in tracked files.
