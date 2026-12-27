@@ -7,7 +7,7 @@ This repository is a public snapshot of a long-running autonomous mathematical i
 <!-- SNAPSHOT_METADATA_START -->
 **Status: unresolved.** The approved formal target has not been proved or refuted in the published snapshot. The verified goal count includes intermediate lemmas, reduced obligations, restored seed knowledge and formally refuted conjectures. It is **not** a measure of proximity to a solution.
 
-The snapshot was extracted on **27 December 2026 at 10:19 AEDT** from run `erdos-307-f269124552b3-20261227-1`.
+The snapshot was extracted on **27 December 2026 at 16:38 AEDT** from run `erdos-307-f269124552b3-20261227-2`.
 <!-- SNAPSHOT_METADATA_END -->
 
 ## Frozen target
@@ -29,18 +29,18 @@ At the published snapshot:
 <!-- SNAPSHOT_COUNTS_START -->
 | Field | Value |
 |---|---:|
-| Goals recorded | 1062 |
-| Verified goals | 927 |
-| Pending goals | 135 |
-| Verified Lean source files | 927 (927 current + 0 historical) |
-| Certified relations | 10 |
+| Goals recorded | 1083 |
+| Verified goals | 942 |
+| Pending goals | 141 |
+| Verified Lean source files | 942 (942 current + 0 historical) |
+| Certified relations | 12 |
 | Module declarations | 30 |
 | Target approved | yes |
 | Target verified | no |
 | Target refuted | no |
 | Run state | snapshot at extraction time |
 
-> The lineage table below records the state at 23:14 AEDT (960 goals / 815 verified), before the current published snapshot. The machine-readable snapshot files and Lean source dump were captured at 27 December 2026 at 10:19 AEDT: 1062 goals / 927 verified, 6 new verified goals versus `curated-15`.
+> The lineage table below records the state at 23:14 AEDT (960 goals / 815 verified), before the current published snapshot. The machine-readable snapshot files and Lean source dump were captured at 27 December 2026 at 16:38 AEDT: 1083 goals / 942 verified, 15 new verified goals versus `curated-16`.
 <!-- SNAPSHOT_COUNTS_END -->
 
 ## What this repository contains
@@ -67,9 +67,9 @@ LICENSE                       MIT license
 ### What is included
 
 <!-- REPOSITORY_INCLUSION_START -->
-- All 32 retained run archives with a `plan.json` and `frontier.json`, including abandoned and parallel runs.
+- All 33 retained run archives with a `plan.json` and `frontier.json`, including abandoned and parallel runs.
 - All 16 curated seed plans.
-- Exact verified Lean sources from the current run snapshot: 927 `.lean` files in `proofs/current/verified/`. They correspond to 927 verified goals. `proofs/current/manifest.json` records the mapping and SHA-256 values.
+- Exact verified Lean sources from the current run snapshot: 942 `.lean` files in `proofs/current/verified/`. They correspond to 942 verified goals. `proofs/current/manifest.json` records the mapping and SHA-256 values.
 - 10 module source file(s) from the active proof workspace.
 - Machine-readable lineage metadata with timestamps, seed sources, loaded-by relationships and goal counts.
 <!-- REPOSITORY_INCLUSION_END -->
@@ -140,7 +140,7 @@ The Lean project pins:
 ### Goal ↔ source file mapping
 
 <!-- SOURCE_MAPPING_START -->
-The snapshot has **927 verified goals** and **927 verified Lean source files**, one current file per goal.
+The snapshot has **942 verified goals** and **942 verified Lean source files**, one current file per goal.
 
 `proofs/current/manifest.json` records each goal name, file, declaration, statement hash, archive source hash, canonical source hash and file SHA-256.
 <!-- SOURCE_MAPPING_END -->
