@@ -1,0 +1,72 @@
+{
+  "highlights": [
+    {
+      "title": "The deficiency inequality and its refutation",
+      "kind": "refuted",
+      "label": "🔴 Original inequality refuted",
+      "code": "theorem not_deficiency_inequality : ¬ (∀ M : ℕ, 2 ≤ M → Squarefree M → (1 : ℚ) < ∑ p ∈ M.primeFactors, (p : ℚ)⁻¹ → Nat.Coprime M (∑ p ∈ M.primeFactors, M / p) → (∑ q ∈ (∑ p ∈ M.primeFactors, M / p).primeFactors, (∑ p ∈ M.primeFactors, M / p) / q) < M)",
+      "note": "The standalone universal deficiency inequality was refuted and recorded in the seed's refuted knowledge. The conditional residual obligation remains pending, not proved."
+    },
+    {
+      "title": "Determinant-window countermodels",
+      "kind": "verified",
+      "label": "🟢 Verified countermodels",
+      "code": "theorem determinant_window_model : (2 : ℕ) * 21 = 10 + 2 ^ 2 * 8 ∧ (3 : ℕ) * 10 = 21 + 3 ^ 2 * 1 ∧ Nat.Prime 2 ∧ Nat.Prime 3 ∧ Squarefree (10 : ℕ) ∧ Squarefree (21 : ℕ) ∧ Nat.Coprime 10 21 ∧ (2 : ℕ) ∣ 10 ∧ (3 : ℕ) ∣ 21 ∧ 2 ^ 2 ≤ 10 ∧ 3 ^ 2 ≤ 21 ∧ (∑ p ∈ (10 : ℕ).primeFactors, 10 / p) = 7 ∧ (7 : ℕ) ≠ 21",
+      "note": "The model satisfies the lifted congruences, positivity, squarefreeness and size floors, but D(10)=7≠21. It shows the determinant-window inequalities are slack and cannot alone exclude a cycle."
+    },
+    {
+      "title": "Largest-prime denominator obstruction and its limitation",
+      "kind": "conditional",
+      "label": "🟣 Conditional",
+      "code": "theorem not_dvd_sum_erase_prod (P : Finset ℕ) (r : ℕ)\n    (hP : ∀ p ∈ P, Nat.Prime p) (hr : r ∈ P) :\n    ¬ r ∣ ∑ p ∈ P, ∏ q ∈ P.erase p, q\n\ntheorem rat_recip_sum_denom_mul_not_one\n    (P Q : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) (hQ : ∀ q ∈ Q, Nat.Prime q)\n    (hr : ∃ r, (r ∈ P ∨ r ∈ Q) ∧ ∀ s, (s ∈ P ∨ s ∈ Q) → s ≤ r) :\n    (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) ≠ 1",
+      "note": "A certified implication connects rat_recip_sum_denom_mul_not_one to no_erdos307_of_largest_prime. The one-set valuation example (r=5, Q={2,3}, S(Q)=5/6) shows why the naive valuation balance does not close every case. {{status:unresolved:⚪ Unresolved}}"
+    },
+    {
+      "title": "Odd-cycle parity conjecture repair",
+      "kind": "verified",
+      "label": "🟢 Verified correction",
+      "code": "theorem not_odd_sum_ge_nine_mod_two : ¬ (∀ (M : ℕ) (hM : Odd M) (hcard : 3 ≤ M.primeFactors.card) (hmin : ∀ p ∈ M.primeFactors, 3 ≤ p), 15 ≤ ∑ p ∈ M.primeFactors, p ∧ ∑ p ∈ M.primeFactors, p % 2 = 1)\n\ntheorem cycle_odd_sum_odd (M : ℕ) (hM : Odd M) (hcardodd : Odd M.primeFactors.card) :\n    Odd (∑ p ∈ M.primeFactors, p)",
+      "note": "The over-general parity conjecture was formally refuted; the corrected statement adds the needed odd-cardinality hypothesis and was then verified."
+    },
+    {
+      "title": "Corrected least-prime quotient bounds",
+      "kind": "verified",
+      "label": "🟢 Verified",
+      "code": "theorem cycle_deriv_cofactor_floor (M r : ℕ) (hsq : Squarefree M)\n    (hr : r ∈ M.primeFactors) (hrmin : ∀ p ∈ M.primeFactors, r ≤ p)\n    (hk : 3 ≤ M.primeFactors.card) :\n    r ^ (M.primeFactors.card - 2) ≤ ∑ q ∈ (M / r).primeFactors, (M / r) / q\n\ntheorem cycle_quotient_floor_corrected (M N r k : ℕ)\n    (hM : 2 ≤ M) (hsq : Squarefree M) (hr : r ∈ M.primeFactors)\n    (hrmin : ∀ p ∈ M.primeFactors, r ≤ p) (hk : M.primeFactors.card = k)\n    (hk3 : 3 ≤ k) (hMN : (∑ p ∈ M.primeFactors, M / p) = N) :\n    ∃ t : ℕ, N = M / r + r * t ∧ r ^ (k - 2) ≤ t",
+      "note": "The stronger exponent k−1 was rejected; the honest exponent k−2 was proved and packaged for reuse."
+    },
+    {
+      "title": "Prolog-generated intermediate claims",
+      "kind": "verified",
+      "label": "🟢 Verified",
+      "code": "theorem simp_discovery_8b91f45072472630380d97b4 :\n    ∀ (M N : ℕ) (hM : 2 ≤ M) (hN : 2 ≤ N)\n      (hcop : Nat.Coprime M N) (hsqM : Squarefree M) (hsqN : Squarefree N)\n      (hMN : (∑ p ∈ M.primeFactors, M / p) = N)\n      (hNM : (∑ q ∈ N.primeFactors, N / q) = M)\n      (hcardN : N.primeFactors.card = 2), M < N",
+      "note": "Two Prolog-generated intermediates (simp_discovery_8b91f… and simp_discovery_46fc6f…) were verified by Lean. Prolog itself earns no proof credit. See the [Logic page demonstration](/logic#discovery-demo)."
+    }
+  ],
+  "synthesis": {
+    "intro": "The current investigation is testing whether old and new verified results can be combined into a sharper obstruction:",
+    "nodes": [
+      {
+        "title": "Previously verified coupling identity",
+        "code": "cycle_quotient_coupling_identity"
+      },
+      {
+        "title": "New two-sided quotient investigation",
+        "code": "cycle_quotient_floor_corrected · cycle_size_floor_least_prime_pow"
+      },
+      {
+        "title": "Candidate mathematical obstruction",
+        "code": "(r*s−1)*N = s²*v + s*r²*u"
+      },
+      {
+        "title": "Formal investigation",
+        "code": "Lean 4 obligations"
+      },
+      {
+        "title": "Unresolved",
+        "code": "⚪ No conclusion yet"
+      }
+    ],
+    "text": "The reused identity is `cycle_quotient_coupling_identity` {{status:verified:🟢 Verified}}; the quotient and size floors were newly verified in the same run. The proposed composition is {{status:unresolved:⚪ Unresolved}} until a formal contradiction is established."
+  }
+}
