@@ -1,3 +1,6 @@
 .lake/
 .DS_Store
 __pycache__/
+
+graph/proof-graph.json
+graph/runs/
