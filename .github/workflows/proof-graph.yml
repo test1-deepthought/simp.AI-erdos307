@@ -28,10 +28,21 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Assemble graph site at /graph/
+        run: |
+          mkdir -p _site/graph
+          cp -R graph/. _site/graph/
+          cat > _site/index.html <<'EOF'
+          <!doctype html>
+          <meta charset="utf-8">
+          <meta http-equiv="refresh" content="0; url=./graph/">
+          <title>Erdős #307 Proof Graph</title>
+          <a href="./graph/">Open the proof graph →</a>
+          EOF
       - name: Upload proof graph site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: graph
+          path: _site
 
   deploy:
     environment:
