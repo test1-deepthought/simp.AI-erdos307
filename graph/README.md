@@ -16,6 +16,13 @@ The viewer is a static page in `graph/index.html`; generated data files
 (`proof-graph.json` and `runs/`) are built during the workflow and are not
 committed. The workflow deploys the `graph/` directory to GitHub Pages.
 
+The page offers two views over the same snapshot data:
+
+- **Proof view** — the default target-centered layered layout, with refuted and
+  superseded goals hidden by default so open obligations stand out.
+- **Force overview** — the force-directed overview of the full archive,
+  including all statuses and optional approximate source-reference edges.
+
 Add a graph or verification change and run locally with:
 
 ```bash
