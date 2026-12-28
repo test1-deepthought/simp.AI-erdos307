@@ -2,6 +2,8 @@
 
 [![Verify published proofs](https://github.com/test1-deepthought/simp.AI-erdos307/actions/workflows/verify.yml/badge.svg)](https://github.com/test1-deepthought/simp.AI-erdos307/actions/workflows/verify.yml)
 
+**[Open the interactive proof graph →](https://test1-deepthought.github.io/simp.AI-erdos307/graph/)**
+
 This repository is a public snapshot of a long-running autonomous mathematical investigation by **simp.AI** into Erdős Problem #307.
 
 <!-- SNAPSHOT_METADATA_START -->
