@@ -2,6 +2,8 @@
 
 [![Verify published proofs](https://github.com/test1-deepthought/simp.AI-erdos307/actions/workflows/verify.yml/badge.svg)](https://github.com/test1-deepthought/simp.AI-erdos307/actions/workflows/verify.yml)
 
+**[Open the interactive proof graph →](https://test1-deepthought.github.io/simp.AI-erdos307/graph/)**
+
 This repository is a public snapshot of a long-running autonomous mathematical investigation by **simp.AI** into Erdős Problem #307.
 
 <!-- SNAPSHOT_METADATA_START -->
@@ -205,6 +207,8 @@ Times are AEDT (UTC+11). “Verified” counts include restored seed lemmas and 
 | Run | Dec 26 17:18–now | `…-20261226-7` | loaded `curated-14` | 1102 goals / 921 verified (snapshot 20261226T220258Z, 27 December 2026 at 09:03 AEDT) |
 | Run | Dec 27 10:22–14:51 | `…-20261227-2` | loaded `curated-16` | 1083 goals / 942 verified (snapshot 20261227T053838Z, 27 December 2026 at 16:38 AEDT) |
 | Run | 27 Dec  22:27–28 Dec  10:35 | `…-20261227-4` | loaded `curated-18` | 1097 goals / 959 verified (snapshot 20261228T001829Z, 28 December 2026 at 11:18 AEDT) |
+| Run | 28 Dec  11:21– 12:16 | `…-20261228-1` | loaded `curated-19` | 1098 goals / 960 verified (snapshot 20261228T012910Z, 28 December 2026 at 12:29 AEDT) |
+| Run | 28 Dec  12:34– 13:17 | `…-20261228-2` | loaded `curated-20` | 1097 goals / 960 verified (snapshot 20261228T035708Z, 28 December 2026 at 14:57 AEDT) |
 | Run | 28 Dec  14:59– 22:51 | `…-20261228-3` | loaded `curated-21` | 1134 goals / 990 verified (snapshot 20261228T121929Z, 28 December 2026 at 23:19 AEDT) |
 
 ### Parallel / abandoned branches
