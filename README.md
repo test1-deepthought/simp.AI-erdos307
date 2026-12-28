@@ -7,7 +7,7 @@ This repository is a public snapshot of a long-running autonomous mathematical i
 <!-- SNAPSHOT_METADATA_START -->
 **Status: unresolved.** The approved formal target has not been proved or refuted in the published snapshot. The verified goal count includes intermediate lemmas, reduced obligations, restored seed knowledge and formally refuted conjectures. It is **not** a measure of proximity to a solution.
 
-The snapshot was extracted on **28 December 2026 at 11:18 AEDT** from run `erdos-307-f269124552b3-20261227-4`.
+The snapshot was extracted on **28 December 2026 at 23:19 AEDT** from run `erdos-307-f269124552b3-20261228-3`.
 <!-- SNAPSHOT_METADATA_END -->
 
 ## Frozen target
@@ -29,18 +29,18 @@ At the published snapshot:
 <!-- SNAPSHOT_COUNTS_START -->
 | Field | Value |
 |---|---:|
-| Goals recorded | 1097 |
-| Verified goals | 959 |
-| Pending goals | 138 |
-| Verified Lean source files | 959 (959 current + 0 historical) |
-| Certified relations | 17 |
+| Goals recorded | 1134 |
+| Verified goals | 990 |
+| Pending goals | 144 |
+| Verified Lean source files | 990 (990 current + 0 historical) |
+| Certified relations | 16 |
 | Module declarations | 30 |
 | Target approved | yes |
 | Target verified | no |
 | Target refuted | no |
 | Run state | snapshot at extraction time |
 
-> The chronology below is historical context and may include earlier snapshots. The machine-readable snapshot files and Lean source dump were captured at 28 December 2026 at 11:18 AEDT: 1097 goals / 959 verified, 15 new verified goals versus `curated-18`.
+> The chronology below is historical context and may include earlier snapshots. The machine-readable snapshot files and Lean source dump were captured at 28 December 2026 at 23:19 AEDT: 1134 goals / 990 verified, 30 new verified goals versus `curated-21`.
 <!-- SNAPSHOT_COUNTS_END -->
 
 ## What this repository contains
@@ -67,9 +67,9 @@ LICENSE                       MIT license
 ### What is included
 
 <!-- REPOSITORY_INCLUSION_START -->
-- All 35 retained run archives with a `plan.json` and `frontier.json`, including abandoned and parallel runs.
-- All 19 curated seed plans.
-- Exact verified Lean sources from the current run snapshot: 959 `.lean` files in `proofs/current/verified/`. They correspond to 959 verified goals. `proofs/current/manifest.json` records the mapping and SHA-256 values.
+- All 38 retained run archives with a `plan.json` and `frontier.json`, including abandoned and parallel runs.
+- All 22 curated seed plans.
+- Exact verified Lean sources from the current run snapshot: 990 `.lean` files in `proofs/current/verified/`. They correspond to 990 verified goals. `proofs/current/manifest.json` records the mapping and SHA-256 values.
 - 10 module source file(s) from the active proof workspace.
 - Machine-readable lineage metadata with timestamps, seed sources, loaded-by relationships and goal counts.
 <!-- REPOSITORY_INCLUSION_END -->
@@ -140,7 +140,7 @@ The Lean project pins:
 ### Goal ↔ source file mapping
 
 <!-- SOURCE_MAPPING_START -->
-The snapshot has **959 verified goals** and **959 verified Lean source files**, one current file per goal.
+The snapshot has **990 verified goals** and **990 verified Lean source files**, one current file per goal.
 
 `proofs/current/manifest.json` records each goal name, file, declaration, statement hash, archive source hash, canonical source hash and file SHA-256.
 <!-- SOURCE_MAPPING_END -->
@@ -162,7 +162,7 @@ The current archive includes, among many intermediate results:
 
 These are formal results only under their exact recorded statements and hypotheses. The original `Erdos307` target remains unresolved.
 
-## Chronology: from scratch to 20261227-4
+## Chronology: from scratch to 20261228-3
 
 The earliest retained archive is from **19 Dec 2026 at 17:43 local (AEDT)**. It has no `seedKnowledge`, so it is the from-scratch starting point. That run is `erdos-307-20261219-4` (the older path without the target hash).
 
@@ -205,6 +205,7 @@ Times are AEDT (UTC+11). “Verified” counts include restored seed lemmas and 
 | Run | Dec 26 17:18–now | `…-20261226-7` | loaded `curated-14` | 1102 goals / 921 verified (snapshot 20261226T220258Z, 27 December 2026 at 09:03 AEDT) |
 | Run | Dec 27 10:22–14:51 | `…-20261227-2` | loaded `curated-16` | 1083 goals / 942 verified (snapshot 20261227T053838Z, 27 December 2026 at 16:38 AEDT) |
 | Run | 27 Dec  22:27–28 Dec  10:35 | `…-20261227-4` | loaded `curated-18` | 1097 goals / 959 verified (snapshot 20261228T001829Z, 28 December 2026 at 11:18 AEDT) |
+| Run | 28 Dec  14:59– 22:51 | `…-20261228-3` | loaded `curated-21` | 1134 goals / 990 verified (snapshot 20261228T121929Z, 28 December 2026 at 23:19 AEDT) |
 
 ### Parallel / abandoned branches
 
