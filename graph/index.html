@@ -82,9 +82,12 @@ select{background:var(--bg);color:var(--text);border:1px solid var(--line-2);bor
 .graph-wrap.show-labels .node-label{display:block}
 .node:hover .node-label,.node.selected .node-label,.node.match .node-label,.node.target .node-label,.node.hub .node-label{display:block}
 .graph-wrap.view-layered{background:linear-gradient(180deg,#0d1a27,#09121b)}
-.graph-wrap.view-layered .node.pending .node-label,.graph-wrap.view-layered .node.target .node-label,.graph-wrap.view-layered .node.selected .node-label,.graph-wrap.view-layered .node:hover .node-label,.graph-wrap.view-layered .node.match .node-label{display:block}
+.graph-wrap.view-layered .node .node-label,.graph-wrap.view-layered .node.pending .node-label,.graph-wrap.view-layered .node.target .node-label,.graph-wrap.view-layered .node.selected .node-label,.graph-wrap.view-layered .node:hover .node-label,.graph-wrap.view-layered .node.match .node-label{display:block}
+.graph-wrap.view-layered .node-label{font-size:10px;text-anchor:middle}
 .graph-wrap.view-layered .edge.parent{stroke-width:1.1;opacity:.5}
 .graph-wrap.view-layered .edge.dependsOn{opacity:.55}
+.layer-divider{stroke:var(--line-2);stroke-width:1;stroke-dasharray:4 5;opacity:.8}
+.layer-label{fill:var(--muted);font:600 10px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .legend{position:absolute;left:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px 12px;max-width:calc(100% - 24px);padding:8px 10px;border:1px solid #2b3d4e;border-radius:10px;background:#08101ae6;backdrop-filter:blur(8px);color:var(--muted);font-size:11px;pointer-events:none}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime)}
@@ -205,6 +208,8 @@ footer span{margin-right:auto}
     simulation: null,
     nodes: [],
     links: [],
+    layoutState: { order: {}, groups: {} },
+    layoutNotes: { dividerX: null, labels: [], width: 1000, height: 650 },
     transform: d3.zoomIdentity,
     width: 1000,
     height: 650,
@@ -218,6 +223,10 @@ footer span{margin-right:auto}
     const text = String(id || "");
     return text.length > 42 ? text.slice(0, 24) + "…" + text.slice(-14) : text;
   };
+  const layerLabel = (id) => {
+    const text = String(id || "");
+    return text.length > 18 ? text.slice(0, 16) + "…" : text;
+  };
 
   const svg = d3.select("#graph");
   const viewport = svg.append("g").attr("id", "viewport");
@@ -229,6 +238,7 @@ footer span{margin-right:auto}
       .attr("orient", "auto")
       .append("path").attr("d", "M0,-4L8,0L0,4").attr("fill", color);
   }
+  const noteLayer = viewport.append("g").attr("class", "notes");
   const linkLayer = viewport.append("g").attr("class", "links");
   const nodeLayer = viewport.append("g").attr("class", "nodes");
   const zoom = d3.zoom().scaleExtent([0.12, 6]).on("zoom", (event) => {
@@ -298,7 +308,8 @@ footer span{margin-right:auto}
       button.addEventListener("click", () => {
         const status = button.dataset.status;
         if (state.visibleStatuses.has(status)) state.visibleStatuses.delete(status); else state.visibleStatuses.add(status);
-        renderFilters(); applyVisibility();
+        renderFilters();
+        if (state.view === "layered") buildLayout(); else applyVisibility();
       });
     });
     $("#edgeFilters").querySelectorAll("button").forEach((button) => {
@@ -441,6 +452,23 @@ footer span{margin-right:auto}
     if (!graph) return;
     const links = state.links;
     const nodes = state.nodes;
+    noteLayer.selectAll("*").remove();
+    if (state.view === "layered" && state.layoutNotes) {
+      const notes = state.layoutNotes;
+      if (notes.dividerX !== null && notes.dividerX !== undefined) {
+        noteLayer.append("line")
+          .attr("class", "layer-divider")
+          .attr("x1", notes.dividerX).attr("x2", notes.dividerX)
+          .attr("y1", 12).attr("y2", Math.max(24, notes.height - 12));
+      }
+      for (const label of notes.labels || []) {
+        noteLayer.append("text")
+          .attr("class", "layer-label")
+          .attr("x", label.x).attr("y", label.y)
+          .attr("text-anchor", "middle")
+          .text(label.text);
+      }
+    }
     const link = linkLayer.selectAll("line.edge").data(links, (edge) => `${edge.kind}:${edge.source.id || edge.source}:${edge.target.id || edge.target}:${edge.relationId || ""}`);
     link.exit().remove();
     link.enter().append("line")
@@ -453,14 +481,20 @@ footer span{margin-right:auto}
     const node = nodeLayer.selectAll("g.node").data(nodes, (entry) => entry.id);
     node.exit().remove();
     const radiusFor = (entry) => state.view === "layered"
-      ? (entry.target ? 8 : entry.status === "verified" ? 3.8 : 4.6)
+      ? (entry.target ? 9.5 : 6.5)
       : (entry.target ? 8.5 : entry.status === "verified" ? 3.2 : 4);
+    const layered = state.view === "layered";
     const enter = node.enter().append("g")
       .attr("class", (entry) => `node ${entry.status}${entry.target ? " target" : ""}${entry.hub ? " hub" : ""}`);
     enter.append("circle").attr("r", radiusFor);
-    enter.append("text").attr("class", "node-label").attr("x", 7).attr("y", 3).text((entry) => shortId(entry.id));
+    enter.append("text").attr("class", "node-label").attr("x", layered ? 0 : 7).attr("y", layered ? 16 : 3).text((entry) => layered ? layerLabel(entry.id) : shortId(entry.id));
     const all = enter.merge(node);
     all.select("circle").attr("r", radiusFor);
+    all.select("text.node-label")
+      .attr("x", layered ? 0 : 7)
+      .attr("y", layered ? 16 : 3)
+      .attr("text-anchor", layered ? "middle" : null)
+      .text((entry) => layered ? layerLabel(entry.id) : shortId(entry.id));
     if (state.view === "force" && state.simulation) {
       all.call(d3.drag()
         .on("start", (event, entry) => { if (!event.active) state.simulation.alphaTarget(0.15).restart(); entry.fx = entry.x; entry.fy = entry.y; })
@@ -522,18 +556,13 @@ footer span{margin-right:auto}
 
   const LAYOUT_EDGES = new Set(["parent", "dependsOn", "relation", "certificate"]);
 
-  function layerRank(node) {
-    if (node.target) return 0;
-    if (node.status === "pending") return 1;
-    if (node.status === "verified") return 2;
-    if (node.status === "refuted") return 3;
-    return 4;
-  }
-
+  // Port of the dashboard's target-depth layered layout (src/dashboard/proof-graph.ts):
+  // parent-grouped columns, persistent ordering, compact cells, centered bands and
+  // labelled columns for unassigned/detached/unrouted nodes.
   function layoutLayered(nodes, links, graph) {
-    const byId = new Map(nodes.map((node) => [node.id, node]));
+    const layoutNodes = nodes.filter((node) => state.visibleStatuses.has(node.status));
+    const layoutIds = new Set(layoutNodes.map((node) => node.id));
     const support = new Map();
-    const related = new Map();
     const addToMap = (map, from, to) => {
       if (!map.has(from)) map.set(from, new Set());
       map.get(from).add(to);
@@ -542,68 +571,210 @@ footer span{margin-right:auto}
       if (!LAYOUT_EDGES.has(edge.kind)) continue;
       const source = edge.source.id;
       const target = edge.target.id;
-      addToMap(related, source, target);
-      addToMap(related, target, source);
+      if (!layoutIds.has(source) || !layoutIds.has(target)) continue;
       if (edge.kind === "parent") addToMap(support, source, target);
       else addToMap(support, target, source);
     }
     const targetId = (graph.target && (graph.target.id || graph.target.name)) ||
-      (nodes.find((node) => node.target) || {}).id || "erdos307";
-    const startId = byId.has(targetId) ? targetId : (nodes.find((node) => node.id === "erdos307") || {}).id;
+      (layoutNodes.find((node) => node.target) || nodes.find((node) => node.target) || {}).id || "erdos307";
+    const startId = layoutIds.has(targetId) ? targetId :
+      (layoutNodes.find((node) => node.id === "erdos307") || {}).id;
+    const children = new Map();
+    for (const node of layoutNodes) {
+      if (node.parent && layoutIds.has(node.parent)) addToMap(children, node.parent, node.id);
+    }
     const depth = new Map();
     if (startId) {
       depth.set(startId, 0);
       const queue = [startId];
       for (let head = 0; head < queue.length; head++) {
         const current = queue[head];
-        const next = support.get(current) || [];
+        const next = [...(support.get(current) || []), ...(children.get(current) || [])];
         for (const id of next) {
-          if (!depth.has(id)) {
-            depth.set(id, depth.get(current) + 1);
+          if (!layoutIds.has(id)) continue;
+          const nextDepth = depth.get(current) + 1;
+          if (!depth.has(id) || nextDepth < depth.get(id)) {
+            depth.set(id, nextDepth);
             queue.push(id);
           }
         }
       }
     }
-    const maxDepth = depth.size ? Math.max(...depth.values()) : 0;
-    const extraDepth = maxDepth + 2;
+    let maxDepth = 0;
+    for (const value of depth.values()) maxDepth = Math.max(maxDepth, value);
     const layers = new Map();
-    for (const node of nodes) {
-      const d = depth.has(node.id) ? depth.get(node.id) : extraDepth;
-      if (!layers.has(d)) layers.set(d, []);
-      layers.get(d).push(node);
+    const unassigned = [];
+    for (const node of layoutNodes) {
+      if (depth.has(node.id)) {
+        const d = depth.get(node.id);
+        if (!layers.has(d)) layers.set(d, []);
+        layers.get(d).push(node);
+      } else {
+        unassigned.push(node);
+      }
     }
-    const ROW_H = 26;
-    const COL_W = 280;
-    const yById = new Map();
-    for (const d of [...layers.keys()].sort((left, right) => left - right)) {
-      const layer = layers.get(d);
-      for (const node of layer) {
-        let sum = 0;
-        let count = 0;
-        for (const id of related.get(node.id) || []) {
-          if (yById.has(id)) {
-            sum += yById.get(id);
+    const unassignedColumns = [];
+    if (unassigned.length) {
+      const unassignedIds = new Set(unassigned.map((node) => node.id));
+      const rootless = [];
+      const detached = [];
+      const unroutedRoots = [];
+      const localChildren = new Map();
+      const localDepth = new Map();
+      const localQueue = [];
+      for (const node of unassigned) {
+        if (node.parent && unassignedIds.has(node.parent)) {
+          addToMap(localChildren, node.parent, node.id);
+        } else {
+          localDepth.set(node.id, 0);
+          localQueue.push(node.id);
+          if (!node.parent) rootless.push(node);
+          else if (!layoutIds.has(node.parent)) detached.push(node);
+          else unroutedRoots.push(node);
+        }
+      }
+      for (let head = 0; head < localQueue.length; head++) {
+        const current = localQueue[head];
+        for (const id of localChildren.get(current) || []) {
+          if (localDepth.has(id)) continue;
+          localDepth.set(id, localDepth.get(current) + 1);
+          localQueue.push(id);
+        }
+      }
+      let localMax = 0;
+      for (const node of unassigned) {
+        if (!localDepth.has(node.id)) {
+          localDepth.set(node.id, 0);
+          unroutedRoots.push(node);
+        }
+        localMax = Math.max(localMax, localDepth.get(node.id));
+      }
+      if (rootless.length) unassignedColumns.push({ nodes: rootless, label: "Unassigned (no parent) · " + rootless.length });
+      if (detached.length) unassignedColumns.push({ nodes: detached, label: "Detached (missing parent) · " + detached.length });
+      if (unroutedRoots.length) unassignedColumns.push({ nodes: unroutedRoots, label: "Unrouted (parent hidden) · " + unroutedRoots.length });
+      for (let level = 1; level <= localMax; level++) {
+        const levelNodes = unassigned.filter((node) => localDepth.get(node.id) === level);
+        if (levelNodes.length) {
+          unassignedColumns.push({
+            nodes: levelNodes,
+            label: (level === 1 ? "Unrouted child · " : "Unrouted child " + level + " · ") + levelNodes.length,
+          });
+        }
+      }
+    }
+    const CELL_W = 112;
+    const CELL_H = 36;
+    const GROUP_GAP = 12;
+    const AREA_GAP = 56;
+    const layoutState = state.layoutState || (state.layoutState = { order: {}, groups: {} });
+    const bands = [];
+    let totalWidth = 40;
+    let maxHeight = 0;
+    let previousIndex = new Map();
+    let dividerX = null;
+    const labels = [];
+    const groupKey = (node) => node.parent || ((support.get(node.id) && [...support.get(node.id)][0]) || "__unrouted");
+    const groupParentIndex = (groupNodes) => {
+      let total = 0;
+      let count = 0;
+      for (const node of groupNodes) {
+        const parents = [...(support.get(node.id) || [])];
+        if (node.parent) parents.push(node.parent);
+        for (const parent of parents) {
+          if (previousIndex.has(parent)) {
+            total += previousIndex.get(parent);
             count++;
           }
         }
-        node.__anchor = count ? sum / count : Number.POSITIVE_INFINITY;
       }
-      layer.sort((left, right) => {
-        const rank = layerRank(left) - layerRank(right);
-        if (rank) return rank;
-        if (left.__anchor !== right.__anchor) return left.__anchor - right.__anchor;
-        const parent = String(left.parent || "").localeCompare(String(right.parent || ""));
-        if (parent) return parent;
-        return left.id.localeCompare(right.id);
+      return count ? total / count : Number.POSITIVE_INFINITY;
+    };
+    const columnSpecs = [];
+    for (let d = 0; d <= maxDepth; d++) if ((layers.get(d) || []).length) columnSpecs.push({ nodes: layers.get(d), unassigned: false });
+    for (const column of unassignedColumns) columnSpecs.push({ nodes: column.nodes, unassigned: true, label: column.label });
+    let startedUnassigned = false;
+    for (const spec of columnSpecs) {
+      const layer = spec.nodes;
+      if (!layer.length) continue;
+      if (spec.unassigned && !startedUnassigned) {
+        dividerX = totalWidth + AREA_GAP / 2;
+        totalWidth += AREA_GAP;
+        startedUnassigned = true;
+      }
+      const grouped = new Map();
+      for (const node of layer) {
+        const key = groupKey(node);
+        if (!grouped.has(key)) grouped.set(key, []);
+        grouped.get(key).push(node);
+      }
+      const groupKeys = [...grouped.keys()];
+      groupKeys.sort((left, right) => {
+        const pl = groupParentIndex(grouped.get(left));
+        const pr = groupParentIndex(grouped.get(right));
+        if (pl !== pr) return pl - pr;
+        const ol = Object.prototype.hasOwnProperty.call(layoutState.groups, left) ? layoutState.groups[left] : 9999;
+        const or = Object.prototype.hasOwnProperty.call(layoutState.groups, right) ? layoutState.groups[right] : 9999;
+        return ol - or || left.localeCompare(right);
       });
-      layer.forEach((node, index) => {
-        node.x = d * COL_W;
-        node.y = index * ROW_H;
-        yById.set(node.id, node.y);
-        delete node.__anchor;
+      const ordered = [];
+      for (const key of groupKeys) {
+        const group = grouped.get(key);
+        group.sort((left, right) => {
+          const ol = Object.prototype.hasOwnProperty.call(layoutState.order, left.id) ? layoutState.order[left.id] : 9999;
+          const or = Object.prototype.hasOwnProperty.call(layoutState.order, right.id) ? layoutState.order[right.id] : 9999;
+          return ol - or || left.id.localeCompare(right.id);
+        });
+        ordered.push(...group);
+      }
+      const heightForLayer = ordered.length * CELL_H + (groupKeys.length - 1) * GROUP_GAP;
+      bands.push({ start: totalWidth, nodes: ordered, height: heightForLayer, unassigned: spec.unassigned });
+      if (spec.unassigned) {
+        labels.push({ x: totalWidth + 24 + CELL_W / 2, y: 24, text: spec.label });
+      }
+      totalWidth += CELL_W + 24;
+      maxHeight = Math.max(maxHeight, heightForLayer);
+      previousIndex = new Map();
+      ordered.forEach((node, index) => previousIndex.set(node.id, index));
+      ordered.forEach((node, index) => {
+        const key = groupKey(node);
+        layoutState.order[node.id] = index;
+        layoutState.groups[key] = groupKeys.indexOf(key);
       });
     }
+    let width = Math.max(900, totalWidth + 24);
+    let height = Math.max(600, maxHeight + 86);
+    const positions = new Map();
+    for (const band of bands) {
+      const bandY = 42 + Math.max(0, (height - 62 - band.height) / 2);
+      let y = 0;
+      let prevGroup = null;
+      for (const node of band.nodes) {
+        const key = groupKey(node);
+        if (prevGroup !== null && key !== prevGroup) y += GROUP_GAP;
+        positions.set(node.id, { x: band.start + 24 + CELL_W / 2, y: bandY + y + CELL_H / 2 });
+        y += CELL_H;
+        prevGroup = key;
+      }
+    }
+    let placedMaxX = 0;
+    let placedMaxY = 0;
+    for (const position of positions.values()) {
+      placedMaxX = Math.max(placedMaxX, position.x + CELL_W / 2 + 24);
+      placedMaxY = Math.max(placedMaxY, position.y + CELL_H / 2 + 32);
+    }
+    width = Math.max(width, placedMaxX);
+    height = Math.max(height, placedMaxY);
+    for (const node of nodes) {
+      const position = positions.get(node.id);
+      if (position) {
+        node.x = position.x;
+        node.y = position.y;
+      } else {
+        node.x = 0;
+        node.y = 0;
+      }
+    }
+    state.layoutNotes = { dividerX, labels, width, height };
   }
 
   function initialViewTransform() {
@@ -612,10 +783,12 @@ footer span{margin-right:auto}
         state.nodes.find((node) => node.id === "erdos307") ||
         state.nodes.find((node) => state.visibleStatuses.has(node.status));
       if (target) {
-        const scale = state.width < 640 ? 0.62 : 0.9;
-        const x = state.width < 640 ? 28 : 58;
-        const y = 54;
-        svg.call(zoom.transform, d3.zoomIdentity.translate(x, y).scale(scale).translate(-target.x, -target.y));
+        const notes = state.layoutNotes || { width: state.width, height: state.height };
+        const fitScale = (state.width - 24) / Math.max(1, notes.width);
+        const scale = Math.max(0.45, Math.min(1, fitScale));
+        const tx = Math.max(12, (state.width - notes.width * scale) / 2);
+        const ty = state.height * 0.45 - target.y * scale;
+        svg.call(zoom.transform, d3.zoomIdentity.translate(tx, ty).scale(scale));
         return;
       }
     }
@@ -701,6 +874,8 @@ footer span{margin-right:auto}
       };
       state.graph = graph;
       state.selectedNode = null;
+      state.layoutState = { order: {}, groups: {} };
+      state.layoutNotes = { dividerX: null, labels: [], width: state.width, height: state.height };
       graphSize();
       renderStats();
       renderFilters();
