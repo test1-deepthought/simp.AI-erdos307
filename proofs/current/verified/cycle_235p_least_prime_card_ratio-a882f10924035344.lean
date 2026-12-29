@@ -1,0 +1,464 @@
+import Mathlib
+
+-- cycle_235p_least_prime_card_ratio
+
+-- simp.AI include begin: cycle_235p_least_prime_bound_card sha256=1133a18aa217cbe0a4779fb427feda75d052b55f9bc72ea31958b4075cd12bca
+-- simp.AI include begin: cycle_235p_card_bound_all sha256=a2d21a80fb602641772815882ca57e0e6dbbe6b6ea9900017e4dadefa242100b
+theorem cycle_235p_card_bound_all (p N r : ℕ) (hp : Nat.Prime p) (hp7 : 7 ≤ p) (hsq : Squarefree N)
+    (hN : N = 31 * p + 30) (hderiv : (∑ q ∈ N.primeFactors, N / q) = 30 * p)
+    (hr : r ∈ N.primeFactors) (hrmin : ∀ q ∈ N.primeFactors, r ≤ q) :
+    N.primeFactors.card * (30 * p - N / r) ≤ 30 * p * (N.primeFactors.card - 1) := by
+  have hrpos : 0 < r := (Nat.prime_of_mem_primeFactors hr).pos
+  have hle : ∀ q ∈ N.primeFactors, 30 * p - N / r ≤ 30 * p - N / q := by
+    intro q hq
+    have hq2 : 2 ≤ q := (Nat.prime_of_mem_primeFactors hq).two_le
+    have hqr : N / q ≤ N / r := Nat.div_le_div_left (hrmin q hq) hrpos
+    have hN2 : N / 2 ≤ 30 * p := by
+      have hlt : N < (30 * p + 1) * 2 := by omega
+      have h1 : N / 2 < 30 * p + 1 := (Nat.div_lt_iff_lt_mul (by norm_num : 0 < 2)).mpr hlt
+      omega
+    have hqN : N / q ≤ 30 * p := by
+      have : N / q ≤ N / 2 := Nat.div_le_div_left (by omega : 2 ≤ q) (by norm_num)
+      omega
+    omega
+  have h1 : N.primeFactors.card * (30 * p - N / r)
+      = ∑ q ∈ N.primeFactors, (30 * p - N / r) := by
+    rw [Finset.sum_const, smul_eq_mul]
+  rw [h1]
+  have hsum : ∑ q ∈ N.primeFactors, (30 * p - N / q) = 30 * p * (N.primeFactors.card - 1) := by
+    have hcard : 1 ≤ N.primeFactors.card := Finset.one_le_card.mpr ⟨r, hr⟩
+    have hle2 : ∀ q ∈ N.primeFactors, N / q ≤ 30 * p := by
+      intro q hq
+      have hq2 : 2 ≤ q := (Nat.prime_of_mem_primeFactors hq).two_le
+      have hN2 : N / 2 ≤ 30 * p := by
+        have hlt : N < (30 * p + 1) * 2 := by omega
+        have h1 : N / 2 < 30 * p + 1 := (Nat.div_lt_iff_lt_mul (by norm_num : 0 < 2)).mpr hlt
+        omega
+      have : N / q ≤ N / 2 := Nat.div_le_div_left (by omega : 2 ≤ q) (by norm_num)
+      omega
+    have hsub : ∑ q ∈ N.primeFactors, (30 * p - N / q)
+        = ∑ q ∈ N.primeFactors, (30 * p) - ∑ q ∈ N.primeFactors, N / q := by
+      rw [Finset.sum_tsub_distrib]
+      intro q hq
+      exact hle2 q hq
+    rw [hsub, hderiv]
+    rw [Finset.sum_const, smul_eq_mul]
+    have hc : (N.primeFactors.card : ℕ) * (30 * p) = 30 * p * N.primeFactors.card := by ring
+    rw [hc, Nat.mul_sub_left_distrib, Nat.mul_one]
+  rw [← hsum]
+  exact Finset.sum_le_sum hle
+-- simp.AI include end: cycle_235p_card_bound_all
+
+theorem cycle_235p_least_prime_bound_card (p N r : ℕ) (hp : Nat.Prime p)
+    (hp7 : 7 ≤ p) (hsq : Squarefree N) (hN : N = 31 * p + 30)
+    (hderiv : (∑ q ∈ N.primeFactors, N / q) = 30 * p)
+    (hr : r ∈ N.primeFactors) (hrmin : ∀ q ∈ N.primeFactors, r ≤ q) :
+    30 * p * r ≤ N * N.primeFactors.card := by
+  have hcb := cycle_235p_card_bound_all p N r hp hp7 hsq hN hderiv hr hrmin
+  have hrd : r ∣ N := Nat.dvd_of_mem_primeFactors hr
+  have hprime : Nat.Prime r := (Nat.mem_primeFactors.mp hr).1
+  have hr2 : 2 ≤ r := hprime.two_le
+  have hNr_eq : r * (N / r) = N := Nat.mul_div_cancel' hrd
+  have hNr_le : N / r ≤ 30 * p := by
+    have h1 : 31 * p + 30 ≤ r * (30 * p) := by
+      have := Nat.mul_le_mul_right (30 * p) hr2
+      nlinarith [hp7, this]
+    have h2 : N ≤ r * (30 * p) := by omega
+    exact Nat.div_le_of_le_mul h2
+  have hK1 : 1 ≤ N.primeFactors.card := Finset.card_pos.mpr ⟨r, hr⟩
+  have hcast : ((N.primeFactors.card * (30 * p - N / r) : ℕ) : ℤ)
+      ≤ ((30 * p * (N.primeFactors.card - 1) : ℕ) : ℤ) := by exact_mod_cast hcb
+  push_cast at hcast
+  rw [Nat.cast_sub hNr_le, Nat.cast_sub hK1] at hcast
+  push_cast at hcast
+  have key : (30 * p : ℤ) ≤ (N.primeFactors.card : ℤ) * (N / r : ℤ) := by
+    nlinarith [hcast]
+  have hrZ : (0 : ℤ) < (r : ℤ) := by positivity
+  have hNrZ : (r : ℤ) * (N / r : ℤ) = (N : ℤ) := by
+    exact_mod_cast hNr_eq
+  have hfinal : ((30 * p * r : ℕ) : ℤ) ≤ ((N * N.primeFactors.card : ℕ) : ℤ) := by
+    push_cast
+    nlinarith [key, hrZ, hNrZ]
+  exact_mod_cast hfinal
+-- simp.AI include end: cycle_235p_least_prime_bound_card
+
+-- simp.AI include begin: cycle_235p_least_prime_cofactor_floor sha256=41b3a0632f0051c0448a155a3055f16a22ad5c6111c1c2ad92d476fe478c1991
+-- pad
+
+-- simp.AI include begin: cycle_235p_defect_window_shifted sha256=27b6d92d7a71417c072cc338b524eaeb01c137f773feda5fd3a4178c7907e4cd
+-- pad for includes
+
+-- simp.AI include begin: coprime_30p_N_235p sha256=2b6beac0899a2a65b9741a46744b49053acceb4e52067343a2d01c81d671d87c
+-- simp.AI include begin: primeFactors_235p_ge_seven sha256=982f04bf7f8924319035c29d522cdbf5af65c7bf861ca08647a5c0dfb4fce64d
+theorem primeFactors_235p_ge_seven (p N r : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p)
+    (hN : N = 31 * p + 30) (hr : r ∈ N.primeFactors) : 7 ≤ r := by
+  have hrp : Nat.Prime r := Nat.prime_of_mem_primeFactors hr
+  have hrd : r ∣ N := Nat.dvd_of_mem_primeFactors hr
+  rw [hN] at hrd
+  have hp2 : p ≠ 2 := by omega
+  have hodd : Odd p := hp.odd_of_ne_two hp2
+  have hn2 : ¬ (2 : ℕ) ∣ 31 * p + 30 := by
+    intro h
+    obtain ⟨a, ha⟩ := hodd
+    obtain ⟨c, hc⟩ := h
+    omega
+  have hn3 : ¬ (3 : ℕ) ∣ 31 * p + 30 := by
+    intro h
+    have h3p : (3 : ℕ) ∣ p := by omega
+    have hpe : p = 3 := ((Nat.prime_dvd_prime_iff_eq Nat.prime_three hp).mp h3p).symm
+    omega
+  have hn5 : ¬ (5 : ℕ) ∣ 31 * p + 30 := by
+    intro h
+    have h5p : (5 : ℕ) ∣ p := by omega
+    have hpe : p = 5 := ((Nat.prime_dvd_prime_iff_eq Nat.prime_five hp).mp h5p).symm
+    omega
+  have h2 : r ≠ 2 := fun h => hn2 (by rw [h] at hrd; exact hrd)
+  have h3 : r ≠ 3 := fun h => hn3 (by rw [h] at hrd; exact hrd)
+  have h5 : r ≠ 5 := fun h => hn5 (by rw [h] at hrd; exact hrd)
+  have h4 : r ≠ 4 := by
+    intro h
+    rw [h] at hrp
+    exact absurd hrp (by decide)
+  have h6 : r ≠ 6 := by
+    intro h
+    rw [h] at hrp
+    exact absurd hrp (by decide)
+  have hle : 2 ≤ r := hrp.two_le
+  omega
+-- simp.AI include end: primeFactors_235p_ge_seven
+
+theorem coprime_30p_N_235p (p N : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p) (hN : N = 31 * p + 30) :
+    Nat.Coprime (30 * p) N := by
+  have hprime30 : ∀ r : ℕ, Nat.Prime r → r ∣ 30 → r ≤ 5 := by
+    intro r hr h
+    have h30 : (30 : ℕ) = 2 * 3 * 5 := by norm_num
+    rw [h30] at h
+    rcases hr.dvd_mul.mp h with h' | h'
+    · rcases hr.dvd_mul.mp h' with h2 | h3
+      · have := (Nat.dvd_prime Nat.prime_two).mp h2
+        have := hr.two_le
+        omega
+      · have := (Nat.dvd_prime Nat.prime_three).mp h3
+        have := hr.two_le
+        omega
+    · have := (Nat.dvd_prime Nat.prime_five).mp h'
+      have := hr.two_le
+      omega
+  rw [Nat.coprime_iff_gcd_eq_one]
+  by_contra hne
+  obtain ⟨q, hqP, hqd⟩ := Nat.exists_prime_and_dvd hne
+  obtain ⟨hq30, hqN⟩ := Nat.dvd_gcd_iff.mp hqd
+  have hNne : N ≠ 0 := by omega
+  have hge7 : 7 ≤ q :=
+    primeFactors_235p_ge_seven p N q hp hp7 hN (Nat.mem_primeFactors.mpr ⟨hqP, hqN, hNne⟩)
+  rcases hqP.dvd_mul.mp hq30 with h | h
+  · have := hprime30 q hqP h
+    omega
+  · have hqp : q = p := (Nat.prime_dvd_prime_iff_eq hqP hp).mp h
+    have hp30 : p ∣ 30 := by
+      have h1 : p ∣ N := by rw [← hqp]; exact hqN
+      have h2 : p ∣ 31 * p := dvd_mul_of_dvd_right dvd_rfl 31
+      have h3 : p ∣ N - 31 * p := Nat.dvd_sub h1 h2
+      have h4 : N - 31 * p = 30 := by omega
+      rwa [h4] at h3
+    have := hprime30 p hp hp30
+    omega
+-- simp.AI include end: coprime_30p_N_235p
+
+-- simp.AI include begin: cycle_235p_card_ge_sixteen sha256=bcf24d34f9f430f22504ad55425143e1fbebb317dd10498e794f28837a9f0ac9
+-- simp.AI include begin: cycle_235p_sum_ge sha256=07efe305aa6ab67ab4a28e6ad59ba862416b3de0f4336904e14c8a000e7329c6
+-- simp.AI include begin: inv_sum_eq_div sha256=fe107217f444fd926833b1a3cbe4a3b21f6fc63e93058cab2a7dae9787bcc691
+theorem inv_sum_eq_div (M : ℕ) (hM : 2 ≤ M) (hsq : Squarefree M) : ∑ p ∈ M.primeFactors, (p : ℚ)⁻¹ = ((∑ p ∈ M.primeFactors, M / p : ℕ) : ℚ) / M := by
+  have hM0 : (M : ℚ) ≠ 0 := by positivity
+  have hstep : ∀ p ∈ M.primeFactors, (p : ℚ)⁻¹ = ((M / p : ℕ) : ℚ) / M := by
+    intro p hp
+    have hpP : Nat.Prime p := Nat.prime_of_mem_primeFactors hp
+    have hpdvd : p ∣ M := (Nat.mem_primeFactors.mp hp).2.1
+    have hpne : (p : ℚ) ≠ 0 := by
+      have h := hpP.ne_zero
+      exact_mod_cast h
+    have hmul : (p : ℚ) * ((M / p : ℕ) : ℚ) = (M : ℚ) := by
+      have h := Nat.mul_div_cancel' hpdvd
+      exact_mod_cast h
+    have h1 : (p : ℚ)⁻¹ * (M : ℚ) = ((M / p : ℕ) : ℚ) := by
+      rw [← hmul, ← mul_assoc, inv_mul_cancel₀ hpne, one_mul]
+    rw [eq_div_iff hM0]
+    exact h1
+  calc ∑ p ∈ M.primeFactors, (p : ℚ)⁻¹
+      = ∑ p ∈ M.primeFactors, ((M / p : ℕ) : ℚ) / M := Finset.sum_congr rfl hstep
+    _ = (∑ p ∈ M.primeFactors, ((M / p : ℕ) : ℚ)) / M := by rw [Finset.sum_div]
+    _ = ((∑ p ∈ M.primeFactors, M / p : ℕ) : ℚ) / M := by rw [Nat.cast_sum]
+-- simp.AI include end: inv_sum_eq_div
+
+theorem cycle_235p_sum_ge (p N : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p) (hsq : Squarefree N)
+    (hN : N = 31 * p + 30)
+    (hderiv : ∑ q ∈ N.primeFactors, N / q = 30 * p) :
+    (210 : ℚ) / 247 ≤ ∑ q ∈ N.primeFactors, (q : ℚ)⁻¹ := by
+  have hN2 : 2 ≤ N := by omega
+  have hS : (∑ q ∈ N.primeFactors, (q : ℚ)⁻¹) = (30 * (p : ℚ)) / (N : ℚ) := by
+    rw [inv_sum_eq_div N hN2 hsq, hderiv]
+    push_cast
+    ring
+  rw [hS]
+  have hNQ : (N : ℚ) = 31 * (p : ℚ) + 30 := by
+    rw [hN]
+    push_cast
+    ring
+  rw [hNQ]
+  have hp7q : (7 : ℚ) ≤ (p : ℚ) := by exact_mod_cast hp7
+  have hpos : (0 : ℚ) < 31 * (p : ℚ) + 30 := by linarith
+  have hdiff : (30 * (p : ℚ)) / (31 * (p : ℚ) + 30) - (210 : ℚ) / 247
+      = (900 * (p : ℚ) - 6300) / (247 * (31 * (p : ℚ) + 30)) := by
+    field_simp
+    ring
+  have hnn : (0 : ℚ) ≤ (900 * (p : ℚ) - 6300) / (247 * (31 * (p : ℚ) + 30)) := by
+    apply div_nonneg
+    · nlinarith
+    · nlinarith
+  linarith
+-- simp.AI include end: cycle_235p_sum_ge
+
+-- simp.AI include begin: sum_inv_le_of_card_le_fifteen_seven sha256=a2c60df572b629699c89f47e8ba8402a6f66cb7e8fc306279ccfc4585337f6c7
+-- simp.AI include begin: sum_inv_le_nth sha256=453c3fe6606c99ca549ffecd3c692a2ff9b864cc4d7a923e809d0247a603cd78
+theorem sum_inv_le_nth (r : ℕ → Prop) [DecidablePred r] (hinf : (Set.ofPred r).Infinite)
+    (hpos : ∀ x, r x → 0 < x) :
+    ∀ (n : ℕ) (T : Finset ℕ), T.card = n → (∀ p ∈ T, r p) →
+      ∑ p ∈ T, (p : ℚ)⁻¹ ≤ ∑ i ∈ Finset.range n, ((Nat.nth r i : ℕ) : ℚ)⁻¹ := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    intro T hcard hT
+    by_cases hTne : T.Nonempty
+    · set m := T.max' hTne with hmdef
+      have hmT : m ∈ T := Finset.max'_mem T hTne
+      have hrm : r m := hT m hmT
+      have hle : ∀ x ∈ T, x ≤ m := fun x hx => Finset.le_max' T x hx
+      have hsub : T ⊆ (Finset.range (m + 1)).filter r := by
+        intro x hx
+        simp only [Finset.mem_filter, Finset.mem_range]
+        exact ⟨Nat.lt_succ_of_le (hle x hx), hT x hx⟩
+      have hcardle : T.card ≤ Nat.count r (m + 1) := by
+        have h1 := Finset.card_le_card hsub
+        have h2 : ((Finset.range (m + 1)).filter r).card = Nat.count r (m + 1) := by
+          rw [Nat.count_eq_card_filter_range]
+        rw [h2] at h1
+        exact h1
+      have hcount : Nat.count r (m + 1) = Nat.count r m + 1 :=
+        Nat.count_succ_eq_succ_count hrm
+      have hcardpos : 0 < n := by rw [← hcard]; exact Finset.card_pos.mpr hTne
+      have hn1 : n - 1 ≤ Nat.count r m := by
+        have hh := hcardle
+        rw [hcard, hcount] at hh
+        omega
+      have hnth_le : Nat.nth r (n - 1) ≤ m := by
+        have h0 : Nat.nth r (Nat.count r m) = m := Nat.nth_count hrm
+        rw [← h0]
+        exact Nat.nth_monotone hinf hn1
+      have hnth_pos : 0 < Nat.nth r (n - 1) := hpos _ (Nat.nth_mem_of_infinite hinf (n - 1))
+      have hinv : (m : ℚ)⁻¹ ≤ ((Nat.nth r (n - 1) : ℕ) : ℚ)⁻¹ := by
+        have h1 : ((Nat.nth r (n - 1) : ℕ) : ℚ) ≤ (m : ℚ) := by exact_mod_cast hnth_le
+        have h2 : (0 : ℚ) < ((Nat.nth r (n - 1) : ℕ) : ℚ) := by exact_mod_cast hnth_pos
+        rw [← one_div, ← one_div]
+        exact one_div_le_one_div_of_le h2 h1
+      have hsplit : (m : ℚ)⁻¹ + ∑ p ∈ T.erase m, (p : ℚ)⁻¹ = ∑ p ∈ T, (p : ℚ)⁻¹ :=
+        Finset.add_sum_erase T (fun p : ℕ => (p : ℚ)⁻¹) hmT
+      have hcarderase : (T.erase m).card = n - 1 := by
+        rw [Finset.card_erase_of_mem hmT, hcard]
+      have hT' : ∀ p ∈ T.erase m, r p := fun p hp => hT p (Finset.mem_of_mem_erase hp)
+      have ih' := ih (n - 1) (by omega) (T.erase m) hcarderase hT'
+      have hrange : ∑ i ∈ Finset.range n, ((Nat.nth r i : ℕ) : ℚ)⁻¹
+          = ∑ i ∈ Finset.range (n - 1), ((Nat.nth r i : ℕ) : ℚ)⁻¹
+            + ((Nat.nth r (n - 1) : ℕ) : ℚ)⁻¹ := by
+        have hn : n = (n - 1) + 1 := by omega
+        conv_lhs => rw [hn]
+        rw [Finset.sum_range_succ]
+      rw [hrange, ← hsplit]
+      linarith
+    · rw [Finset.not_nonempty_iff_eq_empty] at hTne
+      rw [hTne]
+      simp only [Finset.sum_empty]
+      exact Finset.sum_nonneg (fun i _ => by positivity)
+-- simp.AI include end: sum_inv_le_nth
+
+-- simp.AI include begin: nth_values sha256=95c9d37b42be5c3ac34b418dba01950bd9d24d2281e0cd2b95daab119a1380d7
+theorem nth_of_count (r : ℕ → Prop) [DecidablePred r] (i m : ℕ) (hm : r m)
+    (hc : Nat.count r m = i) : Nat.nth r i = m := by
+  rw [← hc]
+  exact Nat.nth_count hm
+
+theorem nth_values :
+    (Nat.nth Nat.Prime 0 = 2 ∧ Nat.nth Nat.Prime 1 = 3 ∧ Nat.nth Nat.Prime 2 = 5 ∧
+      Nat.nth Nat.Prime 3 = 7 ∧ Nat.nth Nat.Prime 4 = 11 ∧ Nat.nth Nat.Prime 5 = 13 ∧
+      Nat.nth Nat.Prime 6 = 17 ∧ Nat.nth Nat.Prime 7 = 19 ∧ Nat.nth Nat.Prime 8 = 23) ∧
+    (Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 0 = 3 ∧
+      Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 1 = 5 ∧
+      Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 2 = 7 ∧
+      Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 3 = 11 ∧
+      Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 4 = 13 ∧
+      Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 5 = 17 ∧
+      Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 6 = 19 ∧
+      Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 7 = 23 ∧
+      Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 8 = 29 ∧
+      Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 9 = 31 ∧
+      Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 10 = 37 ∧
+      Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 11 = 41 ∧
+      Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 12 = 43 ∧
+      Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 13 = 47 ∧
+      Nat.nth (fun p => Nat.Prime p ∧ p ≠ 2) 14 = 53) := by
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩,
+    ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩⟩ <;>
+    exact nth_of_count _ _ _ (by norm_num) (by decide)
+-- simp.AI include end: nth_values
+
+theorem sum_inv_le_of_card_le_fifteen_seven (T : Finset ℕ) (hT : ∀ q ∈ T, Nat.Prime q ∧ 7 ≤ q)
+    (hcard : T.card ≤ 15) : ∑ q ∈ T, (q : ℚ)⁻¹ < 210 / 247 := by
+  have hinf : (Set.ofPred (fun p : ℕ => Nat.Prime p ∧ 7 ≤ p)).Infinite := by
+    apply Set.infinite_of_forall_exists_gt
+    intro a
+    obtain ⟨p, hp, hpp⟩ := Nat.exists_infinite_primes (max a 7 + 1)
+    refine ⟨p, ⟨hpp, by omega⟩, by omega⟩
+  have hpos : ∀ x, (fun p : ℕ => Nat.Prime p ∧ 7 ≤ p) x → 0 < x := by
+    intro x hx
+    exact hx.1.pos
+  have key := sum_inv_le_nth (fun p : ℕ => Nat.Prime p ∧ 7 ≤ p) hinf hpos T.card T rfl hT
+  have hv : (Nat.nth (fun p : ℕ => Nat.Prime p ∧ 7 ≤ p) 0 = 7 ∧
+      Nat.nth (fun p : ℕ => Nat.Prime p ∧ 7 ≤ p) 1 = 11 ∧
+      Nat.nth (fun p : ℕ => Nat.Prime p ∧ 7 ≤ p) 2 = 13 ∧
+      Nat.nth (fun p : ℕ => Nat.Prime p ∧ 7 ≤ p) 3 = 17 ∧
+      Nat.nth (fun p : ℕ => Nat.Prime p ∧ 7 ≤ p) 4 = 19 ∧
+      Nat.nth (fun p : ℕ => Nat.Prime p ∧ 7 ≤ p) 5 = 23 ∧
+      Nat.nth (fun p : ℕ => Nat.Prime p ∧ 7 ≤ p) 6 = 29 ∧
+      Nat.nth (fun p : ℕ => Nat.Prime p ∧ 7 ≤ p) 7 = 31 ∧
+      Nat.nth (fun p : ℕ => Nat.Prime p ∧ 7 ≤ p) 8 = 37 ∧
+      Nat.nth (fun p : ℕ => Nat.Prime p ∧ 7 ≤ p) 9 = 41 ∧
+      Nat.nth (fun p : ℕ => Nat.Prime p ∧ 7 ≤ p) 10 = 43 ∧
+      Nat.nth (fun p : ℕ => Nat.Prime p ∧ 7 ≤ p) 11 = 47 ∧
+      Nat.nth (fun p : ℕ => Nat.Prime p ∧ 7 ≤ p) 12 = 53 ∧
+      Nat.nth (fun p : ℕ => Nat.Prime p ∧ 7 ≤ p) 13 = 59 ∧
+      Nat.nth (fun p : ℕ => Nat.Prime p ∧ 7 ≤ p) 14 = 61) := by
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+      exact nth_of_count _ _ _ (by norm_num) (by decide)
+  obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14⟩ := hv
+  have hle15 : ∑ i ∈ Finset.range T.card, ((Nat.nth (fun p : ℕ => Nat.Prime p ∧ 7 ≤ p) i : ℕ) : ℚ)⁻¹
+      ≤ ∑ i ∈ Finset.range 15, ((Nat.nth (fun p : ℕ => Nat.Prime p ∧ 7 ≤ p) i : ℕ) : ℚ)⁻¹ :=
+    Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr hcard)
+      (fun i _ _ => by positivity)
+  have hsum : ∑ i ∈ Finset.range 15,
+      ((Nat.nth (fun p : ℕ => Nat.Prime p ∧ 7 ≤ p) i : ℕ) : ℚ)⁻¹ < 210 / 247 := by
+    simp [Finset.sum_range_succ, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14]
+    norm_num
+  linarith
+-- simp.AI include end: sum_inv_le_of_card_le_fifteen_seven
+
+theorem cycle_235p_card_ge_sixteen (p N : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p) (hsq : Squarefree N)
+    (hcop : Nat.Coprime (30 * p) N) (hN : N = 31 * p + 30)
+    (hderiv : ∑ q ∈ N.primeFactors, N / q = 30 * p) :
+    16 ≤ N.primeFactors.card := by
+  by_contra hcon
+  have hcard : N.primeFactors.card ≤ 15 := by omega
+  have hge7 : ∀ q ∈ N.primeFactors, Nat.Prime q ∧ 7 ≤ q := by
+    intro q hq
+    have hpr := Nat.prime_of_mem_primeFactors hq
+    have hNq : q ∣ N := Nat.dvd_of_mem_primeFactors hq
+    have hnot : ¬ q ∣ 30 * p := by
+      intro h30
+      have hg : q ∣ Nat.gcd (30 * p) N := Nat.dvd_gcd h30 hNq
+      rw [hcop.gcd_eq_one] at hg
+      have hle1 : q ≤ 1 := Nat.le_of_dvd (by norm_num) hg
+      have h2le := hpr.two_le
+      omega
+    refine ⟨hpr, ?_⟩
+    by_contra hlt7
+    have hlt : q < 7 := by omega
+    have hq2 := hpr.two_le
+    interval_cases q
+    · exact hnot (dvd_mul_of_dvd_left (by norm_num : (2 : ℕ) ∣ 30) p)
+    · exact hnot (dvd_mul_of_dvd_left (by norm_num : (3 : ℕ) ∣ 30) p)
+    · norm_num at hpr
+    · exact hnot (dvd_mul_of_dvd_left (by norm_num : (5 : ℕ) ∣ 30) p)
+    · norm_num at hpr
+  have hle := sum_inv_le_of_card_le_fifteen_seven N.primeFactors hge7 hcard
+  have hge := cycle_235p_sum_ge p N hp hp7 hsq hN hderiv
+  linarith
+-- simp.AI include end: cycle_235p_card_ge_sixteen
+
+theorem cycle_235p_defect_window_shifted (p N r : ℕ) (hp : Nat.Prime p) (hp7 : 7 ≤ p)
+    (hsq : Squarefree N) (hN : N = 31 * p + 30)
+    (hderiv : (∑ q ∈ N.primeFactors, N / q) = 30 * p)
+    (hr : r ∈ N.primeFactors) (hrmin : ∀ q ∈ N.primeFactors, r ≤ q) :
+    7 * (30 * p) ≤ (N.primeFactors.card : ℕ) * N ∧ r ^ 16 ≤ N := by
+  have hcard : 16 ≤ N.primeFactors.card :=
+    cycle_235p_card_ge_sixteen p N hp hp7 hsq (coprime_30p_N_235p p N hp hp7 hN) hN hderiv
+  have hr7 : 7 ≤ r := primeFactors_235p_ge_seven p N r hp hp7 hN hr
+  constructor
+  · have hsum_le : r * (∑ q ∈ N.primeFactors, N / q) ≤ (N.primeFactors.card : ℕ) * N := by
+      rw [Finset.mul_sum]
+      calc ∑ q ∈ N.primeFactors, r * (N / q)
+          ≤ ∑ _q ∈ N.primeFactors, N := by
+            apply Finset.sum_le_sum
+            intro q hq
+            have hdvd : q ∣ N := Nat.dvd_of_mem_primeFactors hq
+            have hqle : r ≤ q := hrmin q hq
+            calc r * (N / q) ≤ q * (N / q) := Nat.mul_le_mul_right (N / q) hqle
+              _ = N := Nat.mul_div_cancel' hdvd
+        _ = (N.primeFactors.card : ℕ) * N := by
+            rw [Finset.sum_const, smul_eq_mul]
+    rw [hderiv] at hsum_le
+    calc 7 * (30 * p) ≤ r * (30 * p) := Nat.mul_le_mul_right (30 * p) hr7
+      _ ≤ (N.primeFactors.card : ℕ) * N := hsum_le
+  · have hprod : ∏ q ∈ N.primeFactors, q = N := Nat.prod_primeFactors_of_squarefree hsq
+    calc r ^ 16 ≤ r ^ N.primeFactors.card :=
+          Nat.pow_le_pow_right (by omega) hcard
+      _ ≤ ∏ q ∈ N.primeFactors, q := by
+          apply Finset.pow_card_le_prod
+          intro q hq
+          exact hrmin q hq
+      _ = N := hprod
+-- simp.AI include end: cycle_235p_defect_window_shifted
+
+theorem cycle_235p_least_prime_cofactor_floor (p N r : ℕ) (hp : p.Prime) (hp7 : 7 ≤ p)
+    (hsq : Squarefree N) (hN : N = 31 * p + 30)
+    (hderiv : (∑ q ∈ N.primeFactors, N / q) = 30 * p)
+    (hr : r ∈ N.primeFactors) (hrmin : ∀ q ∈ N.primeFactors, r ≤ q) :
+    r ^ 15 ≤ 30 * p := by
+  have hr7 : 7 ≤ r := primeFactors_235p_ge_seven p N r hp hp7 hN hr
+  have h16 : r ^ 16 ≤ N :=
+    (cycle_235p_defect_window_shifted p N r hp hp7 hsq hN hderiv hr hrmin).2
+  have hdiv : r ^ 15 ≤ N / r := by
+    rw [Nat.le_div_iff_mul_le (by omega)]
+    calc r ^ 15 * r = r ^ 16 := by rw [mul_comm, ← pow_succ']
+      _ ≤ N := h16
+  have hle : N / r ≤ 30 * p := by
+    have hmem : N / r ≤ ∑ q ∈ N.primeFactors, N / q :=
+      Finset.single_le_sum (f := fun q : ℕ => N / q) (by intro q _; exact Nat.zero_le _) hr
+    omega
+  omega
+-- simp.AI include end: cycle_235p_least_prime_cofactor_floor
+
+theorem cycle_235p_least_prime_card_ratio (p N r : ℕ) (hp : Nat.Prime p) (hp7 : 7 ≤ p) (hsq : Squarefree N) (hN : N = 31 * p + 30) (hderiv : (∑ q ∈ N.primeFactors, N / q) = 30 * p) (hr : r ∈ N.primeFactors) (hrmin : ∀ q ∈ N.primeFactors, r ≤ q) : 30 * r ≤ 31 * N.primeFactors.card := by
+  by_contra hcon
+  set k := N.primeFactors.card with hk
+  have hlt : 31 * k < 30 * r := by omega
+  have hbc := cycle_235p_least_prime_bound_card p N r hp hp7 hsq hN hderiv hr hrmin
+  have hfloor := cycle_235p_least_prime_cofactor_floor p N r hp hp7 hsq hN hderiv hr hrmin
+  have hr7 := primeFactors_235p_ge_seven p N r hp hp7 hN hr
+  have hk_lt_r : k < r := by omega
+  have h30 : 31 * k + 1 ≤ 30 * r := by omega
+  have hmul : p * (31 * k + 1) ≤ p * (30 * r) := mul_le_mul_of_nonneg_left h30 (Nat.zero_le p)
+  have hexp1 : p * (31 * k + 1) = 31 * p * k + p := by ring
+  have hexp2 : p * (30 * r) = 30 * p * r := by ring
+  have hbc' : 30 * p * r ≤ (31 * p + 30) * k := by
+    simpa [hN, hk] using hbc
+  have hbc'' : (31 * p + 30) * k = 31 * p * k + 30 * k := by ring
+  have hp_le : p ≤ 30 * k := by omega
+  have hp_lt : p < 30 * r := by omega
+  have h30p : 30 * p < 900 * r := by omega
+  have hpow : r ^ 15 < 900 * r := by omega
+  have h714 : (900 : ℕ) < 7 ^ 14 := by norm_num
+  have hr14 : (900 : ℕ) < r ^ 14 := by
+    have h : 7 ^ 14 ≤ r ^ 14 := Nat.pow_le_pow_left hr7 14
+    omega
+  have hgt : 900 * r < r ^ 14 * r := Nat.mul_lt_mul_of_pos_right hr14 (by omega : 0 < r)
+  have hsucc : r ^ 15 = r ^ 14 * r := by
+    rw [show (15 : ℕ) = 14 + 1 by norm_num, pow_succ]
+  omega
