@@ -9,7 +9,7 @@ This repository is a public snapshot of a long-running autonomous mathematical i
 <!-- SNAPSHOT_METADATA_START -->
 **Status: unresolved.** The approved formal target has not been proved or refuted in the published snapshot. The verified goal count includes intermediate lemmas, reduced obligations, restored seed knowledge and formally refuted conjectures. It is **not** a measure of proximity to a solution.
 
-The snapshot was extracted on **29 December 2026 at 16:09 AEDT** from run `erdos-307-f269124552b3-20261229-1`.
+The snapshot was extracted on **30 December 2026 at 21:47 AEDT** from run `erdos-307-f269124552b3-20261230-4`.
 <!-- SNAPSHOT_METADATA_END -->
 
 ## Frozen target
@@ -31,18 +31,18 @@ At the published snapshot:
 <!-- SNAPSHOT_COUNTS_START -->
 | Field | Value |
 |---|---:|
-| Goals recorded | 1223 |
-| Verified goals | 1086 |
-| Pending goals | 137 |
-| Verified Lean source files | 1087 (1086 current + 1 historical) |
-| Certified relations | 21 |
+| Goals recorded | 1373 |
+| Verified goals | 1235 |
+| Pending goals | 138 |
+| Verified Lean source files | 1236 (1235 current + 1 historical) |
+| Certified relations | 24 |
 | Module declarations | 30 |
 | Target approved | yes |
 | Target verified | no |
 | Target refuted | no |
 | Run state | snapshot at extraction time |
 
-> The chronology below is historical context and may include earlier snapshots. The machine-readable snapshot files and Lean source dump were captured at 29 December 2026 at 16:09 AEDT: 1223 goals / 1086 verified, 11 new verified goals versus `curated-23`.
+> The chronology below is historical context and may include earlier snapshots. The machine-readable snapshot files and Lean source dump were captured at 30 December 2026 at 21:47 AEDT: 1373 goals / 1235 verified, 22 new verified goals versus `curated-28`.
 <!-- SNAPSHOT_COUNTS_END -->
 
 ## What this repository contains
@@ -69,9 +69,9 @@ LICENSE                       MIT license
 ### What is included
 
 <!-- REPOSITORY_INCLUSION_START -->
-- All 40 retained run archives with a `plan.json` and `frontier.json`, including abandoned and parallel runs.
-- All 24 curated seed plans.
-- Exact verified Lean sources from the current run snapshot: 1087 `.lean` files in `proofs/current/verified/`. They correspond to 1086 verified goals; 1 goal(s) have an additional historical file retained for provenance. `proofs/current/manifest.json` records the mapping and SHA-256 values.
+- All 46 retained run archives with a `plan.json` and `frontier.json`, including abandoned and parallel runs.
+- All 29 curated seed plans.
+- Exact verified Lean sources from the current run snapshot: 1236 `.lean` files in `proofs/current/verified/`. They correspond to 1235 verified goals; 1 goal(s) have an additional historical file retained for provenance. `proofs/current/manifest.json` records the mapping and SHA-256 values.
 - 10 module source file(s) from the active proof workspace.
 - Machine-readable lineage metadata with timestamps, seed sources, loaded-by relationships and goal counts.
 <!-- REPOSITORY_INCLUSION_END -->
@@ -142,11 +142,11 @@ The Lean project pins:
 ### Goal ↔ source file mapping
 
 <!-- SOURCE_MAPPING_START -->
-The snapshot has **1086 verified goals** and **1087 verified Lean source files**. The extra file(s) are retained historical verified versions:
+The snapshot has **1235 verified goals** and **1236 verified Lean source files**. The extra file(s) are retained historical verified versions:
 
-- `three_prime_derivative_eq_31` has 2 retained files:
-  - current: `three_prime_derivative_eq_31-32a5829747d1bd4b.lean`
-  - historical: `three_prime_derivative_eq_31-d4e6b5f7cc3c4488.lean`
+- `giuga_branch_exists_implies_erdos307` has 2 retained files:
+  - current: `giuga_branch_exists_implies_erdos307-843b2fe58041ca74.lean`
+  - historical: `giuga_branch_exists_implies_erdos307-8d8ba37b54d06651.lean`
 
 `proofs/current/manifest.json` records each goal name, file, declaration, statement hash, archive source hash, canonical source hash and file SHA-256. Historical entries are skipped by the default verifier and can be included with `--include-historical`.
 <!-- SOURCE_MAPPING_END -->
@@ -168,7 +168,7 @@ The current archive includes, among many intermediate results:
 
 These are formal results only under their exact recorded statements and hypotheses. The original `Erdos307` target remains unresolved.
 
-## Chronology: from scratch to 20261229-1
+## Chronology: from scratch to 20261230-4
 
 The earliest retained archive is from **19 Dec 2026 at 17:43 local (AEDT)**. It has no `seedKnowledge`, so it is the from-scratch starting point. That run is `erdos-307-20261219-4` (the older path without the target hash).
 
@@ -216,6 +216,7 @@ Times are AEDT (UTC+11). “Verified” counts include restored seed lemmas and 
 | Run | 28 Dec  14:59– 22:51 | `…-20261228-3` | loaded `curated-21` | 1134 goals / 990 verified (snapshot 20261228T121929Z, 28 December 2026 at 23:19 AEDT) |
 | Run | 28 Dec  23:20–29 Dec  12:30 | `…-20261228-4` | loaded `curated-22` | 1214 goals / 1075 verified (snapshot 20261229T014043Z, 29 December 2026 at 12:40 AEDT) |
 | Run | 29 Dec  13:44– 15:58 | `…-20261229-1` | loaded `curated-23` | 1223 goals / 1086 verified (snapshot 20261229T050933Z, 29 December 2026 at 16:09 AEDT) |
+| Run | 30 Dec  16:29– 21:32 | `…-20261230-4` | loaded `curated-28` | 1373 goals / 1235 verified (snapshot 20261230T104708Z, 30 December 2026 at 21:47 AEDT) |
 
 ### Parallel / abandoned branches
 
