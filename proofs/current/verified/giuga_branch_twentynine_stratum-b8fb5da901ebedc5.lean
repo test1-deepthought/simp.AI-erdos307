@@ -1,0 +1,411 @@
+-- Stratum extension to 29: {3,5,7,11,13,17,19,23,29} | M gives M mod (130310230050 * 361 * 529 * 841) = 6551415020936340555.
+
+-- simp.AI include begin: giuga_branch_twentythree_stratum sha256=bf5f3cde04a6df9e0f7fbc7444ad7bd60e3dcf5555912e21b9e9d5a744c0a1c4
+-- Stratum extension to 23: {3,5,7,11,13,17,19,23} | M gives M mod (130310230050 * 361 * 529) = 6603654140288205.
+
+-- simp.AI include begin: giuga_branch_nineteen_stratum sha256=fd7b4e89c1f92844f1cd5687443a4bebfd31dfc14b53563f5ba58c01d8f6a314
+-- Stratum extension to 19: {3,5,7,11,13,17,19} | M gives M mod (130310230050 * 361) = 17775113561205.
+
+-- simp.AI include begin: giuga_branch_seventeen_stratum sha256=0f66ee8ae27b0b9415c3d99dd127fb08642b6807ee29644d350cf4d1a1d11a90
+-- Stratum extension to 17: {3,5,7,11,13,17} | M gives M mod (450900450 * 289) = 52922274405.
+
+-- simp.AI include begin: crt_modEq_mul_of_coprime sha256=101054a0cd63dabd2a2a9c4fb2a06265bd2f58ea58562ad85d7691d5a8fad125
+theorem crt_modEq_mul_of_coprime (M M1 m n : ℕ) (hmn : Nat.Coprime m n)
+    (h1 : M % m = M1 % m) (h2 : M % n = M1 % n) :
+    M % (m * n) = M1 % (m * n) := by
+  exact (Nat.modEq_and_modEq_iff_modEq_mul hmn).mp ⟨h1, h2⟩
+-- simp.AI include end: crt_modEq_mul_of_coprime
+
+-- simp.AI include begin: giuga_branch_prime_dvd_forces_mod_sq sha256=662ee9b5ce2eb0ab18c9c520d65800a4066a6d642687be7868ae7013976fd544
+theorem not_sq_dvd_of_squarefree (N s : ℕ) (hsq : Squarefree N) (hs : 2 ≤ s) : ¬ (s ^ 2 ∣ N) := by
+  intro hdvd
+  have hss : s * s ∣ N := by simpa [pow_two] using hdvd
+  have hunit : IsUnit s := hsq s hss
+  have hs1 : s = 1 := by simpa using hunit
+  omega
+
+theorem giuga_prime_dvd_cofactor_plus_four (M p : ℕ) (hM : 2 ≤ M) (hsq : Squarefree M)
+    (hp : p ∈ M.primeFactors)
+    (h : (∑ q ∈ M.primeFactors, M / q) = 2 * M - 4) :
+    p ∣ (M / p + 4) := by
+  have hp_prime : Nat.Prime p := (Nat.mem_primeFactors.mp hp).1
+  have hp_dvd : p ∣ M := (Nat.mem_primeFactors.mp hp).2.1
+  have hMxp : p * (M / p) = M := Nat.mul_div_cancel' hp_dvd
+  set T := ∑ q ∈ M.primeFactors.erase p, M / q with hTdef
+  have hsplit : M / p + T = 2 * M - 4 := by
+    rw [hTdef]
+    rw [Finset.add_sum_erase M.primeFactors (fun q => M / q) hp]
+    exact h
+  have hT_dvd : p ∣ T := by
+    rw [hTdef]
+    apply Finset.dvd_sum
+    intro q hq
+    have hqmem : q ∈ M.primeFactors := Finset.mem_of_mem_erase hq
+    have hq_prime : Nat.Prime q := (Nat.mem_primeFactors.mp hqmem).1
+    have hq_dvd : q ∣ M := (Nat.mem_primeFactors.mp hqmem).2.1
+    have hqne : q ≠ p := (Finset.mem_erase.mp hq).1
+    have hcop : Nat.Coprime q p := (Nat.coprime_primes hq_prime hp_prime).mpr hqne
+    have hqX : q ∣ M / p := by
+      have hmul : q ∣ p * (M / p) := by rw [hMxp]; exact hq_dvd
+      exact hcop.dvd_of_dvd_mul_left hmul
+    refine ⟨(M / p) / q, ?_⟩
+    conv_lhs => rw [← hMxp]
+    exact Nat.mul_div_assoc p hqX
+  have hp_2M : p ∣ 2 * M := by
+    obtain ⟨k, hk⟩ := hp_dvd
+    exact ⟨2 * k, by rw [hk]; ring⟩
+  have hsub : p ∣ (2 * M - T) := Nat.dvd_sub hp_2M hT_dvd
+  have h4 : 2 * M - 4 + 4 = 2 * M := Nat.sub_add_cancel (show 4 ≤ 2 * M by omega)
+  have haT : (M / p + 4) + T = 2 * M := by
+    calc (M / p + 4) + T = (M / p + T) + 4 := by ring
+      _ = (2 * M - 4) + 4 := by rw [hsplit]
+      _ = 2 * M := h4
+  have heq2 : M / p + 4 = 2 * M - T := by
+    rw [← haT, Nat.add_sub_cancel_right]
+  rw [heq2]
+  exact hsub
+
+theorem giuga_prime_dvd_cofactor_add_four (M : ℕ) (hsq : Squarefree M) (hM : 2 ≤ M)
+    (hderiv : (∑ p ∈ M.primeFactors, M / p) = 2 * M - 4) :
+    ∀ p ∈ M.primeFactors, p ∣ (M / p + 4) := by
+  intro p hp
+  exact giuga_prime_dvd_cofactor_plus_four M p hM hsq hp hderiv
+
+theorem giuga_branch_prime_dvd_forces_mod_sq (M p : ℕ) (hM : 2 ≤ M) (hsq : Squarefree M)
+    (hderiv : (∑ q ∈ M.primeFactors, M / q) = 2 * M - 4) (hp : p ∈ M.primeFactors)
+    (hp5 : 5 ≤ p) :
+    M % (p * p) = p * (p - 4) := by
+  have hdvd : p ∣ M := Nat.dvd_of_mem_primeFactors hp
+  have hMq : p * (M / p) = M := Nat.mul_div_cancel' hdvd
+  have hco : p ∣ M / p + 4 := giuga_prime_dvd_cofactor_add_four M hsq hM hderiv p hp
+  have hnsq : ¬ (p ^ 2 ∣ M) := not_sq_dvd_of_squarefree M p hsq (by omega)
+  set q := M / p with hqdef
+  have hndvd : ¬ (p ∣ q) := by
+    intro h
+    apply hnsq
+    rcases h with ⟨k, hk⟩
+    refine ⟨k, ?_⟩
+    rw [pow_two, ← hMq, hk]
+    ring
+  set t := p * (q / p) with htdef
+  have hqrepr : t + q % p = q := by
+    rw [htdef]
+    exact Nat.div_add_mod q p
+  have hlt : q % p < p := Nat.mod_lt q (by omega)
+  have hne : q % p ≠ 0 := by
+    intro h0
+    exact hndvd (Nat.dvd_of_mod_eq_zero h0)
+  have hsum : q + 4 = t + (q % p + 4) := by omega
+  have hpt : p ∣ t := by
+    rw [htdef]
+    exact ⟨q / p, rfl⟩
+  have hp4 : p ∣ q % p + 4 := by
+    have h1 : p ∣ t + (q % p + 4) := by rw [← hsum]; exact hco
+    have hsub : p ∣ t + (q % p + 4) - t := Nat.dvd_sub h1 hpt
+    rwa [Nat.add_sub_cancel_left] at hsub
+  rcases hp4 with ⟨k, hk⟩
+  have hkpos : 0 < k := by
+    rcases Nat.eq_zero_or_pos k with h | h
+    · rw [h] at hk; omega
+    · exact h
+  have hklt : k < 2 := by nlinarith [hk, hlt, hkpos, hp5]
+  have hk1 : k = 1 := by omega
+  rw [hk1, Nat.mul_one] at hk
+  have hr : q % p = p - 4 := by omega
+  have hqeq : q = t + (p - 4) := by omega
+  have hMform : M = p * (p - 4) + (q / p) * (p * p) := by
+    have h1 : M = p * q := by rw [← hMq, hqdef]
+    rw [hqeq, htdef] at h1
+    rw [h1]
+    ring
+  have hlt2 : p * (p - 4) < p * p := Nat.mul_lt_mul_of_pos_left (by omega) (by omega)
+  rw [hMform, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hlt2]
+-- simp.AI include end: giuga_branch_prime_dvd_forces_mod_sq
+
+-- simp.AI include begin: giuga_branch_three_five_seven_eleven_thirteen_dvd_mod sha256=c1cd46dcf4600df0f8a084982f9db29262808f1b18283285c2b2d34361abcb8a
+-- Stratum extension: forced primes {3,5,7,11,13} give M congruent to 166921755 mod 450900450.
+
+-- simp.AI include begin: crt_modEq_mul_of_coprime sha256=101054a0cd63dabd2a2a9c4fb2a06265bd2f58ea58562ad85d7691d5a8fad125
+theorem sum_div_mod_prime_of_mem_primeFactors (M p : ℕ) (hM : Squarefree M)
+    (hp : p ∈ M.primeFactors) :
+    (∑ q ∈ M.primeFactors, M / q) % p = (M / p) % p := by
+  have hp_prime : Nat.Prime p := (Nat.mem_primeFactors.mp hp).1
+  have hp_dvd : p ∣ M := (Nat.mem_primeFactors.mp hp).2.1
+  have hsplit := Finset.sum_erase_add M.primeFactors (fun q => M / q) hp
+  have hdvd : p ∣ ∑ q ∈ M.primeFactors.erase p, M / q := by
+    apply Finset.dvd_sum
+    intro q hq
+    have hq_ne : q ≠ p := (Finset.mem_erase.mp hq).1
+    have hq_mem : q ∈ M.primeFactors := (Finset.mem_erase.mp hq).2
+    have hq_prime : Nat.Prime q := (Nat.mem_primeFactors.mp hq_mem).1
+    have hq_dvd : q ∣ M := (Nat.mem_primeFactors.mp hq_mem).2.1
+    have hmul : M = q * (M / q) := (Nat.mul_div_cancel' hq_dvd).symm
+    have hp_dvd_prod : p ∣ q * (M / q) := by
+      rw [← hmul]
+      exact hp_dvd
+    rcases (hp_prime.dvd_mul.mp hp_dvd_prod) with hpq | hpq
+    · exfalso
+      have hpq_eq : p = q := (Nat.prime_dvd_prime_iff_eq hp_prime hq_prime).mp hpq
+      exact hq_ne hpq_eq.symm
+    · exact hpq
+  obtain ⟨k, hk⟩ := hdvd
+  have hsum_eq : (∑ q ∈ M.primeFactors, M / q) = M / p + p * k := by
+    rw [← hsplit, hk, add_comm]
+  rw [hsum_eq]
+  exact Nat.add_mul_mod_self_left (M / p) p k
+-- simp.AI include end: sum_div_mod_prime_of_mem_primeFactors
+theorem dvd_div_add_four_of_deriv_eq_two_mul_sub_four (M p : ℕ)
+    (hsq : Squarefree M) (hp : p ∈ M.primeFactors) (hM2 : 2 ≤ M)
+    (h : (∑ q ∈ M.primeFactors, M / q) = 2 * M - 4) : p ∣ M / p + 4 := by
+  have hpp : p.Prime := Nat.prime_of_mem_primeFactors hp
+  have hp2 : 2 ≤ p := hpp.two_le
+  have hdvd : p ∣ M := Nat.dvd_of_mem_primeFactors hp
+  have h4 : 4 ≤ 2 * M := by omega
+  have h1 : (2 * M - 4) % p = (M / p) % p := by
+    rw [← h]
+    exact sum_div_mod_prime_of_mem_primeFactors M p hsq hp
+  have h2M : (2 * M) % p = 0 :=
+    Nat.mod_eq_zero_of_dvd (Dvd.dvd.mul_left hdvd 2)
+  have h3 : (2 * M - 4 + 4) % p = 0 := by
+    rw [Nat.sub_add_cancel h4]; exact h2M
+  have step : (M / p + 4) % p = ((2 * M - 4) + 4) % p := by
+    rw [Nat.add_mod (M / p) 4 p, Nat.add_mod (2 * M - 4) 4 p, h1]
+  have hfin : (M / p + 4) % p = 0 := step.trans h3
+  exact Nat.dvd_of_mod_eq_zero hfin
+-- simp.AI include end: dvd_div_add_four_of_deriv_eq_two_mul_sub_four
+
+theorem giuga_branch_three_dvd_M_mod_nine (M : ℕ) (hsq : Squarefree M) (hM : 2 ≤ M) (h : (∑ q ∈ M.primeFactors, M / q) = 2 * M - 4) (h3 : (3 : ℕ) ∈ M.primeFactors) : M % 9 = 6 := by
+  have hdvd : (3 : ℕ) ∣ M := Nat.dvd_of_mem_primeFactors h3
+  have hcong : (3 : ℕ) ∣ M / 3 + 4 := dvd_div_add_four_of_deriv_eq_two_mul_sub_four M 3 hsq h3 hM h
+  obtain ⟨k, hk⟩ := hcong
+  have hdiv : M = 3 * (M / 3) := by
+    have := Nat.div_mul_cancel hdvd
+    omega
+  omega
+-- simp.AI include end: giuga_branch_three_dvd_M_mod_nine
+
+-- simp.AI include begin: giuga_branch_five_dvd_forces_mod_twentyfive sha256=b15f1cc6bfe2c062ca98d96d417759de1a9380d4718fadf5dfbf749b3c12c274
+theorem giuga_branch_five_dvd_forces_mod_twentyfive (M : ℕ) (hM : 2 ≤ M) (hsq : Squarefree M)
+    (hderiv : (∑ p ∈ M.primeFactors, M / p) = 2 * M - 4) (h5 : 5 ∈ M.primeFactors) :
+    M % 25 = 5 := by
+  have hdvd5 : 5 ∣ M := Nat.dvd_of_mem_primeFactors h5
+  have hco : 5 ∣ M / 5 + 4 := giuga_prime_dvd_cofactor_add_four M hsq hM hderiv 5 h5
+  have hnsq : ¬ (5 ^ 2 ∣ M) := not_sq_dvd_of_squarefree M 5 hsq (by norm_num)
+  have hM5 : 5 * (M / 5) = M := Nat.mul_div_cancel' hdvd5
+  have hndvd : ¬ (5 ∣ M / 5) := by
+    intro h
+    apply hnsq
+    rcases h with ⟨k, hk⟩
+    refine ⟨k, ?_⟩
+    rw [← hM5, hk]
+    ring
+  have hdivmod := Nat.div_add_mod (M / 5) 5
+  have hlt : (M / 5) % 5 < 5 := Nat.mod_lt _ (by norm_num)
+  have hne : (M / 5) % 5 ≠ 0 := by
+    intro h0
+    exact hndvd (Nat.dvd_of_mod_eq_zero h0)
+  rcases hco with ⟨t, ht⟩
+  have hmod : (M / 5) % 5 = 1 := by omega
+  have hMeq : M = 5 * (M / 5) := hM5.symm
+  have hq : M / 5 = 5 * (M / 5 / 5) + 1 := by omega
+  omega
+-- simp.AI include end: giuga_branch_five_dvd_forces_mod_twentyfive
+
+theorem giuga_branch_three_five_dvd_mod_225 (M : ℕ) (hsq : Squarefree M) (hM : 2 ≤ M)
+    (hderiv : (∑ q ∈ M.primeFactors, M / q) = 2 * M - 4)
+    (h3 : (3 : ℕ) ∈ M.primeFactors) (h5 : (5 : ℕ) ∈ M.primeFactors) :
+    M % 225 = 105 := by
+  have h9 : M % 9 = 6 := giuga_branch_three_dvd_M_mod_nine M hsq hM hderiv h3
+  have h25 : M % 25 = 5 := giuga_branch_five_dvd_forces_mod_twentyfive M hM hsq hderiv h5
+  have hdm := Nat.div_add_mod M 25
+  rw [h25] at hdm
+  have hdm9 := Nat.div_add_mod (M / 25) 9
+  have h1 : M = 25 * (M / 25) + 5 := by omega
+  have h2 : (M / 25) % 9 = 4 := by
+    have : M % 9 = (25 * (M / 25) + 5) % 9 := by rw [← h1]
+    rw [this] at h9
+    omega
+  have h3' := Nat.div_add_mod (M / 25) 9
+  have h4 : M = 225 * ((M / 25) / 9) + 105 := by omega
+  rw [h4]
+  simp [Nat.add_mod, Nat.mul_mod]
+-- simp.AI include end: giuga_branch_three_five_dvd_mod_225
+
+-- simp.AI include begin: crt_mod_225_49 sha256=f222a32a1ac7b7c64173a5825b29fc2faeb5ee24b20f23cc92ed1974f8caa03c
+theorem crt_mod_225_49 (M : ℕ) (h225 : M % 225 = 105) (h49 : M % 49 = 21) : M % 11025 = 3255 := by
+  omega
+-- simp.AI include end: crt_mod_225_49
+
+theorem giuga_branch_three_five_seven_dvd_mod_11025 (M : ℕ) (hsq : Squarefree M) (hM : 2 ≤ M)
+    (hderiv : (∑ q ∈ M.primeFactors, M / q) = 2 * M - 4)
+    (h3 : (3 : ℕ) ∈ M.primeFactors) (h5 : (5 : ℕ) ∈ M.primeFactors)
+    (h7 : (7 : ℕ) ∈ M.primeFactors) :
+    M % 11025 = 3255 := by
+  have h225 : M % 225 = 105 :=
+    giuga_branch_three_five_dvd_mod_225 M hsq hM hderiv h3 h5
+  have h49' : M % 49 = 7 * (7 - 4) :=
+    giuga_branch_prime_dvd_forces_mod_sq M 7 hM hsq hderiv h7 (by norm_num)
+  have h49 : M % 49 = 21 := by omega
+  exact crt_mod_225_49 M h225 h49
+-- simp.AI include end: giuga_branch_three_five_seven_dvd_mod_11025
+
+-- simp.AI include begin: crt_mod_11025_121 sha256=fffafdba1267923a5a72c6e523bbec97fbc4a9e40f8d4112c0f81bf92f333b0f
+theorem crt_mod_11025_121 (M : ℕ) (h11025 : M % 11025 = 3255) (h121 : M % 121 = 77) : M % 1334025 = 168630 := by
+  omega
+-- simp.AI include end: crt_mod_11025_121
+theorem giuga_branch_three_five_seven_eleven_dvd_mod (M : ℕ) (hsq : Squarefree M) (hM : 2 ≤ M)
+    (hderiv : (∑ q ∈ M.primeFactors, M / q) = 2 * M - 4)
+    (h3 : (3 : ℕ) ∈ M.primeFactors) (h5 : (5 : ℕ) ∈ M.primeFactors)
+    (h7 : (7 : ℕ) ∈ M.primeFactors) (h11 : (11 : ℕ) ∈ M.primeFactors) :
+    M % 1334025 = 168630 := by
+  have h11025 : M % 11025 = 3255 :=
+    giuga_branch_three_five_seven_dvd_mod_11025 M hsq hM hderiv h3 h5 h7
+  have h121 : M % 121 = 77 := by
+    have h := giuga_branch_prime_dvd_forces_mod_sq M 11 hM hsq hderiv h11 (by norm_num)
+    norm_num at h
+    exact h
+  exact crt_mod_11025_121 M h11025 h121
+-- simp.AI include end: giuga_branch_three_five_seven_eleven_dvd_mod
+
+-- simp.AI include begin: giuga_branch_three_five_seven_eleven_odd_mod sha256=adba6b353169ece6f59ebfdadd0f761e2865074fd51273b87778f79010d8c6ae
+theorem giuga_branch_three_five_seven_eleven_odd_mod (M : ℕ) (hmod : M % 1334025 = 168630)
+    (hodd : Odd M) : M % 2668050 = 1502655 := by
+  have hM2 : M % 2 = 1 := Nat.odd_iff.mp hodd
+  have hpair : Nat.ModEq 1334025 M 1502655 ∧ Nat.ModEq 2 M 1502655 := ⟨hmod, hM2⟩
+  have hcop : Nat.Coprime 1334025 2 := by norm_num
+  have hfin : Nat.ModEq (1334025 * 2) M 1502655 :=
+    (Nat.modEq_and_modEq_iff_modEq_mul hcop).mp hpair
+  exact hfin
+-- simp.AI include end: giuga_branch_three_five_seven_eleven_odd_mod
+
+theorem giuga_branch_three_five_seven_eleven_thirteen_dvd_mod
+    (M : ℕ) (hsq : Squarefree M) (hM : 2 ≤ M) (hodd : Odd M)
+    (hderiv : (∑ q ∈ M.primeFactors, M / q) = 2 * M - 4)
+    (h3 : (3 : ℕ) ∈ M.primeFactors) (h5 : (5 : ℕ) ∈ M.primeFactors)
+    (h7 : (7 : ℕ) ∈ M.primeFactors) (h11 : (11 : ℕ) ∈ M.primeFactors)
+    (h13 : (13 : ℕ) ∈ M.primeFactors) :
+    M % 450900450 = 166921755 := by
+  have h133 := giuga_branch_three_five_seven_eleven_dvd_mod M hsq hM hderiv h3 h5 h7 h11
+  have hoddmod : M % 2668050 = 1502655 :=
+    giuga_branch_three_five_seven_eleven_odd_mod M h133 hodd
+  have h13sq := giuga_branch_prime_dvd_forces_mod_sq M 13 hM hsq hderiv h13 (by norm_num)
+  have h169 : M % 169 = 117 := by
+    simpa using h13sq
+  have hc : Nat.Coprime 2668050 169 := by decide
+  have e1 : (166921755 : ℕ) % 2668050 = 1502655 := by norm_num
+  have e2 : (166921755 : ℕ) % 169 = 117 := by norm_num
+  have h1 : M % 2668050 = 166921755 % 2668050 := by rw [hoddmod, e1]
+  have h2 : M % 169 = 166921755 % 169 := by rw [h169, e2]
+  have hm := crt_modEq_mul_of_coprime M 166921755 2668050 169 hc h1 h2
+  have hnum : 2668050 * 169 = 450900450 := by norm_num
+  rw [hm, hnum]
+-- simp.AI include end: giuga_branch_three_five_seven_eleven_thirteen_dvd_mod
+
+theorem giuga_branch_seventeen_stratum (M : ℕ) (hsq : Squarefree M) (hM : 2 ≤ M) (hodd : Odd M)
+    (hderiv : (∑ q ∈ M.primeFactors, M / q) = 2 * M - 4)
+    (h3 : (3 : ℕ) ∈ M.primeFactors) (h5 : (5 : ℕ) ∈ M.primeFactors)
+    (h7 : (7 : ℕ) ∈ M.primeFactors) (h11 : (11 : ℕ) ∈ M.primeFactors)
+    (h13 : (13 : ℕ) ∈ M.primeFactors) (h17 : (17 : ℕ) ∈ M.primeFactors) :
+    M % 130310230050 = 52922274405 := by
+  have hA : M % 450900450 = 166921755 :=
+    giuga_branch_three_five_seven_eleven_thirteen_dvd_mod M hsq hM hodd hderiv h3 h5 h7 h11 h13
+  have hB2 : M % 289 = 221 := by
+    have h := giuga_branch_prime_dvd_forces_mod_sq M 17 hM hsq hderiv h17 (by norm_num)
+    norm_num at h
+    exact h
+  have hcop : Nat.Coprime 450900450 289 := by decide
+  have e1 : (52922274405 : ℕ) % 450900450 = 166921755 := by norm_num
+  have e2 : (52922274405 : ℕ) % 289 = 221 := by norm_num
+  have h1 : M % 450900450 = 52922274405 % 450900450 := by rw [hA, e1]
+  have h2 : M % 289 = 52922274405 % 289 := by rw [hB2, e2]
+  have hc := crt_modEq_mul_of_coprime M 52922274405 450900450 289 hcop h1 h2
+  have hmul : (450900450 : ℕ) * 289 = 130310230050 := by norm_num
+  have e3 : (52922274405 : ℕ) % 130310230050 = 52922274405 := by norm_num
+  rw [hmul] at hc
+  rw [e3] at hc
+  exact hc
+-- simp.AI include end: giuga_branch_seventeen_stratum
+
+theorem giuga_branch_nineteen_stratum (M : ℕ) (hsq : Squarefree M) (hM : 2 ≤ M) (hodd : Odd M)
+    (hderiv : (∑ q ∈ M.primeFactors, M / q) = 2 * M - 4)
+    (h3 : (3 : ℕ) ∈ M.primeFactors) (h5 : (5 : ℕ) ∈ M.primeFactors)
+    (h7 : (7 : ℕ) ∈ M.primeFactors) (h11 : (11 : ℕ) ∈ M.primeFactors)
+    (h13 : (13 : ℕ) ∈ M.primeFactors) (h17 : (17 : ℕ) ∈ M.primeFactors)
+    (h19 : (19 : ℕ) ∈ M.primeFactors) :
+    M % 47041993048050 = 17775113561205 := by
+  have h17res : M % 130310230050 = 52922274405 :=
+    giuga_branch_seventeen_stratum M hsq hM hodd hderiv h3 h5 h7 h11 h13 h17
+  have h19sq : M % (19 * 19) = 19 * (19 - 4) :=
+    giuga_branch_prime_dvd_forces_mod_sq M 19 hM hsq hderiv h19 (by norm_num)
+  have h19res : M % 361 = 285 := by
+    norm_num at h19sq
+    exact h19sq
+  have hx1 : (17775113561205 : ℕ) % 130310230050 = 52922274405 := by norm_num
+  have hx2 : (17775113561205 : ℕ) % 361 = 285 := by norm_num
+  have hcop : Nat.Coprime 130310230050 361 := by norm_num
+  have hm1 : M ≡ 17775113561205 [MOD 130310230050] := by
+    rw [Nat.ModEq, h17res, hx1]
+  have hm2 : M ≡ 17775113561205 [MOD 361] := by
+    rw [Nat.ModEq, h19res, hx2]
+  have hcomb : M % (130310230050 * 361) = 17775113561205 % (130310230050 * 361) :=
+    Nat.modEq_and_modEq_iff_modEq_mul hcop |>.mp ⟨hm1, hm2⟩
+  have hlt : 17775113561205 < 130310230050 * 361 := by norm_num
+  rw [Nat.mod_eq_of_lt hlt] at hcomb
+  exact hcomb
+-- simp.AI include end: giuga_branch_nineteen_stratum
+
+theorem giuga_branch_twentythree_stratum (M : ℕ) (hsq : Squarefree M) (hM : 2 ≤ M) (hodd : Odd M)
+    (hderiv : (∑ q ∈ M.primeFactors, M / q) = 2 * M - 4)
+    (h3 : (3 : ℕ) ∈ M.primeFactors) (h5 : (5 : ℕ) ∈ M.primeFactors)
+    (h7 : (7 : ℕ) ∈ M.primeFactors) (h11 : (11 : ℕ) ∈ M.primeFactors)
+    (h13 : (13 : ℕ) ∈ M.primeFactors) (h17 : (17 : ℕ) ∈ M.primeFactors)
+    (h19 : (19 : ℕ) ∈ M.primeFactors) (h23 : (23 : ℕ) ∈ M.primeFactors) :
+    M % 24885214322418450 = 6603654140288205 := by
+  have h19res : M % 47041993048050 = 17775113561205 :=
+    giuga_branch_nineteen_stratum M hsq hM hodd hderiv h3 h5 h7 h11 h13 h17 h19
+  have h23sq : M % (23 * 23) = 23 * (23 - 4) :=
+    giuga_branch_prime_dvd_forces_mod_sq M 23 hM hsq hderiv h23 (by norm_num)
+  have h23res : M % 529 = 437 := by
+    norm_num at h23sq
+    exact h23sq
+  have hx1 : (6603654140288205 : ℕ) % 47041993048050 = 17775113561205 := by norm_num
+  have hx2 : (6603654140288205 : ℕ) % 529 = 437 := by norm_num
+  have hcop : Nat.Coprime 47041993048050 529 := by norm_num
+  have hm1 : M ≡ 6603654140288205 [MOD 47041993048050] := by
+    rw [Nat.ModEq, h19res, hx1]
+  have hm2 : M ≡ 6603654140288205 [MOD 529] := by
+    rw [Nat.ModEq, h23res, hx2]
+  have hcomb : M % (47041993048050 * 529) = 6603654140288205 % (47041993048050 * 529) :=
+    Nat.modEq_and_modEq_iff_modEq_mul hcop |>.mp ⟨hm1, hm2⟩
+  have hlt : 6603654140288205 < 47041993048050 * 529 := by norm_num
+  rw [Nat.mod_eq_of_lt hlt] at hcomb
+  exact hcomb
+-- simp.AI include end: giuga_branch_twentythree_stratum
+
+theorem giuga_branch_twentynine_stratum (M : ℕ) (hsq : Squarefree M) (hM : 2 ≤ M) (hodd : Odd M)
+    (hderiv : (∑ q ∈ M.primeFactors, M / q) = 2 * M - 4)
+    (h3 : (3 : ℕ) ∈ M.primeFactors) (h5 : (5 : ℕ) ∈ M.primeFactors)
+    (h7 : (7 : ℕ) ∈ M.primeFactors) (h11 : (11 : ℕ) ∈ M.primeFactors)
+    (h13 : (13 : ℕ) ∈ M.primeFactors) (h17 : (17 : ℕ) ∈ M.primeFactors)
+    (h19 : (19 : ℕ) ∈ M.primeFactors) (h23 : (23 : ℕ) ∈ M.primeFactors)
+    (h29 : (29 : ℕ) ∈ M.primeFactors) :
+    M % 20928465245153916450 = 6551415020936340555 := by
+  have h23res : M % 24885214322418450 = 6603654140288205 :=
+    giuga_branch_twentythree_stratum M hsq hM hodd hderiv h3 h5 h7 h11 h13 h17 h19 h23
+  have h29sq : M % (29 * 29) = 29 * (29 - 4) :=
+    giuga_branch_prime_dvd_forces_mod_sq M 29 hM hsq hderiv h29 (by norm_num)
+  have h29res : M % 841 = 725 := by
+    norm_num at h29sq
+    exact h29sq
+  have hx1 : (6551415020936340555 : ℕ) % 24885214322418450 = 6603654140288205 := by norm_num
+  have hx2 : (6551415020936340555 : ℕ) % 841 = 725 := by norm_num
+  have hcop : Nat.Coprime 24885214322418450 841 := by norm_num
+  have hm1 : M ≡ 6551415020936340555 [MOD 24885214322418450] := by
+    rw [Nat.ModEq, h23res, hx1]
+  have hm2 : M ≡ 6551415020936340555 [MOD 841] := by
+    rw [Nat.ModEq, h29res, hx2]
+  have hcomb : M % (24885214322418450 * 841) = 6551415020936340555 % (24885214322418450 * 841) :=
+    Nat.modEq_and_modEq_iff_modEq_mul hcop |>.mp ⟨hm1, hm2⟩
+  have hlt : 6551415020936340555 < 24885214322418450 * 841 := by norm_num
+  rw [Nat.mod_eq_of_lt hlt] at hcomb
+  exact hcomb

@@ -33,8 +33,8 @@
     "seed:curated-14",
     "run:erdos-307-f269124552b3-20261226-7"
   ],
-  "latest_run": "erdos-307-f269124552b3-20261229-2",
-  "latest_snapshot_id": "20261229T095222Z",
+  "latest_run": "erdos-307-f269124552b3-20261230-5",
+  "latest_snapshot_id": "20270102T132804Z",
   "runs": [
     {
       "id": "erdos-307-20261219-4",
@@ -773,6 +773,114 @@
       "target_verified": false,
       "target_refuted": false,
       "snapshot": "snapshots/runs/erdos-307-f269124552b3-20261229-2/plan.json"
+    },
+    {
+      "id": "erdos-307-f269124552b3-20261229-3",
+      "created_at": "2026-12-29T09:54:00.047Z",
+      "updated_at": "2026-12-29T13:24:16.221Z",
+      "archive_mtime_local": "2026-12-30T00:24:16+11:00",
+      "loaded_seed": "curated-25",
+      "goals": 1260,
+      "verified": 1126,
+      "pending": 134,
+      "refuted_by_evidence": 68,
+      "relations": 21,
+      "module_declarations": 30,
+      "strategies": 9,
+      "target_approved": true,
+      "target_verified": false,
+      "target_refuted": false,
+      "snapshot": "snapshots/runs/erdos-307-f269124552b3-20261229-3/plan.json"
+    },
+    {
+      "id": "erdos-307-f269124552b3-20261230-1",
+      "created_at": "2026-12-29T14:01:51.198Z",
+      "updated_at": "2026-12-29T22:55:34.674Z",
+      "archive_mtime_local": "2026-12-30T09:55:35+11:00",
+      "loaded_seed": "curated-26",
+      "goals": 1325,
+      "verified": 1189,
+      "pending": 136,
+      "refuted_by_evidence": 69,
+      "relations": 21,
+      "module_declarations": 30,
+      "strategies": 48,
+      "target_approved": true,
+      "target_verified": false,
+      "target_refuted": false,
+      "snapshot": "snapshots/runs/erdos-307-f269124552b3-20261230-1/plan.json"
+    },
+    {
+      "id": "erdos-307-f269124552b3-20261230-2",
+      "created_at": "2026-12-29T23:15:44.783Z",
+      "updated_at": "2026-12-30T02:45:20.880Z",
+      "archive_mtime_local": "2026-12-30T13:45:21+11:00",
+      "loaded_seed": "curated-27",
+      "goals": 1349,
+      "verified": 1213,
+      "pending": 136,
+      "refuted_by_evidence": 69,
+      "relations": 23,
+      "module_declarations": 30,
+      "strategies": 15,
+      "target_approved": true,
+      "target_verified": false,
+      "target_refuted": false,
+      "snapshot": "snapshots/runs/erdos-307-f269124552b3-20261230-2/plan.json"
+    },
+    {
+      "id": "erdos-307-f269124552b3-20261230-3",
+      "created_at": "2026-12-30T03:02:27.834Z",
+      "updated_at": "2026-12-30T03:56:41.482Z",
+      "archive_mtime_local": "2026-12-30T14:56:41+11:00",
+      "loaded_seed": "curated-28",
+      "goals": 1349,
+      "verified": 1213,
+      "pending": 136,
+      "refuted_by_evidence": 69,
+      "relations": 23,
+      "module_declarations": 30,
+      "strategies": 3,
+      "target_approved": true,
+      "target_verified": false,
+      "target_refuted": false,
+      "snapshot": "snapshots/runs/erdos-307-f269124552b3-20261230-3/plan.json"
+    },
+    {
+      "id": "erdos-307-f269124552b3-20261230-4",
+      "created_at": "2026-12-30T05:29:24.020Z",
+      "updated_at": "2026-12-30T10:32:13.915Z",
+      "archive_mtime_local": "2026-12-30T21:32:14+11:00",
+      "loaded_seed": "curated-28",
+      "goals": 1373,
+      "verified": 1235,
+      "pending": 138,
+      "refuted_by_evidence": 69,
+      "relations": 24,
+      "module_declarations": 30,
+      "strategies": 12,
+      "target_approved": true,
+      "target_verified": false,
+      "target_refuted": false,
+      "snapshot": "snapshots/runs/erdos-307-f269124552b3-20261230-4/plan.json"
+    },
+    {
+      "id": "erdos-307-f269124552b3-20261230-5",
+      "created_at": "2026-12-30T10:49:26.359Z",
+      "updated_at": "2027-01-02T13:03:21.999Z",
+      "archive_mtime_local": "2027-01-03T00:03:23+11:00",
+      "loaded_seed": "curated-29",
+      "goals": 1823,
+      "verified": 1671,
+      "pending": 152,
+      "refuted_by_evidence": 70,
+      "relations": 31,
+      "module_declarations": 30,
+      "strategies": 250,
+      "target_approved": true,
+      "target_verified": false,
+      "target_refuted": false,
+      "snapshot": "snapshots/runs/erdos-307-f269124552b3-20261230-5/plan.json"
     }
   ],
   "seeds": [
@@ -1138,6 +1246,77 @@
       "pending": 135,
       "refuted_in_seed_knowledge": 75,
       "snapshot": "snapshots/seeds/curated-25/plan.json",
+      "loaded_by": [
+        "erdos-307-f269124552b3-20261229-3"
+      ]
+    },
+    {
+      "id": "curated-26",
+      "directory_name": "erdos-307-f269124552b3-curated-26",
+      "source_run": "erdos-307-f269124552b3-20261229-3",
+      "sealed_at_local": "2026-12-30T00:56:49+11:00",
+      "goals": 1260,
+      "verified": 1126,
+      "pending": 134,
+      "refuted_in_seed_knowledge": 75,
+      "snapshot": "snapshots/seeds/curated-26/plan.json",
+      "loaded_by": [
+        "erdos-307-f269124552b3-20261230-1"
+      ]
+    },
+    {
+      "id": "curated-27",
+      "directory_name": "erdos-307-f269124552b3-curated-27",
+      "source_run": "erdos-307-f269124552b3-20261230-1",
+      "sealed_at_local": "2026-12-30T10:13:04+11:00",
+      "goals": 1324,
+      "verified": 1189,
+      "pending": 135,
+      "refuted_in_seed_knowledge": 76,
+      "snapshot": "snapshots/seeds/curated-27/plan.json",
+      "loaded_by": [
+        "erdos-307-f269124552b3-20261230-2"
+      ]
+    },
+    {
+      "id": "curated-28",
+      "directory_name": "erdos-307-f269124552b3-curated-28",
+      "source_run": "erdos-307-f269124552b3-20261230-2",
+      "sealed_at_local": "2026-12-30T13:46:57+11:00",
+      "goals": 1348,
+      "verified": 1213,
+      "pending": 135,
+      "refuted_in_seed_knowledge": 76,
+      "snapshot": "snapshots/seeds/curated-28/plan.json",
+      "loaded_by": [
+        "erdos-307-f269124552b3-20261230-3",
+        "erdos-307-f269124552b3-20261230-4"
+      ]
+    },
+    {
+      "id": "curated-29",
+      "directory_name": "erdos-307-f269124552b3-curated-29",
+      "source_run": "erdos-307-f269124552b3-20261230-4",
+      "sealed_at_local": "2026-12-30T21:38:26+11:00",
+      "goals": 1372,
+      "verified": 1235,
+      "pending": 137,
+      "refuted_in_seed_knowledge": 76,
+      "snapshot": "snapshots/seeds/curated-29/plan.json",
+      "loaded_by": [
+        "erdos-307-f269124552b3-20261230-5"
+      ]
+    },
+    {
+      "id": "curated-30",
+      "directory_name": "erdos-307-f269124552b3-curated-30",
+      "source_run": "erdos-307-f269124552b3-20261230-5",
+      "sealed_at_local": "2027-01-03T00:27:28+11:00",
+      "goals": 1812,
+      "verified": 1671,
+      "pending": 141,
+      "refuted_in_seed_knowledge": 77,
+      "snapshot": "snapshots/seeds/curated-30/plan.json",
       "loaded_by": []
     }
   ],

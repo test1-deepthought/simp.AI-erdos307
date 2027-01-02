@@ -9,7 +9,7 @@ This repository is a public snapshot of a long-running autonomous mathematical i
 <!-- SNAPSHOT_METADATA_START -->
 **Status: unresolved.** The approved formal target has not been proved or refuted in the published snapshot. The verified goal count includes intermediate lemmas, reduced obligations, restored seed knowledge and formally refuted conjectures. It is **not** a measure of proximity to a solution.
 
-The snapshot was extracted on **29 December 2026 at 20:52 AEDT** from run `erdos-307-f269124552b3-20261229-2`.
+The snapshot was extracted on **3 January 2027 at 00:28 AEDT** from run `erdos-307-f269124552b3-20261230-5`.
 <!-- SNAPSHOT_METADATA_END -->
 
 ## Frozen target
@@ -31,18 +31,18 @@ At the published snapshot:
 <!-- SNAPSHOT_COUNTS_START -->
 | Field | Value |
 |---|---:|
-| Goals recorded | 1251 |
-| Verified goals | 1115 |
-| Pending goals | 136 |
-| Verified Lean source files | 1115 (1115 current + 0 historical) |
-| Certified relations | 21 |
+| Goals recorded | 1823 |
+| Verified goals | 1671 |
+| Pending goals | 152 |
+| Verified Lean source files | 1675 (1671 current + 4 historical) |
+| Certified relations | 31 |
 | Module declarations | 30 |
 | Target approved | yes |
 | Target verified | no |
 | Target refuted | no |
 | Run state | snapshot at extraction time |
 
-> The chronology below is historical context and may include earlier snapshots. The machine-readable snapshot files and Lean source dump were captured at 29 December 2026 at 20:52 AEDT: 1251 goals / 1115 verified, 29 new verified goals versus `curated-24`.
+> The chronology below is historical context and may include earlier snapshots. The machine-readable snapshot files and Lean source dump were captured at 3 January 2027 at 00:28 AEDT: 1823 goals / 1671 verified, 436 new verified goals versus `curated-29`.
 <!-- SNAPSHOT_COUNTS_END -->
 
 ## What this repository contains
@@ -69,9 +69,9 @@ LICENSE                       MIT license
 ### What is included
 
 <!-- REPOSITORY_INCLUSION_START -->
-- All 41 retained run archives with a `plan.json` and `frontier.json`, including abandoned and parallel runs.
-- All 25 curated seed plans.
-- Exact verified Lean sources from the current run snapshot: 1115 `.lean` files in `proofs/current/verified/`. They correspond to 1115 verified goals. `proofs/current/manifest.json` records the mapping and SHA-256 values.
+- All 47 retained run archives with a `plan.json` and `frontier.json`, including abandoned and parallel runs.
+- All 30 curated seed plans.
+- Exact verified Lean sources from the current run snapshot: 1675 `.lean` files in `proofs/current/verified/`. They correspond to 1671 verified goals; 4 goal(s) have an additional historical file retained for provenance. `proofs/current/manifest.json` records the mapping and SHA-256 values.
 - 10 module source file(s) from the active proof workspace.
 - Machine-readable lineage metadata with timestamps, seed sources, loaded-by relationships and goal counts.
 <!-- REPOSITORY_INCLUSION_END -->
@@ -142,9 +142,22 @@ The Lean project pins:
 ### Goal ↔ source file mapping
 
 <!-- SOURCE_MAPPING_START -->
-The snapshot has **1115 verified goals** and **1115 verified Lean source files**, one current file per goal.
+The snapshot has **1671 verified goals** and **1675 verified Lean source files**. The extra file(s) are retained historical verified versions:
 
-`proofs/current/manifest.json` records each goal name, file, declaration, statement hash, archive source hash, canonical source hash and file SHA-256.
+- `cycle_oriented_prime_sum_strict_deficient` has 2 retained files:
+  - current: `cycle_oriented_prime_sum_strict_deficient-3f8331bde675f9d0.lean`
+  - historical: `cycle_oriented_prime_sum_strict_deficient-567cb6621578366c.lean`
+- `giuga_branch_local_congruence` has 2 retained files:
+  - historical: `giuga_branch_local_congruence-b6736e2460fc1f93.lean`
+  - current: `giuga_branch_local_congruence-c0dd5fb13a7904d4.lean`
+- `giuga_branch_quotient_residue_mod_eight` has 2 retained files:
+  - current: `giuga_branch_quotient_residue_mod_eight-3d2c94a08f07e975.lean`
+  - historical: `giuga_branch_quotient_residue_mod_eight-45e6f3dd090cbc1f.lean`
+- `giuga_branch_three_free_sum_mod_three` has 2 retained files:
+  - current: `giuga_branch_three_free_sum_mod_three-2c1e91ab8e20c5ec.lean`
+  - historical: `giuga_branch_three_free_sum_mod_three-b8b4812c8e0127a2.lean`
+
+`proofs/current/manifest.json` records each goal name, file, declaration, statement hash, archive source hash, canonical source hash and file SHA-256. Historical entries are skipped by the default verifier and can be included with `--include-historical`.
 <!-- SOURCE_MAPPING_END -->
 
 Models and research configuration are summarized in [`data/configuration.md`](data/configuration.md). The code and data in this repository are released under the MIT license in [`LICENSE`](LICENSE).
@@ -164,7 +177,7 @@ The current archive includes, among many intermediate results:
 
 These are formal results only under their exact recorded statements and hypotheses. The original `Erdos307` target remains unresolved.
 
-## Chronology: from scratch to 20261229-2
+## Chronology: from scratch to 20261230-5
 
 The earliest retained archive is from **19 Dec 2026 at 17:43 local (AEDT)**. It has no `seedKnowledge`, so it is the from-scratch starting point. That run is `erdos-307-20261219-4` (the older path without the target hash).
 
@@ -213,6 +226,7 @@ Times are AEDT (UTC+11). “Verified” counts include restored seed lemmas and 
 | Run | 28 Dec  23:20–29 Dec  12:30 | `…-20261228-4` | loaded `curated-22` | 1214 goals / 1075 verified (snapshot 20261229T014043Z, 29 December 2026 at 12:40 AEDT) |
 | Run | 29 Dec  13:44– 15:58 | `…-20261229-1` | loaded `curated-23` | 1223 goals / 1086 verified (snapshot 20261229T050933Z, 29 December 2026 at 16:09 AEDT) |
 | Run | 29 Dec  16:10– 20:43 | `…-20261229-2` | loaded `curated-24` | 1251 goals / 1115 verified (snapshot 20261229T095222Z, 29 December 2026 at 20:52 AEDT) |
+| Run | 30 Dec  21:49–3 Jan  00:03 | `…-20261230-5` | loaded `curated-29` | 1823 goals / 1671 verified (snapshot 20270102T132804Z, 3 January 2027 at 00:28 AEDT) |
 
 ### Parallel / abandoned branches
 
